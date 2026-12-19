@@ -1,48 +1,49 @@
-# Pitch draft 1: Borderland (working title)
-File: stories/borderland/pitch.md. Written 2026-12-19 night, after Leonard: "Just continue tonight don't let me talk to you".
-Tags: [MINE] Leonard's, [SOURCE] the book (chapter), [PROPOSED] invented here, [ASSUMPTION] a round 2 answer chosen tonight so work could go on. Any [ASSUMPTION] can be overturned and the pitch rebuilt.
+# Pitch draft 2: Borderland (working title)
+File: stories/borderland/pitch.md. Draft 1 is in git (commit c91fefa). Written 2026-12-19 night; Leonard: "Just continue tonight don't let me talk to you", "Figure it out".
+Tags: [MINE] Leonard's, [SOURCE] the book (chapter), [PROPOSED] invented here, [ADAPTATION BRIDGE] new material in an adaptation, needs Leonard's approval, [ASSUMPTION] a choice made tonight in his place.
 
-## Assumptions taken tonight
-- Q7 a: book order, two scenes, day then night [ASSUMPTION]. Reason: it keeps the book's causality (the horror makes him want to leave, the dream makes him stay) and ends on an action from the book.
-- Q8 b: the sister is calm because she has seen it before [ASSUMPTION]. Reason: the book supports it (ch. V "an expression of doubt", ch. VII she unbars the back door).
-- Place and period: the book's isolated house in the west of Ireland, around 1900 [ASSUMPTION; the passages read give no year, the book is 1908].
-- Runtime about 5 to 6 minutes [MINE "at least 5 min"].
+## Decisions taken tonight (overturn any)
+- Book order, two scenes plus a short morning ending; runs about 6.5 min [ASSUMPTION; MINE "at least 5 min"].
+- The sister is calm because she knows more than he does [ASSUMPTION Q8 b; support: ch. V "an expression of doubt", ch. XIV she is the only one alive who knows of his lost love].
+- Ending rebuilt (review N1, N2): it belongs to him and costs him something visible. Draft 1's back-door image misread ch. VII and is gone.
+- The dream's warning is spoken, two lines, rendered from reported speech in ch. XIV (review N3) [condensing].
+- The application credits the book: "adapted from William Hope Hodgson's public-domain novel The House on the Borderland (1908)" [ASSUMPTION]. Reason: Higgsfield Talent asks for "original stories"; a reader who knows the book would find it anyway, and hiding it costs more credibility than stating it.
 
-## Logline
-An old man who lives with his sister in a house above a ravine sees a creature come out of it, decides to leave, and that night the woman he lost comes to him in a dream; she can only reach him in this house. [SOURCE ch. V, XIV; "his sister calm and serious" MINE]
+## Application text (clean, for Leonard to approve)
+An old man lives with his sister and his dog in a house above a ravine in the west of Ireland. One afternoon stones fall into the ravine and the dog will not stop barking. He is afraid. His sister keeps knitting, calm and serious. He goes down with the dog and comes back with the dog torn open and a lie: a wildcat. That evening a white face with a snout rises over his study window and looks at everything in the room except him. In the corridor, his sister has seen his face, and she is not surprised.
+That night the study dissolves into mist and he stands on the shore of a still sea. The woman he lost rises out of the water. She begs him to leave the house. He asks if she will come to him anywhere else. She cannot answer. A darkness crosses the light and she is gone.
+In the morning his sister stands at the study door in her coat, a bag in her hand. "Come with me." He stays in his chair. She walks out into the garden. He bolts the door behind her, and sits down to wait for night.
+Adapted from William Hope Hodgson's public-domain novel The House on the Borderland (1908). About 6.5 minutes. Room to grow: the book continues with the siege of the house, the descent into the ravine beneath it, and visions far beyond the earth.
 
-## The film
-**Day (about 2.5 min).** A garden gone wild around an old stone house. The old man reads; his sister knits [SOURCE ch. VI]. Stones fall into the ravine at the end of the garden. The dog barks and will not stop [SOURCE ch. V; MINE "the dog barking"]. The old man goes to the edge. The dog runs down into the bushes: barking, a squeal that is half human, a howl. The dog comes back with its side torn open [SOURCE ch. V]. Something white runs upright into the trees. At the house the sister looks at the wound, then at her brother. "A wildcat," he says. She does not answer. Calm and serious [MINE]. She goes in [SOURCE ch. V, "an expression of doubt"].
-Evening, the study. Over the window ledge: two ears, two small eyes, moving over the room, avoiding his [SOURCE ch. V]. He steps forward. Gone. Through the open door he sees his sister in the corridor. She has seen his face, and she is not surprised [PROPOSED, from Q8 b]. He takes down a travelling bag [PROPOSED: the visible sign of "I had serious thoughts of leaving this house", SOURCE ch. XIV].
-
-**Night (about 2.5 min).** He dozes over a book. The room fills with white mist; the chairs and the table turn to ghosts of themselves and fade; the candles go out like that too [SOURCE ch. XIV]. He stands on the shore of a still sea under black cliffs, lit by a huge pale globe over the horizon [SOURCE ch. XIV]. Foam rises from the water, and it is her face [SOURCE ch. XIV; MINE "the lady in the water"]. He runs to her and cannot wade in: something holds him at the waterline [SOURCE ch. XIV]. She comes over the water to him, touches him, and holds him off with gentle, stern hands [SOURCE ch. XIV]. He asks her whether she will come to him anywhere else. She stands silent [SOURCE ch. XIV, the warning itself is reported in the book, so it stays wordless here]. A black curve moves across the globe [SOURCE ch. XXI, moved into the first dream: condensing]. She fades as the light goes. "I may not stay longer, Dear One." [SOURCE ch. XXI]. Dark.
-
-**Ending.** The study, the candles burning. The travelling bag on the chair. He puts it back [PROPOSED: the choice to stay, in one action]. Downstairs, the rattle of bolts [SOURCE ch. VII]. He goes down with a candle. His sister at the back door, sliding the last bolt, calm and serious [SOURCE ch. VII action; her calm MINE + ASSUMPTION Q8 b]. The door opens on the dark garden. Behind him, the dog growls. Cut to black.
+## The film, tagged
+**Day (about 3 min).** A wild garden around an old stone house. He reads; she knits [SOURCE ch. VI]. Stones crash down into the ravine. The dog barks and will not stop [SOURCE ch. V; MINE "the dog barking"]. He is on his feet, afraid. In the same frame his sister keeps knitting, her eyes on the ravine, calm and serious [MINE; review N4: dog and sister together]. He goes down into the ravine with the dog [SOURCE ch. V, the descent condensed]. Under the trees, a squeal that is half human; the dog runs into the bushes, a howl, and comes back with its side torn open [SOURCE ch. V]. Something white runs upright and is gone [SOURCE ch. V]. At the house: "A wildcat," he tells her. She looks at the wound, then at him, and does not believe him [SOURCE ch. V, "an expression of doubt"].
+Evening, the study. Over the window ledge: ears, small eyes moving over the room and away from his face [SOURCE ch. V]. He steps forward. Gone [SOURCE ch. V]. In the corridor his sister has seen his face, and is not surprised [PROPOSED, Q8 b].
+**Night (about 2.5 min).** He dozes over a book. White mist; the furniture turns to ghosts and fades; the candles too [SOURCE ch. XIV]. A shore under black cliffs, a still sea, a huge pale globe over the horizon [SOURCE ch. XIV]. Foam rises and is her face [SOURCE ch. XIV; MINE "the lady in the water"]. He runs and cannot wade in [SOURCE ch. XIV]. She comes to him over the water, touches him, holds him off with gentle, stern hands [SOURCE ch. XIV]. "Leave this house." "Will you come to me anywhere else?" She stands silent [SOURCE ch. XIV: warning and question are reported speech there; rendered as two lines]. A black curve crosses the globe, as before their first parting [SOURCE ch. XXI]. "I may not stay longer, Dear One." [SOURCE ch. XXI]. Dark.
+**Morning, ending (about 1 min).** He wakes in the chair; the candles burnt out. His sister in the doorway in her coat, a bag in her hand, calm and serious [ADAPTATION BRIDGE: in ch. VII she tries to leave the house and he stops her; here she goes]. She is the only one alive who knows about the woman [SOURCE ch. XIV]; she looks at the chair, and knows where he has been [PROPOSED]. "Come with me." [ADAPTATION BRIDGE] He does not get up. She goes out of the back door into the grey garden. He follows, and slides the bolts shut behind her, one by one [PROPOSED; ch. VII inverted: there he stops her at the last bolt]. The dog whines at the door. He goes back to the study, sits, and waits for night. Last image: the old man in the chair, the dog at his feet, the daylight going.
 
 ## What it is about
-He stays in the place that is destroying him, because it is the only place the dead still visit him [PROPOSED, built on SOURCE ch. XIV: "she could not have come to me, had I been elsewhere"]. The last image shows the price: the house is already being opened from inside.
-
-## Room to grow (Higgsfield Talent asks for "worlds with room to grow into a series or film")
-The book goes much further than these two scenes [SOURCE]: the sister and the creatures, the descent into the Pit, a journey to the end of the solar system, the second meeting on the sea. Each is a self-contained episode in the same house.
+He gives up the living for the dead: he stays in the house that is destroying him because it is the only place she can reach him [SOURCE ch. XIV: "she could not have come to me, had I been elsewhere"; the sister's departure ADAPTATION BRIDGE].
 
 ## Look and sound [PROPOSED]
-Candle and daylight only. The day scene grey and green, wet stone and ferns; the dream white and silver, no color. Sound flat and diegetic in every generation (rule 4); the silence of the dream sea against the dog in the day scene. Creature shown in parts (ears and eyes over the ledge, white skin in the trees) until the door opens.
+Daylight and candlelight only. Day grey and green, wet stone and ferns; the dream white and silver, no color. Sound flat and diegetic in every generation (CLAUDE.md rule 4); the dream sea silent against the barking day. The creature in parts only: white skin in the trees, ears and eyes over the ledge.
 
 ## Proof of concept
-Key frames (stills from Leonard's image pipeline, Midjourney for style):
-1. The sister knitting in the wild garden, the ravine's edge behind her, the old man reading.
-2. Eyes and ears over the study window ledge, candlelit room, the old man out of focus.
-3. The sister in the dark corridor, looking at him, calm.
-4. The shore: tiny figure at the waterline, black cliffs, the pale globe, still sea.
+Key frames (Leonard's image pipeline):
+1. The dog barking at the ravine's edge, the old man half risen, his sister knitting, calm (the hook frame).
+2. Ears and eyes over the study window ledge, candlelit room.
+3. The sister in the dark corridor, looking at him.
+4. The shore: a tiny figure at the waterline, black cliffs, the pale globe.
 5. Her face forming in the foam.
-6. The sister's hand on the last bolt, candlelight, the door ajar on black.
-Teaser cost, Seedance 2.5 (prices per second from CLAUDE.md, checked 2026-11-09; run a free preflight before any spend):
+6. His hand sliding the last bolt, the sister's shape through the door's glass or gap, walking away.
+Teaser cost, Seedance 2.5 (prices from CLAUDE.md, checked 2026-11-09; free preflight before any spend):
 | Teaser | 480p (3/s) | 720p (7/s) |
 |---|---|---|
 | 30 s, one take per shot | 90 | 210 |
 | 60 s, one take per shot | 180 | 420 |
-| Full 5.5 min film, one take per shot | 990 | 2,310 |
-Balance on 2026-12-19: 9,463 credits. Takes per shot have averaged several on Politician, so a full film costs a multiple of the last row.
+| Full 6.5 min film, one take per shot | 1,170 | 2,730 |
+Balance on 2026-12-19: 9,463 credits. Several takes per shot multiply the last row.
 
 ## Open for Leonard
-Q7, Q8 (the assumptions above); whether the dream's warning stays wordless.
+1. The ending: the sister leaves, he bolts the door (ADAPTATION BRIDGE, needs your yes).
+2. Crediting Hodgson in the application.
+3. Title.
