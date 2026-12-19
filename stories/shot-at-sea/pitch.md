@@ -1,65 +1,51 @@
-# Pitch draft 3: Shot at Sea (working title)
-File: stories/shot-at-sea/pitch.md. Drafts 1 and 2 are in git. Written 2026-12-19 night; Leonard: "Just continue tonight don't let me talk to you", "Figure it out".
-Tags: [MINE] Leonard's, [PROPOSED] invented here, [ASSUMPTION] a choice made tonight in his place.
+# Pitch draft 4: Shot at Sea (working title)
+File: stories/shot-at-sea/pitch.md. Drafts 1 to 3 are in git.
+Tags: [MINE] Leonard's, [SOURCE-FLOW] follows the inspiring scene's action as Leonard asked, [PROPOSED] invented here, [ASSUMPTION] a choice made in his place.
 
-## Decisions taken tonight (overturn any)
-- Mediterranean today, off southern Italy [ASSUMPTION]. A fisherman around sixty, his own boat [ASSUMPTION].
-- Shot by his son [ASSUMPTION]. He knows it from the first waking: the question is not who, but why, and what he will say (review N2).
-- Wound in the thigh, tied with net line (review N4: the arm and the probing finger were echoes of the book). Nothing in the second boat but one man at the wheel, far away (review N4).
-- No lie on the radio. He spends what is left of his voice on the position, and says nothing else (review N1, N3, N10).
-- He survives on screen (review N5; MINE "survives").
-- Runtime about 5 minutes [ASSUMPTION: "at least 5 min" applied to all pitches to be safe].
+## What changed from draft 3, and why
+Leonard (2026-12-19): "what I want is all the part of him going down the water and getting back on the ship", "at least the same size", "the whole feeling of the blood", "like what happens, more or less, yes. The flow, absolutely", "No need for real names". So the action follows the inspiring scene's flow from the shot to the blackouts [SOURCE-FLOW]. Kept from draft 3 ("number one sounds good"): southern Italy today, the son, the silence on the radio, survival on screen. Changed from the book: no names, the place, the shooter is his son, the witness lives and runs instead of being executed, the weapons, the way back aboard, no cargo, the ending.
+
+## Risk, stated once
+This version keeps the inspiring scene's sequence of events from the shot to the first blackout. Sequence of events is one of the things courts compare (with plot, characters, setting, mood, dialogue). It is the version most exposed of the four, and Higgsfield Talent's contract is about owning "your original stories". A lawyer should read it before it is published or sold. Leonard has decided to take the flow; this note is so the decision is informed, not to reopen it.
 
 ## Application text (clean, for Leonard to approve)
-A fishing boat drifts off the coast of southern Italy, its engine cut by men who were sure he was dead. On the deck a fisherman wakes up in his own blood. The last thing he remembers is a flash, and his son's face behind the pistol.
-Each time he passes out he remembers a little more: his son quiet at dawn, a phone that would not stop buzzing, a second boat waiting on the horizon, his son begging him, and his own answer: not on my boat. Each time he wakes he is weaker, and his voice is going. He ties his leg with net line. He lies back and thinks about letting go: dead, he would never have to choose between his son and the truth.
-He crawls to the radio. He has breath for a few words. He gives the coast guard his position, and nothing else. When the helicopter comes down over the deck he is still alive, with his eyes open and his mouth shut.
-About 5 minutes. Room to grow: the son, on the other boat now, owing the men his father's life on top of his debt.
+Off the coast of southern Italy, a man runs big-game fishing charters on his own boat, with his son as crew. Today's clients are two men his son brought aboard. Halfway through the day they call him down from the flying bridge, and on the open deck one of them puts a pistol in his son's hand: him or you. The son fires.
+The shot throws the father over the rail. Under water, with no air in his lungs, he does not go up: he swims under the hull, through a red cloud that is his own blood, one arm dragging. He comes up at the stern and hauls himself over the transom, bleeding across the white deck, while forward his son screams that he is going in after the body and the men hold him back. The father crawls to the cabin, to the shotgun under the bunk. When the men see the blood trail, it is too late for the first one. The second one he kills in the cockpit, both of them sliding in his blood as the boat rolls. His son watches from the bow, drops the pistol, and runs to the men's tender.
+The father wakes hours later, burned by the sun, the deck black and sticky with dried blood. He patches himself, passes out, gets the engines started, passes out. At dusk, near the coast, he reaches the radio. His voice is almost gone. He gives his position, and nothing else. When the rescue lights reach the deck he is alive, with his eyes open and his mouth shut.
+About 6 to 7 minutes. Room to grow: the son, out there with the men's debt and his father's blood on him.
 
-## The film, tagged [PROPOSED except where tagged]
-**Open.** Flat sea, no land. The boat drifts, engine off. A man face down on the deck. A dark line of blood runs down the deck's slope toward the drain at the stern. The camera teaches the boat: the wheelhouse door four meters away, the radio handset hanging inside it.
-**Waking 1.** He opens his eyes on the deck paint. His trouser leg is black and wet [MINE "intense blood loss"]. A flash of memory: his son's face behind a pistol, the shot. He looks at the empty sea where his son is not. Blackout [MINE "fainting"].
-**Piece 1.** Dawn, the harbour. His son loading ice, not talking, a phone buzzing in his pocket again and again.
-**Waking 2.** The blood line is longer. He tears net line from a crate and ties it above the wound with his teeth and one hand, until the bleeding slows. Then he lies back. He looks at the wheelhouse door. He does not move toward it. Blackout.
-**Piece 2.** Open sea. A second boat on the horizon, one man at its wheel, waiting. His son: "Papà, ti prego. They'll kill me." He shakes his head: not on my boat.
-**Waking 3.** His sight is grey at the edges. He rolls onto his belly and crawls. He talks to himself to stay awake; his voice is going. Blackout.
-**Piece 3.** His son crying, the pistol shaking in his hand. The flash.
-**Waking 4.** He reaches the wheelhouse and pulls the handset down. The coast guard answers. His voice is almost gone: he gives the position, number by number. "What happened? Are you alone on board?" He lets the handset fall.
-**Ending.** Time cut: the noise of a helicopter, its downwash flattening the blood on the deck. A rescuer's hands on him. His eyes are open [MINE "survives"]. He does not speak.
-
-## What it is about
-He survives [MINE], and the first thing he does with his life is protect the son who took it, at the price of everything the silence will cost him [PROPOSED].
+## The film, tagged
+**The charter.** The boat at sea: flying bridge, open cockpit with a fighting chair, a cabin below, foredeck [MINE "at least the same size"; type inferred from the source's layout: bridge, cockpit, fighting chair, cabin, engine hatch; length not stated in the passages read]. The father at the wheel on the bridge [SOURCE-FLOW]. Two clients and his son forward [PROPOSED: the son brought them].
+**The shot.** They call him down to the foredeck [SOURCE-FLOW: called into the open]. One man puts a pistol in the son's hand [PROPOSED]. The son fires [ASSUMPTION from draft 3]. The impact folds the father over the rail into the sea [SOURCE-FLOW].
+**Under the hull.** Silver bubbles, green light. Lungs empty; above him the surface where they will shoot him; he rolls and swims down and under the keel [SOURCE-FLOW]. A dark red cloud spreads around him, his own blood [SOURCE-FLOW; MINE "the whole feeling of the blood"]. One arm will not work [SOURCE-FLOW].
+**Back aboard.** He comes up under the stern, grabs the swim platform [PROPOSED: replaces the trailing tow rope], and drags himself over the transom into the cockpit [SOURCE-FLOW]. Blood runs off him and pools on the deck [SOURCE-FLOW]. Forward, the son pulls on a mask to dive for the body, screaming at the men; they hold him [SOURCE-FLOW shape; PROPOSED: the son lives].
+**The cabin.** He crawls; the deck is long. Into the cabin, the bunk, the locker: a shotgun kept for sharks [PROPOSED: replaces the carbine under the engine hatch]. A voice outside: "There's blood all over the deck." [PROPOSED wording]. The first man comes down the companionway and stops. The father fires from the floor [SOURCE-FLOW].
+**The cockpit.** The second man fires and misses; the father goes after him into the cockpit. The boat rolls; both slide in the blood; they fight on the deck, rolling with the swell, until the father ends it with the bait knife from the rack [SOURCE-FLOW: the fight in the blood; PROPOSED: the knife replaces the gaff and rope]. The son on the bow with the pistol in his hand. They look at each other. The son drops it, climbs down into the men's tender alongside, and goes [PROPOSED]. The father lies back. Dark [MINE "fainting"].
+**After.** Hours later: his face burned, lips split, the blood on the deck dried black and shiny, sticky under his hand [SOURCE-FLOW; MINE "the blood being stuck"]. He drinks from the cooler. He pours disinfectant into the wound and packs it, and passes out on the floor [SOURCE-FLOW]. He wakes, climbs to the bridge, starts the engines, sets a heading, and passes out at the wheel [SOURCE-FLOW].
+**Ending.** Dusk, the coast close. The radio. His voice almost gone: he gives his position, number by number. "What happened? Who is aboard?" He looks at the two bodies, and at the empty sea where the tender went, and lets the handset fall [PROPOSED]. Searchlights and rotor noise flood the deck. Hands on him. His eyes open [MINE "survives"]. He does not speak.
 
 ## Look and sound [PROPOSED]
-Hard midday light on white paint and drying blood; the memory pieces at dawn in soft light, so the timeline reads without titles. Each blackout: the sea sound goes first, then the picture; each memory cuts in on a matching movement. Sound flat and diegetic (CLAUDE.md rule 4).
+Hard midday light on white paint; under water, green and silver turning red. After the blackout, flat late light, everything sticky and dark. Sound flat and diegetic (CLAUDE.md rule 4): under water only bubbles and the hull; on deck the engines, the slap of water, the gunshots dry and close.
 
 ## Facts
 | Fact | Status | What changes if false |
 |---|---|---|
-| Confusion with large blood loss | ATLS classes: anxious and confused at 30 to 40% of blood volume lost (class III), confused and lethargic above 40% (class IV); loss of consciousness is not a formal ATLS criterion ([PMC table](https://pmc.ncbi.nlm.nih.gov/articles/PMC9082258/table/T0001), [LITFL](https://litfl.com/ccc/major-haemorrhage-in-trauma/), read 2026-12-19). How long he could survive before rescue: I don't know. | number and spacing of blackouts |
-| A tourniquet on a thigh wound can hold for the hours before rescue | to verify; I don't know the limit | the wound's place |
-| Italian doctors must report a gunshot wound to the authorities (obbligo di referto, art. 365 codice penale) | to verify | what his silence protects: the name, not the fact of the crime |
-| Seedance renders a bleeding wound and blood on deck | to verify with a cheap test | wound off screen, the blood line carries it |
-| What a son could owe, and carry, by fishing boat in southern Italy today | research item; not guessed | "room to grow" |
-| Keeping only the premise keeps the pitch clear of the inspiring book | to verify with an entertainment lawyer | more changes |
+| Confusion and lethargy with large blood loss | ATLS: anxious and confused at 30 to 40% of blood volume lost, confused and lethargic above 40% ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC9082258/table/T0001), [LITFL](https://litfl.com/ccc/major-haemorrhage-in-trauma/)) | blackout timing |
+| Boat size | the source's boat has a bridge, cockpit with fighting chair, cabin, engine hatch; its length is not in the passages read. A big-game sport-fisher with flying bridge is my inference | the model of boat |
+| Seedance renders the blood cloud under water and the gunshot impact | to verify with a cheap test | how much is on screen |
+| Legal exposure of the kept flow | entertainment lawyer before publishing | see "Risk" |
 
 ## Proof of concept
 Key frames (Leonard's image pipeline):
-1. Top shot: the boat drifting on flat blue, a man face down, the blood line running to the stern drain.
-2. His teeth on the net line, tying the thigh.
-3. Dawn, harbour: the son loading ice, the phone lit in his pocket.
-4. The son crying, the pistol shaking, the father out of focus behind it.
-5. His bloody hand letting the radio handset fall.
-6. The helicopter's downwash on the deck, his open eyes.
+1. The sport-fisher at sea, the father small on the flying bridge, three figures forward.
+2. Under water: a man under the white hull, a red cloud spreading from him.
+3. A bloody hand on the swim platform, the transom above.
+4. The cockpit floor: two men sliding in blood, the fighting chair.
+5. Dried black blood on the deck, his burned face on it.
+6. The radio handset hanging, searchlight on the deck.
 Teaser cost, Seedance 2.5 (prices from CLAUDE.md, checked 2026-11-09; free preflight before any spend):
 | Teaser | 480p (3/s) | 720p (7/s) |
 |---|---|---|
 | 30 s, one take per shot | 90 | 210 |
 | 60 s, one take per shot | 180 | 420 |
-| Full 5 min film, one take per shot | 900 | 2,100 |
-Balance on 2026-12-19: 9,463 credits.
-
-## Open for Leonard
-1. The son as shooter, and the silence as the ending.
-3. What the father refused to carry for the men: research item, decides tone and series (review S3).
-2. Dialogue language (the son's line is in Italian here) [ASSUMPTION].
+| Full 6.5 min film, one take per shot | 1,170 | 2,730 |

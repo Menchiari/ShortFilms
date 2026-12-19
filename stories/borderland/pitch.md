@@ -1,4 +1,4 @@
-# Pitch draft 3: Borderland (working title)
+# Pitch draft 4: Borderland (working title)
 File: stories/borderland/pitch.md. Drafts 1 and 2 are in git. Written 2026-12-19 night; Leonard: "Just continue tonight don't let me talk to you", "Figure it out".
 Tags: [MINE] Leonard's, [SOURCE] the book (chapter), [PROPOSED] invented here, [ADAPTATION BRIDGE] new material in an adaptation, needs Leonard's approval, [ASSUMPTION] a choice made tonight in his place.
 
@@ -7,13 +7,14 @@ Tags: [MINE] Leonard's, [SOURCE] the book (chapter), [PROPOSED] invented here, [
 - The sister is calm because she knows more than he does [ASSUMPTION Q8 b; support: ch. V "an expression of doubt", ch. XIV she is the only one alive who knows of his lost love].
 - Ending rebuilt (review N1, N2): it belongs to him and costs him something visible. Draft 1's back-door image misread ch. VII and is gone.
 - The dream's warning is spoken, two lines, rendered from reported speech in ch. XIV (review N3) [condensing].
-- The application credits the book: "adapted from William Hope Hodgson's public-domain novel The House on the Borderland (1908)" [ASSUMPTION]. Reason: Higgsfield Talent asks for "original stories"; a reader who knows the book would find it anyway, and hiding it costs more credibility than stating it.
+- Credit: not in the Higgsfield application; Hodgson is credited if they accept [MINE: "maybe not for Hicksfield, but if they do accept, yes"]. The book is public domain, so this is a choice, not a legal problem. Line for later: "Adapted from William Hope Hodgson's public-domain novel The House on the Borderland (1908)."
+- The ending (the sister leaves, he bolts the door) stands; Leonard: "I really don't care about that part."
 
 ## Application text (clean, for Leonard to approve)
 An old man lives with his sister and his dog in a house above a ravine in the west of Ireland. One morning stones fall into the ravine and the dog will not stop barking. He is afraid. His sister keeps knitting, calm and serious. He goes down with the dog and comes back with the dog torn open and a lie: a wildcat. That evening a white face with a snout rises over his study window and looks at everything in the room except him. In the corridor his sister has seen the fear on him, and she does not ask what he saw.
 That night the study dissolves into mist and he stands on the shore of a still sea. The woman he lost rises out of the water. She begs him to leave the house. He asks if she will come to him anywhere else. She cannot answer. A darkness crosses the light and she is gone.
 In the morning his sister, the only one alive who knows about the woman he lost, finds him in the chair where she has seen him wake before. She stands at the study door in her coat, a bag in her hand. "Come with me." He stays in his chair. She walks out into the garden. He bolts the door behind her, and sits down to wait for night.
-Adapted from William Hope Hodgson's public-domain novel The House on the Borderland (1908). In the book the sister is only frightened; here she is the one who knows, and the film ends on the choice the book never makes him face: her or the dead. About 6.5 minutes. Room to grow: the book's house is besieged by these creatures, and beneath it lies a ravine that opens onto worlds beyond the earth.
+About 6.5 minutes. Room to grow: the house is besieged by these creatures, and beneath it lies a ravine that opens onto worlds beyond the earth.
 
 ## The film, tagged
 **Day (about 3 min).** A wild garden around an old stone house. He reads; she knits [SOURCE ch. VI]. Stones crash down into the ravine. The dog barks and will not stop [SOURCE ch. V; MINE "the dog barking"]. He is on his feet, afraid. In the same frame his sister keeps knitting, her eyes on the ravine, calm and serious [MINE; review N4: dog and sister together]. He goes down into the ravine with the dog [SOURCE ch. V, the descent condensed]. Under the trees, a squeal that is half human; the dog runs into the bushes, a howl, and comes back with its side torn open [SOURCE ch. V]. Something white runs upright and is gone [SOURCE ch. V]. At the house: "A wildcat," he tells her. She looks at the wound, then at him, and does not believe him [SOURCE ch. V, "an expression of doubt"].
@@ -44,6 +45,4 @@ Teaser cost, Seedance 2.5 (prices from CLAUDE.md, checked 2026-11-09; free prefl
 Balance on 2026-12-19: 9,463 credits. Several takes per shot multiply the last row.
 
 ## Open for Leonard
-1. The ending: the sister leaves, he bolts the door (ADAPTATION BRIDGE, needs your yes). The book's alternative: ch. VII, he catches her hand at the last bolt and keeps her in the house (afternoon, she is terrified).
-2. Crediting Hodgson in the application.
-3. Title.
+1. Title.
