@@ -122,3 +122,10 @@ Okay, I think I heard you. You had a good beginning, but the moment he gets back
 
 Read as: three parts. 1 he hides and is not found; 2 a clever, realistic kill of one man, whose gun falls, and he shoots the second with it; 3 (longest) the struggle to reach the helm and the radio: fainting, waking stuck in his blood, getting closer, day turning to evening and night. Open ending: the radio answers as he runs for home; lights far off, rescue or pirates. Place: waters with real piracy today. Much more realistic.
 Research (2026-12-19): the Gulf of Paria between Trinidad and Venezuela: Venezuelan pirates rob, kidnap and kill Trinidadian fishermen, mostly off Icacos and Cedros; engines and boats stolen; some fishermen now fish at night with lights out (InSight Crime, Guardian TT, Stabroek News). North Post Radio (9YL) keeps watch on VHF 16 for the TT Coast Guard; a 2016 yacht report says calls went unanswered (Noonsite).
+
+## Leonard on screenplay draft 7, verbatim (2026-12-19)
+
+you actually made it worse... I liked the beginning. You can add the very beginning of the radio to give an idea and atmosphere, but the part where he is about to pay and the two gang up to get all the money worked better. The whole part of him getting shot, all of that I liked more. I didn't read the rest because I'm tight on time. Revisit and rewrite
+and close to the US would be better
+
+Read as: go back to draft 5's opening (the Keys charter, the payment, the two men turning on him, the shot, the swim under the hull), add the radio chatter at the very start for atmosphere, keep it close to the US. He did not read past the shot in draft 7, so the rest still follows his note on draft 5 (hide unfound, the clever kill, the long struggle to the helm, the open ending).

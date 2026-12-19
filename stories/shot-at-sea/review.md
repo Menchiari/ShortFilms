@@ -54,3 +54,9 @@ N5 [MAJOR] Geography. APPLIED: Venezuela seen from Icacos is the flat Orinoco de
 N6 [MAJOR] Realism. APPLIED: the belt cut (direct pressure, then packing); the phone dead from seawater; Tito tried to hot-wire the helm, so Des must join the cut wires; the end is a searchlight sweeping and outboards heard with his own engines in neutral; the revolver count cut. OPEN: trauma doctor, Coast Guard times, North Post range.
 N7 [MINOR] Narration, similes, repeat line, source-close beats (vomiting at the fridge, "dried black", body by the chair). APPLIED.
 Open for Leonard: Should the struggle cover more ground than the ladder? Why is Des alone off Icacos (left unexplained)?
+
+ROUND 5: quick review of screenplay draft 8 (2026-12-19; draft 5's opening restored at Leonard's request, Florida Keys and Cay Sal), condensed by the main session. Applied in draft 9.
+Blocking: who holds the pistol (Teddy holds Brandt's pistol); Brandt surfacing after Teddy sank (he now comes up during the struggle); the pistol's path to the helm seat (into his waistband); the helm wires (a failed hot-wire, wires twisted wrong, both times); the radio static (the fisherman is heading in; sixty miles out).
+Realism: anchor dropped before the dive, raised at dusk; a satellite phone; the DSC distress button first, so the Coast Guard has his position; two keys on one float for twin diesels; US words (feet, Band-Aids, packet).
+Cuts: float recovery folded in; shivering moved to the cockpit; the late-afternoon wide shot cut.
+Source: no exact phrase copied. OPEN: does the Coast Guard broadcast a securite call for an armed boarding; Sector Key West at Cay Sal (Bahamian waters).
