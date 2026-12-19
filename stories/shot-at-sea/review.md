@@ -31,3 +31,15 @@ Verdict: a demanding reader keeps reading after page 1. Several phrases and thre
 APPLIED: the remaining phrases close to the book reworded (the shot over the rail, the water, the swim under the hull, the blood cloud, the dead arm, surfacing at the transom, the dried blood). The ring, the raised hands and the dive mask cut. The swell that freed his knife hand replaced: his dead arm comes back and his thumb goes into Denis's eye. The patching is now grappa, a dish towel and silver tape; one blackout cut. "Not yet." replaced: he tries twice to say what happened on the radio, can't, and hangs up. Denis introduced on page 1; his line replaced by action. The opening is a drift for tuna with the engines off. "Too late." cut; "surprised" once.
 OPEN: a lawyer should still read it against the book before any submission (the action flow follows it by Leonard's choice).
 Open for Leonard: Is the radio hesitation clear enough (he can't tell it without naming his son)? Is the 42-foot boat right?
+
+ROUND 3: review of screenplay draft 4 (2026-12-19; the Florida Keys version), condensed by the main session. Applied in draft 5 unless marked OPEN.
+Verdict: a demanding reader gets past page 1; faith broke at the second kill (continuity) and the back half coasted.
+N1 [BLOCKING] "Click. The pin. Still in." contradicted the pin already pulled. APPLIED: the chamber goes on crooked during the reload and fails; he slams it straight.
+N2 [MAJOR] The shooter's position could not be staged. APPLIED: Brandt is in the cockpit as Ray goes forward and follows him up the side deck.
+N3 [MAJOR] No radio decision. APPLIED: on the bridge he takes the mic, looks at the bales and the body, hangs it up; at the dock, after the boy, he calls.
+N4 [MAJOR] The wound undefined. APPLIED: through and through, right side under the ribs, out the back; two pads. OPEN: verify with a trauma doctor.
+N5 [MAJOR] Source closeness. APPLIED: "One try" cut; the washing-up line replaced; the dead left arm replaced by the new wound; waking as the autopilot runs at land cut (he steers in awake); the bird over the helpless man cut.
+N6 [MAJOR] The bill: four mentions, no want. APPLIED: he counts the money, satisfied; the mention after the blackout cut; he is asleep at dawn, so the wait is explained; the ending is the boy seeing the bales, then the call.
+N7 [MINOR] Realism. APPLIED: weight belt sinks Brandt; sunburn on the upturned side; drinks from the washdown hose; rods out for show; string lights; "ex-wife's" cut; Sombrero Key cut. OPEN: Cay Sal to Marathon timing with a captain.
+N8 [MINOR] Pace and slop. APPLIED: the first reload shortened; "sixty miles of it" and two similes cut.
+Open for Leonard: Does Ray know he will be caught with the bales (draft 5: yes, he calls anyway, from home)?
