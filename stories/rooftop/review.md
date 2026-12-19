@@ -1,84 +1,62 @@
-BRAINTRUST REVIEW: Rooftop, pitch draft 1. 2026-12-19.
+BRAINTRUST REVIEW: three pitches, draft 2 (Higgsfield Talent). 2026-12-19.
+One review covered borderland, shot-at-sea and rooftop; the same text is saved in each folder. Condensed by the main session (wording shortened, every note kept).
 
-Files read: stories/rooftop/pitch.md, idea.md, restatement.md, review.md (previous), the source excerpt (pdftotext lines 6130 to 6294); reference files review.md, anti-slop.md, conflicts.md, writers-and-directors.md.
-Lenses: Bukowski (where does the draft pretend), Ridley Scott (setting carries class and money), Boyle (is the violence felt from inside). Catmull is the frame.
+Stage reviewed: pitch draft 2. Scope: only the "Application text (clean, ...)" section as the text to be sent, plus a check on whether the draft-1 notes were resolved.
+Lenses: Garland (meaning by inference), Spielberg early (show the effect, test the flaw at the climax), Cameron (rules and logic of the threat), Bukowski (where does the draft pretend). Catmull is the frame.
+Em dash and en dash scan of all three pitch.md files: none. Anti-slop E.1 phrase scan: one hit, "starts to crawl" (shot-at-sea, not in the application text).
 
-Bottom line: the draft can't be pitched yet. Seen from the side it tells the story from, it is the source's scene. The turn is still mostly an accident. And the ending shows the climax a second time.
+RANKING FOR THE PROGRAM
+1. Shot at Sea. The only pitch that fully matches the program's terms: an original story, a hook in two sentences, an ending that is an action, and a crime world with a clear series engine. The central dilemma has a logic hole (S1), and its "room to grow" follows the inspiring book's next act (S2).
+2. Borderland. The best-built text and the most visual. Its "good ending" works on the page. But the program asks for "original stories": the text says "Adapted from", and the world it offers to grow into is Hodgson's. Its ending is also the one thing Leonard's adaptation rule forbids until he approves it (B1). If he approves the ending and accepts the credit, it may be the stronger proof of direction.
+3. Rooftop. Its ending is a tidy reconciliation, its stakes are unclear, its world is the smallest, and the pitch rests on three minutes of a close two-body fist fight, the hardest thing for the video model to render.
 
-## NOTES
+## 1. BORDERLAND
+Does the ending land? Yes, on the page. It is his act and it costs him something visible. "Come with me" echoes the dead woman's "leave the house", and he refuses both. The problem is permission, not craft (B1).
+Pitchable as is? Nearly. It needs B1 and B2 decided by Leonard, plus one line fix (B3).
 
-N1 [BLOCKING] pitch.md: header claim and "The film"
-- Problem: The header says "Nothing here comes from the inspiring book beyond what Leonard named: a violent fist fight on a roof." That is false. Following the champion changes the camera, not the events. On screen the chain of events is still the source's, in the source's order: a man in a low job at his workplace; a privileged, admired man laughing with friends; an exchange, then up to the roof parking of that workplace; the champion strips something off (source: shirt; pitch: "takes off his watch"); the low man is beaten down and bleeds, and the friends watch; an injury weakens the champion; the low man lands the blow; the champion meets his first defeat and can't cope with it.
-- Evidence: the pitch's climax, "is on the concrete for the first time in his life, and doesn't know how to get up from there", against the source's "Terrified because he didn't know how to handle defeat". The city is also the source's (Los Angeles).
-- Effect: Anyone who knows the book will recognize the scene. Worse, the header tells Leonard the distance work is done when it isn't.
-- Principle: the team's own standard in idea.md round 2 ("a violent fist fight on a roof, a grudge, and nothing else in common"); anti-slop 30.
-- Direction: Which of these does the pitch need: the workplace, the class gap, the watching friends, the never-lost champion, LA? Each one kept moves the pitch closer to the book. The lawyer item stays open whatever happens.
+B1 [MAJOR] Application text, paragraph 3, the ending. The ending is a new event (the sister leaves; he bolts her out). conflicts.md A.14 lets a bridge render an inner state with the source passage it renders; this bridge inverts ch. VII, where he stops her at the last bolt. The tagged section labels it correctly; the application text presents it as settled under "Adapted from". If Leonard says no, the pitch has no ending. Direction: the book's ch. VII has him catch her hand at the last bolt and keep her in the house. Does that, moved to the morning, cost him something visible without adding an event?
+B2 [MAJOR] Application text, paragraph 4. The program looks for "original stories" and "worlds with room to grow". The text credits the story to Hodgson and offers the rest of Hodgson's novel as the growth. What is Leonard's own (the direction, the calm sister, the ending) is not named. Direction: crediting is honest and probably right. Is there one sentence that says what this adaptation brings that the book does not?
+B3 [MINOR] Paragraph 1: "In the corridor, his sister has seen his face, and she is not surprised." "His face" reads as either face; "not surprised" by what is unclear.
+B4 [MINOR] Nothing in the text says what makes the calm sister leave that morning. Is it the dog's wound, the face at the window, or knowing where he went that night?
+B5 [MINOR] "One afternoon": the source has the incident "in the morning" (ch. V). The "Room to grow" sentence is a triad (anti-slop 11).
+Draft-1 notes: all resolved (N1 to N10). B1 is new.
 
-N2 [MAJOR] pitch.md: "Assumptions", Q3 b
-- Problem: The reason given for LA is a fact about Leonard that appears in none of the files.
-- Evidence: "Reason: Leonard lives in LA". The sister pitch, stories/shot-at-sea/pitch.md, gives "Leonard's world" as southern Italy. The repo's sync runs on "Italian time" (CLAUDE.md).
-- Effect: An invented fact is used to justify choosing the source's own city.
-- Principle: anti-slop 36; review.md fidelity.
+## 2. SHOT AT SEA
+Does the ending land? Yes as an image ("eyes open and his mouth shut"), and survival is now on screen. The dilemma that leads to it does not hold (S1).
+Pitchable as is? Close. S1 needs a fix in one sentence.
 
-N3 [MAJOR] pitch.md: the roof, the turn
-- Problem: The turn is half an accident. The first hand cracks by chance. The son's second swing is a real choice with a cost. That part works. The washer's dropped hands are never explained, so the audience can't tell whether he chose them as a tactic, gave up, or is in shock. Both hands breaking makes the chance part bigger. One punch from a man who has been knocked down again and again then fells a trained fighter, with nothing set up to explain it.
-- Evidence: "doesn't put his hands up any more"; "something cracks in his own hand"; "it cracks too"; "The washer hits him once."
-- Effect: It reads as luck, the same kind of cause as the source's head hitting a car. idea.md said that had to change: "ours needs a cause the protagonist chooses".
-- Principle: McKee on turning points (choice over coincidence); anti-slop 29.
-- Direction: Does the washer know what a skull does to a bare fist? If yes, where does the audience learn that before the roof? If no, whose choice is the turn?
+S1 [MAJOR] Paragraph 2: the dilemma. "He lies back and thinks about letting go, because if he calls for help, they will ask him who did this." A father dead of a bullet wound makes his son a murderer; surviving and keeping silent protects the son better. The climax was available from the first waking, so the dilemma is not a real one. Direction: is letting go about sparing himself the question, not the son? What does the silence cost on screen, at the radio?
+S2 [MAJOR] Paragraph 4, "Room to grow". The proposed series follows the inspiring book's next movement (narrator in hospital, police waiting, a statement "with omissions", the men want what he hid; tiger.txt 2139-2178). With the existing overlaps, the order of events matches across two chapters. Direction: what would the series be if it grew from the son, not from the father's secret?
+S3 [MAJOR] "not on my boat": the father refuses something the text never names. The reader fills it with the default (drugs). Drugs and people are very different films. A research item, not a guess.
+S4 [MINOR] "less blood, less sight, less voice": triad (11) set against "remembers a little more" (38).
+S5 [MINOR] Film section: Piece 3 "seen this time from the son's side" breaks the memory device; "He understands now what his son was carrying" cannot be photographed (19); "starts to crawl" (21).
+S6 [MINOR] "with its engine dead": who stopped the engine, and why the second boat left a living witness. One clause would answer both.
+Draft-1 notes: resolved N2, N3, N4 (the crawl remains, genre-level), N5, N7; partly N1 (cost of silence off screen, S1) and N6 (refused thing blank, S3); N8 still a flourish (internal); N11 replaced by a new triad (S4).
 
-N4 [MAJOR] pitch.md: "Downstairs"
-- Problem: The film's irony rests on two facts the audience never gets. Nothing on screen shows the son has never lost. Only the logline says so. The provocation is hidden: "says something we don't hear."
-- Effect: The audience can't feel "first time in his life", and it has no idea what the fight is about. It sees a beating and then a lucky reversal.
-- Principle: setup and payoff; review.md universality.
-- Direction: What does the audience see in the first 40 seconds that tells them he has never been on the ground?
+## 3. ROOFTOP
+Does the ending land? No. It is the default reconciliation, and its stated cost is not a cost (R1).
+Pitchable as is? No.
 
-N5 [MAJOR] pitch.md: point of view and empathy
-- Problem: Q6 a promised "the scene is his face learning it". The son gets no human moment: he tosses keys, says "Roof.", hits. The restatement had already flagged "The rich bully is a stock figure".
-- Effect: The audience doesn't experience the defeat with him. It watches him get punished from outside.
-- Principle: conflicts.md A.1 (empathy is required); Boyle lens.
+R1 [MAJOR] The ending is a tidy reconciliation. "The visible cost: the sale" is not a cost: an unanswered call does not lose a buyer. Nothing is lost. Direction: what does one of them give up on the roof that a call tomorrow cannot undo?
+R2 [MAJOR] The fight is over a watch; the conflict underneath (the sale) has no stated stake. Does the older brother live in the flat? Does the sale put him out?
+R3 [MAJOR] "Leonard's profile: born in Florence, moved to LA after high school" is in none of the files given to the reviewer. If true, it is an asset and should be sourced; if not, an invented fact.
+R4 [MAJOR] "Room to grow" offers one week of a funeral: a chamber feature at most, not a world. The pitch stakes about three minutes on a close two-body fist fight, still "to verify". The sentence is a triad ending on a balanced twist (11, 38).
+R5 [MINOR] "The younger takes off his jacket; the older does not" echoes the source's shirt off / shirt on (ham.txt 6189-6195). "fights like someone who has nothing left to protect" cannot be photographed (19); "ugly and long" is generic (20). "In a box" vs "In a drawer".
+Draft-1 notes: resolved N1 (only the jacket echo left), N3, N4, N5, N7; N2 not resolved (R3); N6 replaced by a new default (R1); N8 moved away from the source but thin (R4).
 
-N6 [MAJOR] pitch.md: "Ending (30 s)"
-- Problem: Leonard wants "a good ending", and this one has two faults. It shows the climax again: the son was down and not getting up, and the last image is him down and not getting up. It is the default ending: the bully gets what he deserves, which the logline already predicts. Nothing is lost on the washer's side. The friends leaving is the only new event, and it is underbuilt: "look at each other, then at their phones". The keys plant is unresolved. He tossed his keys to a friend, the friends' cars leave, and with two broken hands he can't drive. Is he stranded on purpose? The pitch doesn't say.
-- Principle: anti-slop 18, 37; conflicts.md A.6 (gain and loss); anti-slop 24 ("the sky going dark" mirrors the fall).
+FIDELITY CHECK
+- Borderland: the sister leaving, "Come with me" and her look are an ADAPTATION BRIDGE and [PROPOSED], tagged in the film section, untagged in the clean text: acceptable only once Leonard approves (B1). Crediting Hodgson is an assumption.
+- Shot at Sea: assumptions tagged. "Survives" on screen. Book not named.
+- Rooftop: brothers and Florence are [ASSUMPTION], reason not traceable (R3). This draft keeps almost nothing beyond the roof fight, a decision taken against Leonard's literal "As close as possible" (labelled, with a reason). It goes to him.
 
-N7 [MAJOR] pitch.md: "Runtime about 3 to 4 minutes [ASSUMPTION]"
-- Problem: The only runtime Leonard gave is "It has to be at least 5 min but it needs a good ending". The answer key assigns that line to Borderland, but the draft doesn't mention it at all.
-- Effect: If the minimum applies to all pitches, the film is too short.
-- Principle: fidelity.
+LOAD-BEARING, KEEP
+- Borderland: the face that "looks at everything in the room except him"; the dog barking and the sister knitting in one frame; "leave the house" against "Come with me", with his refusal of both; "sits down to wait for night".
+- Shot at Sea: the first three sentences; the voice running out and paying off at the radio; "his position, and nothing else"; the last image.
+- Rooftop: "Finish it. Then go back."; the split knuckles stopping an inch from his brother's face.
 
-N8 [MAJOR] pitch.md: "Room to grow"
-- Problem: The program looks for "worlds with room to grow". The pitch answers in one line, "The day after, at work, both of them", and that line points at the source's next beat (what happens to the low man's job).
-- Effect: The program's main criterion gets one line, and that line leads back toward the book.
-
-N9 [MINOR] line level
-- "fast, heavy, trained" is a triad (anti-slop 11).
-- "the man everyone in the showroom watches" is abstract (anti-slop 20).
-- "Sodium-orange sunset" mixes streetlamp and sunset.
-- The "What it is about" line is an antithetical flourish (anti-slop 38, 35).
-- The watch is planted and never used.
-- Modern credibility: phones and deck cameras would record the fight. Is that a gap, or material for the story?
-- Research items: whether dealerships in the area have rooftop decks; the real job title (porter, detailer, lot attendant).
-
-## FIDELITY CHECK
-- The header's distance claim is false (N1).
-- "Leonard lives in LA" is not traceable to any file (N2).
-- "Possibly" is kept as an [ASSUMPTION], correctly tagged.
-- Non-negotiables: the book is not named anywhere, and the roof is intact. "Inspired, rewritten" is broken in substance (N1).
-
-## ANTI-SLOP FINDINGS
-11, 18, 20, 24, 29, 30, 35, 36, 37, 38. A grep found no em dash, no en dash and none of the E.1 search phrases.
-
-## LOAD-BEARING, KEEP
-- "The cracked hands are the most violent image, not the faces." It is a direction idea and it is not in the source.
-- The son swinging the second hand after the first cracks: a choice with a cost.
-- "The friends stop cheering."
-- The friends' cars leaving one by one.
-- The five key frames avoid contact, which fits what Seedance can likely do. Keep the facts table.
-
-## OPEN QUESTIONS FOR LEONARD
-1. Does "at least 5 min" apply to this pitch?
-2. Is the washer dropping his hands a choice? Does he know what it will do?
-3. What did the washer say downstairs? (The draft asks this too.)
-4. Where do you live and work: LA or Italy? It changes the setting reason.
-5. Is this pitch still a "possibly"?
+OPEN QUESTIONS FOR LEONARD
+1. Borderland: approve the sister leaving (adds an event to the book), or keep ch. VII as written (he stops her at the bolt)?
+2. Borderland: credit Hodgson in an application that asks for "original stories"?
+3. Shot at Sea: what did the father refuse to carry? It decides the tone and the series.
+4. Rooftop: is keeping only the roof fight the distance you meant by "as close as possible"? Is the Florence-to-LA profile accurate?
+5. If you want three pitches once the producer script arrives, Rooftop (your "possibly") is the one to drop.

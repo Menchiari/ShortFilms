@@ -1,5 +1,5 @@
-# Pitch draft 2: Shot at Sea (working title)
-File: stories/shot-at-sea/pitch.md. Draft 1 is in git (commit c91fefa). Written 2026-12-19 night; Leonard: "Just continue tonight don't let me talk to you", "Figure it out".
+# Pitch draft 3: Shot at Sea (working title)
+File: stories/shot-at-sea/pitch.md. Drafts 1 and 2 are in git. Written 2026-12-19 night; Leonard: "Just continue tonight don't let me talk to you", "Figure it out".
 Tags: [MINE] Leonard's, [PROPOSED] invented here, [ASSUMPTION] a choice made tonight in his place.
 
 ## Decisions taken tonight (overturn any)
@@ -11,10 +11,10 @@ Tags: [MINE] Leonard's, [PROPOSED] invented here, [ASSUMPTION] a choice made ton
 - Runtime about 5 minutes [ASSUMPTION: "at least 5 min" applied to all pitches to be safe].
 
 ## Application text (clean, for Leonard to approve)
-A fishing boat drifts off the coast of southern Italy with its engine dead. On the deck a fisherman wakes up in his own blood. The last thing he remembers is a flash, and his son's face behind the pistol.
-Each time he passes out he remembers a little more: his son quiet at dawn, a phone that would not stop buzzing, a second boat waiting on the horizon, his son begging him, and his own answer: not on my boat. Each time he wakes he has less: less blood, less sight, less voice. He ties his leg with net line. He lies back and thinks about letting go, because if he calls for help, they will ask him who did this.
+A fishing boat drifts off the coast of southern Italy, its engine cut by men who were sure he was dead. On the deck a fisherman wakes up in his own blood. The last thing he remembers is a flash, and his son's face behind the pistol.
+Each time he passes out he remembers a little more: his son quiet at dawn, a phone that would not stop buzzing, a second boat waiting on the horizon, his son begging him, and his own answer: not on my boat. Each time he wakes he is weaker, and his voice is going. He ties his leg with net line. He lies back and thinks about letting go: dead, he would never have to choose between his son and the truth.
 He crawls to the radio. He has breath for a few words. He gives the coast guard his position, and nothing else. When the helicopter comes down over the deck he is still alive, with his eyes open and his mouth shut.
-About 5 minutes. Room to grow: what the son owed and to whom, and what the father does with his silence when he is out of hospital and the police, and the men, want it broken.
+About 5 minutes. Room to grow: the son, on the other boat now, owing the men his father's life on top of his debt.
 
 ## The film, tagged [PROPOSED except where tagged]
 **Open.** Flat sea, no land. The boat drifts, engine off. A man face down on the deck. A dark line of blood runs down the deck's slope toward the drain at the stern. The camera teaches the boat: the wheelhouse door four meters away, the radio handset hanging inside it.
@@ -22,8 +22,8 @@ About 5 minutes. Room to grow: what the son owed and to whom, and what the fathe
 **Piece 1.** Dawn, the harbour. His son loading ice, not talking, a phone buzzing in his pocket again and again.
 **Waking 2.** The blood line is longer. He tears net line from a crate and ties it above the wound with his teeth and one hand, until the bleeding slows. Then he lies back. He looks at the wheelhouse door. He does not move toward it. Blackout.
 **Piece 2.** Open sea. A second boat on the horizon, one man at its wheel, waiting. His son: "Papà, ti prego. They'll kill me." He shakes his head: not on my boat.
-**Waking 3.** His sight is grey at the edges. He understands now what his son was carrying before he ever lifted the pistol. He rolls onto his belly and starts to crawl. He talks to himself to stay awake; his voice is going. Blackout.
-**Piece 3.** His son crying with the pistol shaking in his hand. The flash, seen this time from the son's side.
+**Waking 3.** His sight is grey at the edges. He rolls onto his belly and crawls. He talks to himself to stay awake; his voice is going. Blackout.
+**Piece 3.** His son crying, the pistol shaking in his hand. The flash.
 **Waking 4.** He reaches the wheelhouse and pulls the handset down. The coast guard answers. His voice is almost gone: he gives the position, number by number. "What happened? Are you alone on board?" He lets the handset fall.
 **Ending.** Time cut: the noise of a helicopter, its downwash flattening the blood on the deck. A rescuer's hands on him. His eyes are open [MINE "survives"]. He does not speak.
 
@@ -61,4 +61,5 @@ Balance on 2026-12-19: 9,463 credits.
 
 ## Open for Leonard
 1. The son as shooter, and the silence as the ending.
+3. What the father refused to carry for the men: research item, decides tone and series (review S3).
 2. Dialogue language (the son's line is in Italian here) [ASSUMPTION].

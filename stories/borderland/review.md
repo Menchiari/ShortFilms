@@ -1,96 +1,62 @@
-BRAINTRUST REVIEW: Borderland, pitch draft 1. 2026-12-19.
+BRAINTRUST REVIEW: three pitches, draft 2 (Higgsfield Talent). 2026-12-19.
+One review covered borderland, shot-at-sea and rooftop; the same text is saved in each folder. Condensed by the main session (wording shortened, every note kept).
 
-Files read: stories/borderland/pitch.md, idea.md, restatement.md, review.md (the earlier review); source, Project Gutenberg #10002 (ch. V, VI, VII, end of XIII and XIV, XXI); reference review.md, anti-slop.md, conflicts.md, structure.md section 5, writers-and-directors.md.
-Lenses: Spielberg early (hide the threat, show its effect), Garland (dialogue-less, meaning by inference), Kubrick (what the audience knows, and when).
+Stage reviewed: pitch draft 2. Scope: only the "Application text (clean, ...)" section as the text to be sent, plus a check on whether the draft-1 notes were resolved.
+Lenses: Garland (meaning by inference), Spielberg early (show the effect, test the flaw at the climax), Cameron (rules and logic of the threat), Bukowski (where does the draft pretend). Catmull is the frame.
+Em dash and en dash scan of all three pitch.md files: none. Anti-slop E.1 phrase scan: one hit, "starts to crawl" (shot-at-sea, not in the application text).
 
-Answers to your four questions:
-- Does the ending land? Not yet. Its last beat contradicts the source while tagged as source (N1). It also moves the climax away from the protagonist and ends on a default horror sting (N2).
-- Does it fill 5+ minutes? Yes. Counting beats, it runs nearer 6.5 to 7 minutes than "5 to 6": day about 3:15 including the window, night 2:30 to 3:00, ending about 0:45. The stated split (2.5 + 2.5) leaves the ending out. Length is not the risk.
-- Are the source tags accurate? Mostly yes, with one serious error (ch. VII, N1), one overstatement (N10) and one tag that undersells the source (N7).
-- Is it pitchable? Not as a document to hand over. It is an internal working file (N5).
+RANKING FOR THE PROGRAM
+1. Shot at Sea. The only pitch that fully matches the program's terms: an original story, a hook in two sentences, an ending that is an action, and a crime world with a clear series engine. The central dilemma has a logic hole (S1), and its "room to grow" follows the inspiring book's next act (S2).
+2. Borderland. The best-built text and the most visual. Its "good ending" works on the page. But the program asks for "original stories": the text says "Adapted from", and the world it offers to grow into is Hodgson's. Its ending is also the one thing Leonard's adaptation rule forbids until he approves it (B1). If he approves the ending and accepts the credit, it may be the stronger proof of direction.
+3. Rooftop. Its ending is a tidy reconciliation, its stakes are unclear, its world is the smallest, and the pitch rests on three minutes of a close two-body fist fight, the hardest thing for the video model to render.
 
-NOTES
+## 1. BORDERLAND
+Does the ending land? Yes, on the page. It is his act and it costs him something visible. "Come with me" echoes the dead woman's "leave the house", and he refuses both. The problem is permission, not craft (B1).
+Pitchable as is? Nearly. It needs B1 and B2 decided by Leonard, plus one line fix (B3).
 
-N1 BLOCKING pitch.md: Ending, "His sister at the back door, sliding the last bolt, calm and serious [SOURCE ch. VII action...]"
-Problem: Ch. VII is the opposite of this beat. It happens at about three in the afternoon, not at night with candles. She is terrified. He catches her before the door opens. "The door opens on the dark garden" and "the dog growls" have no tag and no source. The Assumptions line ("ch. VII she unbars the back door") and idea.md ("at night he hears") repeat the misreading. The earlier review (N5) also cited ch. VII as support, and that was wrong.
-Evidence: "It was already afternoon"; "Just as her hand was on the last bolt, I reached her... She glanced up quickly, like a frightened animal, and screamed aloud"; "only trembled, violently, gasping and sobbing, as though in the last extremity of fear"; he tells her "not attempt to leave the house". In the source she is trying to get out, not let something in.
-Effect: The pitch's final image and its stated meaning ("the house is already being opened from inside") give the sister a new motive and the film a new meaning, presented as the book's. Anyone who knows the book will catch it.
-Principle: conflicts.md A.14 (no new motives or meanings); anti-slop 33, 34; review.md fidelity check.
-Direction: If the calm, door-opening sister stays, it is a [PROPOSED] ADAPTATION BRIDGE that needs Leonard's approval, and its tag should say it inverts ch. VII. Which does Leonard want: the book's terrified sister trying to flee, or his calm one?
+B1 [MAJOR] Application text, paragraph 3, the ending. The ending is a new event (the sister leaves; he bolts her out). conflicts.md A.14 lets a bridge render an inner state with the source passage it renders; this bridge inverts ch. VII, where he stops her at the last bolt. The tagged section labels it correctly; the application text presents it as settled under "Adapted from". If Leonard says no, the pitch has no ending. Direction: the book's ch. VII has him catch her hand at the last bolt and keep her in the house. Does that, moved to the morning, cost him something visible without adding an event?
+B2 [MAJOR] Application text, paragraph 4. The program looks for "original stories" and "worlds with room to grow". The text credits the story to Hodgson and offers the rest of Hodgson's novel as the growth. What is Leonard's own (the direction, the calm sister, the ending) is not named. Direction: crediting is honest and probably right. Is there one sentence that says what this adaptation brings that the book does not?
+B3 [MINOR] Paragraph 1: "In the corridor, his sister has seen his face, and she is not surprised." "His face" reads as either face; "not surprised" by what is unclear.
+B4 [MINOR] Nothing in the text says what makes the calm sister leave that morning. Is it the dog's wound, the face at the window, or knowing where he went that night?
+B5 [MINOR] "One afternoon": the source has the incident "in the morning" (ch. V). The "Room to grow" sentence is a triad (anti-slop 11).
+Draft-1 notes: all resolved (N1 to N10). B1 is new.
 
-N2 BLOCKING pitch.md: Ending (Leonard: "it needs a good ending")
-Problem: The protagonist's climax is a three-second beat ("He puts it back"), and the dream had already decided it. The last and most memorable image belongs to another character, and his choice did not cause it. A door ajar on black, a dog growling and a cut to black is the first ending this genre suggests.
-Evidence: "He puts it back [PROPOSED...]. Downstairs, the rattle of bolts... Behind him, the dog growls. Cut to black."
-Effect: The central question ("will he leave?") is answered quietly, and a new, unexplained question opens in the last 20 seconds. The audience leaves with "to be continued", not with a finished ending. Leonard asked for the second.
-Principle: McKee, the climax is the protagonist's irreversible action and answers the major dramatic question; anti-slop 37 (default ending), 29; Spielberg lens (the hero's weakness tested at the climax).
-Direction: What visible act of his would cost him something on screen as the price of staying? Can the last image belong to him? If Leonard wants a series hook instead of an ending, that choice should be his, stated openly (see open questions).
+## 2. SHOT AT SEA
+Does the ending land? Yes as an image ("eyes open and his mouth shut"), and survival is now on screen. The dilemma that leads to it does not hold (S1).
+Pitchable as is? Close. S1 needs a fix in one sentence.
 
-N3 MAJOR pitch.md: Night, "He asks her whether she will come to him anywhere else. She stands silent [... the warning ... stays wordless here]"
-Problem: The pitch's hook, "she can only reach him in this house", never reaches the screen. The source's real dilemma, that she begs him to leave although it costs her, has been cut. The rule on speech is also inconsistent: his question is reported speech in the source and is spoken here, while her warning, also reported, is dropped.
-Evidence: logline "she can only reach him in this house"; source ch. XIV "warned me passionately against this house; begged me to leave it; but admitted... she could not have come to me, had I been elsewhere".
-Effect: Someone who has not read the logline sees a silence that could mean anything, then a man putting a bag away. The irony is lost.
-Principle: Garland (inference needs evidence on screen); Kubrick lens (what the audience knows); the earlier review's load-bearing item 1.
-Direction: How does an audience with no logline learn that leaving means losing her? If her warning becomes a line, is it declared as rendering of reported speech, under the same rule as his question?
+S1 [MAJOR] Paragraph 2: the dilemma. "He lies back and thinks about letting go, because if he calls for help, they will ask him who did this." A father dead of a bullet wound makes his son a murderer; surviving and keeping silent protects the son better. The climax was available from the first waking, so the dilemma is not a real one. Direction: is letting go about sparing himself the question, not the son? What does the silence cost on screen, at the radio?
+S2 [MAJOR] Paragraph 4, "Room to grow". The proposed series follows the inspiring book's next movement (narrator in hospital, police waiting, a statement "with omissions", the men want what he hid; tiger.txt 2139-2178). With the existing overlaps, the order of events matches across two chapters. Direction: what would the series be if it grew from the son, not from the father's secret?
+S3 [MAJOR] "not on my boat": the father refuses something the text never names. The reader fills it with the default (drugs). Drugs and people are very different films. A research item, not a guess.
+S4 [MINOR] "less blood, less sight, less voice": triad (11) set against "remembers a little more" (38).
+S5 [MINOR] Film section: Piece 3 "seen this time from the son's side" breaks the memory device; "He understands now what his son was carrying" cannot be photographed (19); "starts to crawl" (21).
+S6 [MINOR] "with its engine dead": who stopped the engine, and why the second boat left a living witness. One clause would answer both.
+Draft-1 notes: resolved N2, N3, N4 (the crawl remains, genre-level), N5, N7; partly N1 (cost of silence off screen, S1) and N6 (refused thing blank, S3); N8 still a flourish (internal); N11 replaced by a new triad (S4).
 
-N4 MAJOR pitch.md: Day, sister's calm; key frame 1
-Problem: Leonard's image is "the dog barking and the sister calm and serious" in the same moment. The draft puts her in the garden as the dog barks but never stages her reaction there. Her calm comes only afterwards, at the house. Key frame 1 has no dog.
-Evidence: "The dog barks and will not stop" (no sister reaction); "Calm and serious [MINE]" placed after the wildcat line; key frame 1: "The sister knitting... the old man reading".
-Effect: The one image Leonard asked for is not shown in the pitch. The earlier review marked it load-bearing.
-Principle: Fidelity ([MINE] slot moved); Spielberg lens (the effect is shown in the people who react).
-Direction: Does the hook frame have the panicking dog and the knitting sister together?
+## 3. ROOFTOP
+Does the ending land? No. It is the default reconciliation, and its stated cost is not a cost (R1).
+Pitchable as is? No.
 
-N5 MAJOR pitch.md: whole document, as a pitch
-Problem: Nothing here can go to Higgsfield as it stands. Tags, assumptions, the cost table and the credit balance sit next to the story. There is no title decision, and no clean paragraph without tags. The program asks for "original stories", and this is an adaptation of a 1908 novel. The document never says whether the application will credit Hodgson.
-Evidence: "Borderland (working title)"; "Balance on 2026-12-19: 9,463 credits"; "Room to grow... The book goes much further".
-Effect: Leonard would have to edit it in the room. The question of originality could cost credibility if a reader recognises the book.
-Principle: the earlier review N8; anti-slop 39.
-Direction: Make a separate external version for Leonard to approve. The attribution question goes to him (open question 3).
-
-N6 MINOR pitch.md: Day, "The old man goes to the edge... Something white runs upright into the trees"
-Problem: In the source he goes down 150 feet with the dog and sees the creature in a clearing at the bottom. The river is "so overhung by trees as scarcely to be seen from above". Seeing it from the edge is a staging change, and the draft does not declare it.
-Effect: As written, the shot is hard to stage and hard to believe.
-Principle: A.14 (condensing is allowed when declared).
-
-N7 MINOR pitch.md: "A black curve moves across the globe [SOURCE ch. XXI, moved into the first dream: condensing]"
-Problem: The tag undersells the source. Ch. XXI says the eclipse also ended the first meeting: "It was thus, that the darkness had come, before our last parting."
-Direction: Tag it as source for the first parting, not as a move.
-
-N8 MINOR pitch.md: Room to grow
-Problem: The claim is overstated, and one item is counted twice. The solar-system journey does not take place "in the same house". "The second meeting on the sea" is already used in this pitch (the dark sun and "I may not stay longer, Dear One").
-Evidence: "Each is a self-contained episode in the same house."
-Principle: anti-slop 35.
-
-N9 MINOR pitch.md: the sister and the dream are never linked
-Problem: The draft leaves out a source fact that ties the sister to the dead woman without any invention. She is the only person alive who knows about the lost love.
-Evidence: ch. XIV "though few know it, none now save my sister Mary, I have loved and... lost."
-Direction: Can this fact explain her calm or her look in the corridor, instead of an invented motive?
-
-N10 MINOR pitch.md: Logline "decides to leave [SOURCE ch. V, XIV]"
-Problem: The source has "serious thoughts of leaving... might have done so", and only after a long run of incidents (ch. XIII-XIV), not after the first sighting. "Decides" and the travelling bag are [PROPOSED].
-Principle: anti-slop 34.
+R1 [MAJOR] The ending is a tidy reconciliation. "The visible cost: the sale" is not a cost: an unanswered call does not lose a buyer. Nothing is lost. Direction: what does one of them give up on the roof that a call tomorrow cannot undo?
+R2 [MAJOR] The fight is over a watch; the conflict underneath (the sale) has no stated stake. Does the older brother live in the flat? Does the sale put him out?
+R3 [MAJOR] "Leonard's profile: born in Florence, moved to LA after high school" is in none of the files given to the reviewer. If true, it is an asset and should be sourced; if not, an invented fact.
+R4 [MAJOR] "Room to grow" offers one week of a funeral: a chamber feature at most, not a world. The pitch stakes about three minutes on a close two-body fist fight, still "to verify". The sentence is a triad ending on a balanced twist (11, 38).
+R5 [MINOR] "The younger takes off his jacket; the older does not" echoes the source's shirt off / shirt on (ham.txt 6189-6195). "fights like someone who has nothing left to protect" cannot be photographed (19); "ugly and long" is generic (20). "In a box" vs "In a drawer".
+Draft-1 notes: resolved N1 (only the jacket echo left), N3, N4, N5, N7; N2 not resolved (R3); N6 replaced by a new default (R1); N8 moved away from the source but thin (R4).
 
 FIDELITY CHECK
-- Ch. VII ending: the source is inverted while tagged [SOURCE] (night, calm, the door opening, the dog). The calm is Leonard's, but he gave it to the creature scene, not the door scene (N1).
-- New meaning, "the house is already being opened from inside": tagged [PROPOSED], which is correct, but it needs A.14 approval as a bridge.
-- Leonard's "dog barking and the sister calm" slot is moved to after the sighting (N4).
-- Assumption Q8 b cites ch. VII as support. Only ch. V ("expression of doubt") supports it.
-- Accurate: ch. V (stones, the dog, the squeal, the wound, the white thing, the wildcat lie, the doubt, the face at the window, the eyes avoiding his, the step forward and it is gone), ch. VI (knitting, reading), ch. XIV (mist, candles, shore, globe, foam face, barrier, stern hands, the question and the silence), ch. XXI line.
-- No non-negotiables stated beyond "at least 5 min" (met) and "a good ending" (not yet met, N2).
-
-ANTI-SLOP
-- 37 and 29: the ending is the default sting (N2).
-- 33 and 34: the ch. VII inversion tagged as source (N1); "decides to leave" (N10).
-- 35: "Each is a self-contained episode in the same house" (N8).
-- 26: no em or en dash in stories/borderland/. Section E search: no hits in pitch.md.
+- Borderland: the sister leaving, "Come with me" and her look are an ADAPTATION BRIDGE and [PROPOSED], tagged in the film section, untagged in the clean text: acceptable only once Leonard approves (B1). Crediting Hodgson is an assumption.
+- Shot at Sea: assumptions tagged. "Survives" on screen. Book not named.
+- Rooftop: brothers and Florence are [ASSUMPTION], reason not traceable (R3). This draft keeps almost nothing beyond the roof fight, a decision taken against Leonard's literal "As close as possible" (labelled, with a reason). It goes to him.
 
 LOAD-BEARING, KEEP
-- The book's order and causality: horror, the urge to leave, the dream, he stays.
-- The eyes over the window ledge "flickering away from my face, over the details of the room": the creature shown in parts.
-- The rules of the dream: the invisible barrier, the "tenderly stern hands", the eclipse ending the meeting, the question met with silence.
-- "I may not stay longer, Dear One."
+- Borderland: the face that "looks at everything in the room except him"; the dog barking and the sister knitting in one frame; "leave the house" against "Come with me", with his refusal of both; "sits down to wait for night".
+- Shot at Sea: the first three sentences; the voice running out and paying off at the radio; "his position, and nothing else"; the last image.
+- Rooftop: "Finish it. Then go back."; the split knuckles stopping an inch from his brother's face.
 
 OPEN QUESTIONS FOR LEONARD
-1. Ending: a closed ending that belongs to him, or an open series hook? You asked for "a good ending", and the program likes "room to grow". (N2)
-2. At the back door: the book's terrified sister trying to flee, or your calm one, which would make her the house's accomplice (new meaning, needs your approval)? (N1)
-3. Will the application say the film is adapted from Hodgson's public-domain novel, given that Higgsfield asks for "original stories"? (N5)
-4. May her warning in the dream be spoken, as condensed reported speech? (N3)
+1. Borderland: approve the sister leaving (adds an event to the book), or keep ch. VII as written (he stops her at the bolt)?
+2. Borderland: credit Hodgson in an application that asks for "original stories"?
+3. Shot at Sea: what did the father refuse to carry? It decides the tone and the series.
+4. Rooftop: is keeping only the roof fight the distance you meant by "as close as possible"? Is the Florence-to-LA profile accurate?
+5. If you want three pitches once the producer script arrives, Rooftop (your "possibly") is the one to drop.
