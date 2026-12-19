@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shot at Sea: pitch</title>
+<meta name="claude:search" content="Film pitch for a short thriller set on a fishing boat off the Florida Keys. It holds the story, the characters, the 1977 35mm look, a shot list of eleven long takes with a storyboard for each, an animatic and the annotated screenplay. Dark cinematic pages with widescreen film stills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Courier+Prime:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1013;--ink:#ebe6dc;--dim:#a19a8c;--sea:#1d4e54;--acc:#f26a1b;--paper:#f7f6f2;--pink:#1a1d20}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,8vw,96px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+h3{font-size:22px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:#0c1013ee;border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-block:12px;font-size:14px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none}
+.cover{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;background:#000 url(refs/look_frame_v1.webp) center/cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0c1013 4%,#0c101300 55%)}
+.cover .wrap{position:relative;z-index:1;padding-bottom:42px;width:100%}
+.log{font-size:clamp(18px,2.2vw,23px);max-width:46em;margin:14px 0 10px}
+.facts{color:var(--dim);font-size:15px}
+section.band{padding:56px 0;border-top:1px solid #ffffff14}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+p{max-width:70ch}
+.big{font-size:19px}
+.ch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ch img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;margin-bottom:12px}
+.ch p{font-size:15px;color:#d8d2c6}
+.look img{width:100%;display:block}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 28px;margin-top:22px;font-size:15px}
+.rules b{display:block;color:var(--acc)}
+.chips{display:flex;margin-top:22px}.chips span{flex:1;height:26px}
+.time{display:flex;height:34px;margin:8px 0 26px;gap:2px}
+.time div{background:var(--sea);display:flex;align-items:center;justify-content:center;font:12px "Courier Prime",monospace;overflow:hidden}
+.time div:nth-child(4),.time div:nth-child(5){background:var(--acc);color:#111}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid #ffffff1c}
+th{font-weight:600;color:var(--dim);font-size:13px}
+td:first-child,td:nth-child(3),td:nth-child(4),td:nth-child(5){font-family:"Courier Prime",monospace;white-space:nowrap}
+.shot{padding:44px 0;border-top:1px solid #ffffff14}
+.shot h3{font-size:clamp(26px,3.4vw,38px)}
+.shot h3 b{color:var(--acc);font-family:"Courier Prime",monospace;font-weight:700;margin-right:8px}
+.meta{color:var(--dim);font-size:14px;margin:6px 0 16px;max-width:none}
+.pics{display:flex;gap:10px;margin-bottom:18px}
+.fr{flex:2.39;width:0;aspect-ratio:2.39;object-fit:cover;display:block}
+.fr.por{flex:.42;aspect-ratio:auto;height:auto;align-self:stretch;object-fit:cover}
+.miss{flex:1.2;width:0;aspect-ratio:2.39;border:1px dashed #ffffff55;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;font-size:14px;color:var(--dim)}
+.miss b{color:var(--ink);font-size:16px}
+.pics:has(.miss:only-child) .miss{flex:none;width:100%;max-width:520px}
+.story{font-size:19px;max-width:62ch}
+.cam{color:#d8d2c6;font-size:15px}
+.beats{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px;max-width:900px}
+.beats li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;font-size:15px}
+.beats time{font-family:"Courier Prime",monospace;color:var(--acc)}
+.seam{color:var(--dim);font-size:14px}
+.sb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:start}
+.sb .beats{margin-top:4px}
+video{width:100%;display:block;background:#000;aspect-ratio:2.39}
+.script{background:var(--paper);color:#111;padding:48px 0}
+.script .page{max-width:720px;margin:0 auto;padding:0 20px;font:15px/1.45 "Courier Prime",Courier,monospace}
+.script h2{font-family:Archivo,sans-serif;color:#111}
+.sh{font:700 15px/1.4 "Courier Prime",monospace;margin:28px 0 10px;display:flex;gap:10px;flex-wrap:wrap}
+.sh span{color:#888}.sh em{font-style:normal;margin-left:auto}.sh em a{color:#b84a0d;margin-left:6px}
+.ac{margin:0 0 12px}
+.dg{margin:0 0 12px 18%;max-width:62%}.dg p{margin:0}
+.cue{margin-left:22%!important}.par{margin-left:12%!important}
+.tr{text-align:right;margin:18px 0}
+.note{font:14px/1.5 Inter,sans-serif;background:#ece8dd;border-left:3px solid var(--acc);padding:8px 12px;margin:0 0 14px;color:#333}
+.foot{padding:36px 0 60px;color:var(--dim);font-size:14px}
+@media(max-width:800px){.sb,.two,.ch-grid{grid-template-columns:minmax(0,1fr)}.pics{flex-wrap:wrap}.fr,.miss{flex:1 1 100%;width:100%}.fr.por{flex:1 1 40%;max-width:50%}.dg{margin-left:6%;max-width:88%}}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ nav,video{display:none}
+ .vidnote{display:block!important}
+ body{font-size:13px}
+ .cover{min-height:210mm;break-after:page}
+ section.band{padding:12mm 0}
+ .shot{padding:9mm 0 0;break-before:page;break-inside:avoid;border:0}
+ .shot h3{font-size:28px}
+ .pics{max-width:205mm;margin-bottom:10px}
+ .shot .story{font-size:14px;margin-top:0}
+ .beats{gap:3px}
+ .beats li,.cam,.seam,.meta{font-size:11.5px}
+ .sb{gap:22px}
+ .ch img{aspect-ratio:auto;height:100mm;object-fit:cover;object-position:top}
+ .ch p{font-size:13px}
+ .look img{height:78mm;object-fit:cover}
+ .rules{margin-top:10px;gap:8px 24px;font-size:12.5px}
+ .foot{display:none}
+ #animatic{break-before:page}
+ #making img{max-height:62mm;width:auto!important;margin:0 auto}
+ table{font-size:10.5px}th,td{padding:2px 8px 2px 0}
+ .time{height:22px;margin:4px 0 12px}
+ #shots .big{font-size:14px}
+ #board{display:none}
+ .wrap{padding:0 14mm}
+ #shots,#chars,#look{break-before:page}
+ #animatic{padding-bottom:0}#making{padding-top:4mm}
+ .script{display:none}
+ .pnote{display:block!important}
+}
+</style></head>
+<body>
+<nav><div class="wrap"><b>Shot at Sea</b><a href="#story">Story</a><a href="#chars">Characters</a><a href="#look">Look</a><a href="#shots">Shot list</a><a href="#board">Storyboard</a><a href="#animatic">Animatic</a><a href="#making">Making it</a><a href="#script">Screenplay</a></div></nav>
+
+<header class="cover"><div class="wrap">
+<h1>Shot at Sea</h1>
+<p class="log">A Keys charter captain, days from losing his boat to the bank, takes one smuggling job. His two clients plan to pay him with a bullet. Shot, hiding under his own hull, he kills them both. Then he has to climb eight rungs to get home.</p>
+<p class="facts">Short thriller · about 11 minutes · 11 shots, 10 cuts · 2.39:1, a 1977 35mm look · Cay Sal Bank, sixty miles off the Florida Keys, today · written and directed by Leonard Menchiari</p>
+</div></header>
+
+<section class="band" id="story"><div class="wrap two">
+<div>
+<h2>The story</h2>
+<p class="big">Ray Boyd, 58, has until Monday before the bank takes MISS ALMA. Today he holds her over a drop site on Cay Sal Bank while his two clients raise three bales from the bottom.</p>
+<p>Below deck, the clients plan the payment: an envelope five thousand short, so Ray counts it twice, and a bullet while he counts. We hear every step of the plan. Ray doesn't.</p>
+<p>The shot goes into his thigh and he goes over the rail. He swims under his own hull and hides in the hand-high gap under the swim platform, while one man searches the bottom for the boat keys in Ray's pocket and the other, who can't swim, kneels with the pistol a foot above his face. Ray drowns the first. He shoots the second twice: once to live, once because he wants to. Then he laughs.</p>
+<p>The last third is the way home: a dish towel and electrical tape for the wound, and eight steel rungs up to the radio, climbed one knot at a time. At night the Coast Guard asks how many persons are on board. "One." Ahead, two boats' lights are coming at him. They could be the Coast Guard. They could be the men who own the bales. He runs at them.</p>
+</div>
+<div>
+<h2>What it's about</h2>
+<p>How an ordinary man ends up killing. All three men use soft words for hard things: Ray calls smuggling "wreck divers", the clients call a murder "paying him". When Ray kills, there are no words. His body does it, and for a moment it feels good. The words come after: "Pirates." "One."</p>
+<p>Researchers have named both kinds of excuse: the ones that make the act possible (Sykes and Matza, Bandura) and the ones that come after it (Grossman, <i>On Killing</i>). The audience wants these men dead, and then watches Ray lie about it.</p>
+<p>Real roots: in July 1983, Operation Everglades sealed the road into Everglades City, Florida, and arrested fishermen who had turned to smuggling when fishing stopped paying. Ray is the same man, forty years later.</p>
+</div>
+</div></section>
+
+<section class="band" id="chars"><div class="wrap">
+<h2>Three men on a boat</h2>
+<div class="ch-grid"><div class="ch"><img src="refs/ray_v1.webp" alt=""><h3>Ray Boyd, 58</h3><p>A Keys charter captain. The bank takes his boat on Monday. Broad, stooped from forty years at the wheel, a cap, a faded work shirt. Moves like the boat is part of his body. He keeps the teak oiled and the rails polished, and today he takes a smuggling job and calls it wreck divers.</p></div><div class="ch"><img src="refs/teddy_v1.webp" alt=""><h3>Teddy, 50s</h3><p>The money. Soft, round, sweating, a brand-new fishing shirt with the store tags still on. He holds the envelope and does what he is told: he doesn&#x27;t kill anyone, he just steps out of the way. He can&#x27;t swim.</p></div><div class="ch"><img src="refs/brandt_v1.webp" alt=""><h3>Brandt, 30s</h3><p>The diver and the gun. Lean, still, never in a hurry. Wetsuit peeled to the waist, a dive knife on his calf. He makes the murder sound like a payment and the decision sound like somebody else&#x27;s.</p></div></div>
+</div></section>
+
+<section class="band look" id="look"><div class="wrap">
+<h2>The look: Jaws meets Sorcerer</h2>
+<img src="refs/frame05_bales_v1.webp" alt="">
+<div class="rules">
+<div><b>Format</b>2.39:1. The horizon is the wall of the film.</div>
+<div><b>Film</b>35mm grain, soft lens edges, halation on the highlights. The color of Eastman 100T 5247, the stock of <i>Sorcerer</i> (1977): saturated reds, cool greens, deep shadows.</div>
+<div><b>The water</b>The camera at the waterline, half under and half over, the way <i>Jaws</i> (1975) put its camera in a floating glass box on the open sea.</div>
+<div><b>Day</b>Hard tropical sun, bleached white paint, sweat, salt, sunburn.</div>
+<div><b>Night</b>Only real light: the navigation lights, the strobe on the bales, the instrument panel, the green glowing wake, the two lights ahead.</div>
+<div><b>Sound</b>Flat and real: the radio, the engines, water against the hull, gunshots dry and close.</div>
+</div>
+<div class="chips"><span style="background:#e8e2d0"></span><span style="background:#b08a5a"></span><span style="background:#2f3f5a"></span><span style="background:#4fb3b0"></span><span style="background:#13324a"></span><span style="background:#f26a1b"></span><span style="background:#b0432f"></span><span style="background:#050505"></span></div>
+</div></section>
+
+<section class="band" id="shots"><div class="wrap">
+<h2>Eleven shots</h2>
+<p class="big">The film is staged in long takes. Each shot is a short film with its own turn: the danger is placed in the depth of the frame, and the audience sees it before Ray does. The camera cuts only when the story changes place or time.</p>
+<div class="time"><div style="width:6.20%" title="SH010"><span>010</span></div><div style="width:5.43%" title="SH020"><span>020</span></div><div style="width:9.30%" title="SH030"><span>030</span></div><div style="width:13.95%" title="SH040"><span>040</span></div><div style="width:17.05%" title="SH050"><span>050</span></div><div style="width:8.53%" title="SH060"><span>060</span></div><div style="width:5.43%" title="SH070"><span>070</span></div><div style="width:6.98%" title="SH080"><span>080</span></div><div style="width:11.63%" title="SH090"><span>090</span></div><div style="width:6.20%" title="SH100"><span>100</span></div><div style="width:9.30%" title="SH110"><span>110</span></div></div>
+<div class="scroll"><table>
+<thead><tr><th>Shot</th><th>Title</th><th>Starts</th><th>Length</th><th>Script p.</th><th>The story in the shot</th></tr></thead>
+<tbody><tr><td><a href="#SH010">SH010</a></td><td>The drop</td><td>0:00</td><td>40 s</td><td>1</td><td>The cargo leads us to the men. We meet the bales before the people, and the Coast Guard warning grows louder as we rise: the danger is announced before anyone is on screen.</td></tr><tr><td><a href="#SH020">SH020</a></td><td>Wreck divers</td><td>0:40</td><td>35 s</td><td>1</td><td>The lie and the stain. Ray tells a friend he has wreck divers aboard, looks down at brown water on his white deck, and turns the radio down to nothing. He chooses not to hear.</td></tr><tr><td><a href="#SH030">SH030</a></td><td>The plan</td><td>1:15</td><td>60 s</td><td>1-2</td><td>Two men turn a murder into a payment. Ray is in every second of the shot as footsteps overhead. When the footsteps stop, both men freeze. Then the anchor chain roars, and Teddy calls him down.</td></tr><tr><td><a href="#SH040">SH040</a></td><td>The count</td><td>2:15</td><td>90 s</td><td>2-3</td><td>Hitchcock&#x27;s bomb in one frame. Ray counts in the foreground while Brandt walks toward him in the background, and the audience watches the distance close: ten feet, then four. The turn is Teddy stepping out of the frame, and Ray seeing it.</td></tr><tr><td><a href="#SH050">SH050</a></td><td>The keys came up</td><td>3:45</td><td>110 s</td><td>3-5</td><td>The hiding place is a trap that works both ways. Brandt&#x27;s bubbles on the surface are the clock: they go away, turn, come back. Ray&#x27;s only move is to give up the thing they want. The man above him can&#x27;t swim. The man below is coming up.</td></tr><tr><td><a href="#SH060">SH060</a></td><td>Two shots</td><td>5:35</td><td>55 s</td><td>5-6</td><td>Self-defense, then a choice, then a feeling nobody admits. The first shot saves him. The second he decides. The laugh comes out of him before the shame does.</td></tr><tr><td><a href="#SH070">SH070</a></td><td>The shadow</td><td>6:30</td><td>35 s</td><td>6</td><td>Time passing in one frame. The chair&#x27;s shadow is the clock. When he wakes, his own blood has glued him to his boat.</td></tr><tr><td><a href="#SH080">SH080</a></td><td>The towel</td><td>7:05</td><td>45 s</td><td>6</td><td>The room where they planned it, used to survive it. He packs the wound with the towel the killer dried the gun with, and eats the sandwiches he made for them.</td></tr><tr><td><a href="#SH090">SH090</a></td><td>Eight rungs</td><td>7:50</td><td>75 s</td><td>6-7</td><td>The whole film in one obstacle: eight rungs between him and the radio. He fails, invents a method, faints inside it, and the method catches him. One frame, afternoon to sunset.</td></tr><tr><td><a href="#SH100">SH100</a></td><td>Wires</td><td>9:05</td><td>40 s</td><td>7</td><td>He fixes what his killer broke, with his teeth, and sends the call he turned off this morning.</td></tr><tr><td><a href="#SH110">SH110</a></td><td>One</td><td>9:45</td><td>60 s</td><td>7-8</td><td>The lie he will live with, and a choice he can&#x27;t know the answer to. He gives the Coast Guard a story with himself left out, then runs at two lights that may be rescue or the owners of the bales.</td></tr></tbody></table></div>
+<p class="seam">Total 10:45. The orange bars are the two centerpiece shots. Times are a staged estimate from the storyboard, to be checked against a read-through.</p>
+</div></section>
+
+<div id="board" class="wrap" style="padding-top:40px"><h2>Storyboard</h2><p>Every shot with its frames, its camera, the story inside it, and its beats on the animatic clock. Scene numbers link to the screenplay below.</p></div>
+<div class="wrap">
+<section class="shot" id="SH010">
+  <header><h3><b>SH010</b> The drop</h3>
+  <p class="meta">0:00 to 0:40 · 40 s · Underwater, Cay Sal Bank, day, to the surface · script p. 1, scene <a href="#scene-1">1</a>, <a href="#scene-2">2</a></p></header>
+  <div class="pics"><img class="fr" src="refs/frame05_bales_v1.webp" alt=""><img class="fr" src="refs/look_frame_v1.webp" alt=""></div>
+  <div class="sb"><div><p class="story">The cargo leads us to the men. We meet the bales before the people, and the Coast Guard warning grows louder as we rise: the danger is announced before anyone is on screen.</p>
+  <p class="cam"><b>Camera.</b> Starts on the sand at the strobe, rises with the bales to the surface and breaks through at the waterline, half under and half over (the Jaws glass box). Holds on Miss Alma.</p>
+  <p class="seam">Hidden joins: 1, at the surface break.</p></div>
+  <ol class="beats"><li><time>0:00</time><span>A strobe blinks every two seconds beside a small grey box, forty feet down. Faint radio.</span></li><li><time>0:08</time><span>A diver&#x27;s knife saws the lashing. The bales tear loose.</span></li><li><time>0:16</time><span>The camera rises with the last bale, turning, air leaking. &quot;Armed boarding near Cay Sal Bank. Mariners use caution.&quot;</span></li><li><time>0:28</time><span>The waterline: Miss Alma, white and small on the bank. Hands haul the bale aboard.</span></li></ol></div>
+</section>
+<section class="shot" id="SH020">
+  <header><h3><b>SH020</b> Wreck divers</h3>
+  <p class="meta">0:40 to 1:15 · 35 s · Flybridge, day · script p. 1, scene <a href="#scene-2">2</a></p></header>
+  <div class="pics"><img class="fr" src="refs/look_frame_v1.webp" alt=""><div class="miss"><b>Frame to make</b><span>Midjourney prompt 11, midjourney-prompts.md</span></div></div>
+  <div class="sb"><div><p class="story">The lie and the stain. Ray tells a friend he has wreck divers aboard, looks down at brown water on his white deck, and turns the radio down to nothing. He chooses not to hear.</p>
+  <p class="cam"><b>Camera.</b> Close on Ray&#x27;s hand nudging the throttles, up to his face for the radio, then past his shoulder down to the foredeck, and back to him.</p>
+  <p class="seam">Hidden joins: 1, on the move past his shoulder.</p></div>
+  <ol class="beats"><li><time>0:40</time><span>Ray&#x27;s hand nudges the throttles. Radio: &quot;Bank man was on the dock again. Asking where you keep her.&quot;</span></li><li><time>0:50</time><span>&quot;Tell him Monday.&quot; &quot;What are you doing out at Cay Sal anyway?&quot; &quot;Wreck divers.&quot;</span></li><li><time>1:00</time><span>Over his shoulder, down: Teddy heaves a bale onto the white foredeck. Brown water spreads.</span></li><li><time>1:08</time><span>Ray looks at the stain. He turns the radio down to nothing.</span></li></ol></div>
+</section>
+<section class="shot" id="SH030">
+  <header><h3><b>SH030</b> The plan</h3>
+  <p class="meta">1:15 to 2:15 · 60 s · Salon, minutes later · script p. 1-2, scene <a href="#scene-3">3</a></p></header>
+  <div class="pics"><img class="fr" src="refs/frame06_cabin_v1.webp" alt=""></div>
+  <div class="sb"><div><p class="story">Two men turn a murder into a payment. Ray is in every second of the shot as footsteps overhead. When the footsteps stop, both men freeze. Then the anchor chain roars, and Teddy calls him down.</p>
+  <p class="cam"><b>Camera.</b> Starts on the cabin ceiling under Ray&#x27;s footsteps, tilts down past the sandwiches and the satellite phone, then circles the table slowly while they talk. Ends on Teddy looking up.</p>
+  <p class="seam">Hidden joins: 2, on Brandt&#x27;s back crossing the lens.</p></div>
+  <ol class="beats"><li><time>1:15</time><span>The ceiling. Footsteps cross it. Tilt down: sandwiches in plastic wrap, a satellite phone, a red dot blinking over Cay Sal.</span></li><li><time>1:25</time><span>Brandt dries a pistol with a dish towel. Teddy at the porthole, store tags on his shirt. &quot;He made us sandwiches.&quot; &quot;So eat one.&quot;</span></li><li><time>1:37</time><span>&quot;We could just pay him.&quot; &quot;He&#x27;s a man who knows where the drop is.&quot; The magazine slides in.</span></li><li><time>1:51</time><span>&quot;You pay him. Five short, so he counts it twice. When he counts, you step out of the way.&quot; Teddy nods.</span></li><li><time>2:03</time><span>The footsteps stop. Both look up. The anchor chain roars out. &quot;Ray! Come down and get paid!&quot;</span></li></ol></div>
+</section>
+<section class="shot" id="SH040">
+  <header><h3><b>SH040</b> The count</h3>
+  <p class="meta">2:15 to 3:45 · 90 s · Flybridge, bow, under the hull · script p. 2-3, scene <a href="#scene-4">4</a>, <a href="#scene-5">5</a>, <a href="#scene-6">6</a></p></header>
+  <div class="pics"><img class="fr" src="refs/frame07_count_v1.webp" alt=""></div>
+  <div class="sb"><div><p class="story">Hitchcock&#x27;s bomb in one frame. Ray counts in the foreground while Brandt walks toward him in the background, and the audience watches the distance close: ten feet, then four. The turn is Teddy stepping out of the frame, and Ray seeing it.</p>
+  <p class="cam"><b>Camera.</b> From the keys in Ray&#x27;s hand, down the ladder with him, leading him along the side deck to the bow. A deep frame: Ray and Teddy in front, the cabin door behind. Over the rail with him and under the water.</p>
+  <p class="seam">Hidden joins: 3: Ray behind the ladder, Teddy crossing the lens, the plunge.</p></div>
+  <ol class="beats"><li><time>2:15</time><span>Engines off. Ray pulls the two keys on their orange foam float and pushes them deep into his pocket.</span></li><li><time>2:25</time><span>Down the ladder, forward along the side deck to the bow, where Teddy holds a thick bank envelope.</span></li><li><time>2:40</time><span>&quot;Count it.&quot; &quot;I trust you.&quot; &quot;Just count it, Ray.&quot; He licks his thumb. Deep in the frame, Brandt comes out of the cabin door, one hand behind his back.</span></li><li><time>2:55</time><span>&quot;Twenty. We said twenty-five.&quot; &quot;Count it again.&quot; Brandt ten feet behind him. Then four.</span></li><li><time>3:10</time><span>Teddy steps out of the frame. Ray sees him go, turns and swings the envelope at the gun. The shot goes low, into his thigh.</span></li><li><time>3:20</time><span>Over the rail with him: bills burst over the water. Under, in his own bubbles. A second shot dies an arm&#x27;s length from his face.</span></li><li><time>3:35</time><span>He pulls himself down and away, a hand on the keel, a thread of blood, under the propellers.</span></li></ol></div>
+</section>
+<section class="shot" id="SH050">
+  <header><h3><b>SH050</b> The keys came up</h3>
+  <p class="meta">3:45 to 5:35 · 110 s · Under the swim platform, underwater · script p. 3-5, scene <a href="#scene-7">7</a>, <a href="#scene-8">8</a></p></header>
+  <div class="pics"><img class="fr" src="refs/frame08_stern_v1.webp" alt=""></div>
+  <div class="sb"><div><p class="story">The hiding place is a trap that works both ways. Brandt&#x27;s bubbles on the surface are the clock: they go away, turn, come back. Ray&#x27;s only move is to give up the thing they want. The man above him can&#x27;t swim. The man below is coming up.</p>
+  <p class="cam"><b>Camera.</b> In the hand-high gap under the teak, at the waterline, Ray&#x27;s face half in the water. A crack of light above. Past the transom, the open sea where the bubbles travel. Then under with both men, and down with Teddy.</p>
+  <p class="seam">Hidden joins: 3: the float flaring in the sun, the pull, the water surface.</p></div>
+  <ol class="beats"><li><time>3:45</time><span>Ray surfaces in the shade under the teak, mouth on the wood. The orange float rises out of his pocket; he catches it and holds it shut under the water.</span></li><li><time>3:57</time><span>Above: feet, the ladder. &quot;Keys are gone. He&#x27;s down there in the coral with them.&quot; Wires torn, a spark. &quot;Watch the water.&quot;</span></li><li><time>4:09</time><span>Through the crack: Teddy&#x27;s new boat shoes, the pistol a foot above Ray&#x27;s face, one hand locked on the dive ladder.</span></li><li><time>4:19</time><span>Past the transom, Brandt&#x27;s bubbles move away toward the bow. A long minute. They turn and come straight back.</span></li><li><time>4:35</time><span>Ray opens his hand. The float bobs out into the sun. &quot;Brandt! The keys came up!&quot; Teddy lies down and reaches.</span></li><li><time>4:47</time><span>Ray&#x27;s hand takes the wrist and pulls. Teddy goes in headfirst; the pistol stops at the edge. Teddy&#x27;s thumb finds the bullet hole. Ray screams under water.</span></li><li><time>5:01</time><span>A fingernail opens Ray&#x27;s cheek. Ray takes a breath, hooks the bottom rung of the dive ladder and pulls them both under.</span></li><li><time>5:11</time><span>The silver cough. The convulsions. The store tag floats up and turns in front of Ray&#x27;s eyes.</span></li><li><time>5:25</time><span>Ray lets go. Teddy sinks, arms out, looking up. Forty feet below, a diver looks up and kicks off the bottom.</span></li></ol></div>
+</section>
+<section class="shot" id="SH060">
+  <header><h3><b>SH060</b> Two shots</h3>
+  <p class="meta">5:35 to 6:30 · 55 s · Swim platform · script p. 5-6, scene <a href="#scene-9">9</a></p></header>
+  <div class="pics"><img class="fr por" src="refs/brandt_v1.webp" alt=""><div class="miss"><b>Frame to make</b><span>Midjourney prompt 12, midjourney-prompts.md</span></div></div>
+  <div class="sb"><div><p class="story">Self-defense, then a choice, then a feeling nobody admits. The first shot saves him. The second he decides. The laugh comes out of him before the shame does.</p>
+  <p class="cam"><b>Camera.</b> Low on the teak beside Ray, the dive ladder in the frame. It never leaves his level.</p>
+  <p class="seam">Hidden joins: 1, on a muzzle flash.</p></div>
+  <ol class="beats"><li><time>5:35</time><span>Ray drags his chest onto the teak. His hand finds the pistol. At the dive ladder the water boils.</span></li><li><time>5:43</time><span>Brandt comes up fast, mask on his forehead, the dive knife in his fist. Ray fires: the chest. The knife drops.</span></li><li><time>5:51</time><span>&quot;Ray. It wasn&#x27;t my --&quot; Ray crawls closer and fires into his throat from three feet.</span></li><li><time>6:01</time><span>The hand stays locked on the rung. Ray opens the fingers one at a time. The weight belt takes Brandt down.</span></li><li><time>6:11</time><span>Ray on his back, the pistol on his chest. He laughs and can&#x27;t stop. The laugh turns into retching.</span></li><li><time>6:23</time><span>He peels a wet hundred off the teak and pockets it, and fishes out the orange float.</span></li></ol></div>
+</section>
+<section class="shot" id="SH070">
+  <header><h3><b>SH070</b> The shadow</h3>
+  <p class="meta">6:30 to 7:05 · 35 s · Cockpit, late morning · script p. 6, scene <a href="#scene-9">9</a>, <a href="#scene-10">10</a>, <a href="#scene-11">11</a></p></header>
+  <div class="pics"><div class="miss"><b>Frame to make</b><span>Midjourney prompt 13, midjourney-prompts.md</span></div></div>
+  <div class="sb"><div><p class="story">Time passing in one frame. The chair&#x27;s shadow is the clock. When he wakes, his own blood has glued him to his boat.</p>
+  <p class="cam"><b>Camera.</b> High and locked, straight down on the cockpit: the transom door, the fighting chair, the deck.</p>
+  <p class="seam">Hidden joins: 1, inside the time-lapse.</p></div>
+  <ol class="beats"><li><time>6:30</time><span>The transom door opens. Ray crawls in, pulls himself up on the fighting chair, goes grey and drops.</span></li><li><time>6:40</time><span>The frame holds. The chair&#x27;s shadow crawls three feet across the deck. Flies on his face.</span></li><li><time>6:52</time><span>His eyes open. The shirt is glued to the deck by his blood. He pulls; the long ripping sound.</span></li></ol></div>
+</section>
+<section class="shot" id="SH080">
+  <header><h3><b>SH080</b> The towel</h3>
+  <p class="meta">7:05 to 7:50 · 45 s · Salon · script p. 6, scene <a href="#scene-12">12</a></p></header>
+  <div class="pics"><img class="fr" src="refs/frame06_cabin_v1.webp" alt=""></div>
+  <div class="sb"><div><p class="story">The room where they planned it, used to survive it. He packs the wound with the towel the killer dried the gun with, and eats the sandwiches he made for them.</p>
+  <p class="cam"><b>Camera.</b> The same frame that opened SH030 (the sandwiches, the dish towel), now with nobody at the table. Ray drags himself into it.</p>
+  <p class="seam">Hidden joins: 1, on the couch cushion.</p></div>
+  <ol class="beats"><li><time>7:05</time><span>The sandwiches, the dish towel. Ray drags himself in. Water from the fridge, in sips.</span></li><li><time>7:15</time><span>He tears the towel into strips and packs the hole in the back of his thigh. He screams into the couch cushion.</span></li><li><time>7:30</time><span>Then the front. Electrical tape, around and around, until the roll runs out.</span></li><li><time>7:40</time><span>He unwraps a sandwich and eats it in three bites.</span></li></ol></div>
+</section>
+<section class="shot" id="SH090">
+  <header><h3><b>SH090</b> Eight rungs</h3>
+  <p class="meta">7:50 to 9:05 · 75 s · Cockpit and flybridge ladder, afternoon to sunset · script p. 6-7, scene <a href="#scene-13">13</a>, <a href="#scene-14">14</a></p></header>
+  <div class="pics"><img class="fr" src="refs/frame09_ladder_v1.webp" alt=""></div>
+  <div class="sb"><div><p class="story">The whole film in one obstacle: eight rungs between him and the radio. He fails, invents a method, faints inside it, and the method catches him. One frame, afternoon to sunset.</p>
+  <p class="cam"><b>Camera.</b> Locked from the cockpit corner: the whole ladder in frame, the radio antenna at the top against the sky. The light moves. The camera doesn&#x27;t.</p>
+  <p class="seam">Hidden joins: 2: the faint and the change of light.</p></div>
+  <ol class="beats"><li><time>7:50</time><span>Shivering in the heat at the foot of the ladder. Rung one. Rung two. The leg hits the steel, something tears, he slides back.</span></li><li><time>8:05</time><span>He drags a dock line back, ties a bowline around his chest, ties the other end to the rung.</span></li><li><time>8:20</time><span>A rung up, the tail tied above, the knot below untied. His sight goes grey, his hands open. The rope catches him.</span></li><li><time>8:35</time><span>Same frame, red light. His eyes open. Rung five: a full minute. Rung six: forehead on the steel. Rung seven: with his teeth.</span></li><li><time>8:55</time><span>He rolls over the top onto the flybridge.</span></li></ol></div>
+</section>
+<section class="shot" id="SH100">
+  <header><h3><b>SH100</b> Wires</h3>
+  <p class="meta">9:05 to 9:45 · 40 s · Flybridge, dusk · script p. 7, scene <a href="#scene-15">15</a></p></header>
+  <div class="pics"><div class="miss"><b>Frame to make</b><span>Midjourney prompt 14, midjourney-prompts.md</span></div></div>
+  <div class="sb"><div><p class="story">He fixes what his killer broke, with his teeth, and sends the call he turned off this morning.</p>
+  <p class="cam"><b>Camera.</b> Behind his shoulder, a slow push from the helm seat to the chart screen.</p>
+  <p class="seam">Hidden joins: 1, in the engine smoke.</p></div>
+  <ol class="beats"><li><time>9:05</time><span>The panel under the wheel hangs open. Both keys: nothing.</span></li><li><time>9:13</time><span>He strips the torn wires with his teeth and twists the pairs. Black smoke; the diesels catch.</span></li><li><time>9:23</time><span>The anchor chain clatters aboard. The radio back up from zero. The red cover: DISTRESS. WAITING FOR ACK.</span></li><li><time>9:35</time><span>BOOT KEY, GO TO. The bow swings north. His head goes down on the wheel.</span></li></ol></div>
+</section>
+<section class="shot" id="SH110">
+  <header><h3><b>SH110</b> One</h3>
+  <p class="meta">9:45 to 10:45 · 60 s · Flybridge, night · script p. 7-8, scene <a href="#scene-16">16</a></p></header>
+  <div class="pics"><img class="fr" src="refs/frame10_lights_v1.webp" alt=""></div>
+  <div class="sb"><div><p class="story">The lie he will live with, and a choice he can&#x27;t know the answer to. He gives the Coast Guard a story with himself left out, then runs at two lights that may be rescue or the owners of the bales.</p>
+  <p class="cam"><b>Camera.</b> Low on the green glowing wake, then forward along the boat and up to the flybridge as the radio wakes him. Ends behind him, the two lights ahead.</p>
+  <p class="seam">Hidden joins: 1, rising past the flybridge rail.</p></div>
+  <ol class="beats"><li><time>9:45</time><span>The wake glows green. The camera travels forward to the flybridge. The radio is talking.</span></li><li><time>9:55</time><span>&quot;What is the nature of your distress?&quot; Below him, the strobe blinks on the bales. &quot;I&#x27;m shot. Pirates.&quot;</span></li><li><time>10:07</time><span>&quot;How many persons on board?&quot; He looks back at the black water. &quot;One.&quot;</span></li><li><time>10:17</time><span>Navigation lights on. Ahead, two lights, low, close together, coming. &quot;Is that you?&quot; &quot;Miss Alma, stand by.&quot;</span></li><li><time>10:31</time><span>The pistol on the seat beside him. Throttles forward. The bow lifts and runs at the lights. Cut to black.</span></li></ol></div>
+</section></div>
+
+<section class="band" id="animatic"><div class="wrap">
+<h2>Animatic</h2>
+<video controls preload="metadata" poster="refs/frame10_lights_v1.webp" src="animatic/shot-at-sea_animatic_v1.mp4"></video>
+<p class="vidnote" style="display:none">The animatic (10:45) is a separate file sent with this document: shot-at-sea_animatic_v1.mp4.</p>
+<p class="seam">Every beat of the storyboard on the film's clock, 10:45. Shots without a frame yet run as text cards.</p>
+</div></section>
+
+<section class="band" id="making"><div class="wrap two">
+<div>
+<h2>Making it</h2>
+<p>Made on Higgsfield with Seedance 2.5, which renders up to 30 seconds in one generation. A long take is built from a chain of generations joined where the eye can't see a join: a body crossing the lens, the water line, a muzzle flash, a change of light. Each shot above lists its joins.</p>
+<p>The faces and the boat are held across shots with reference stills: the three men from the character frames, the boat from a 3D model of MISS ALMA.</p>
+</div>
+<div>
+<table>
+<tr><td>Running time</td><td>10:45</td></tr>
+<tr><td>Shots / cuts</td><td>11 / 10</td></tr>
+<tr><td>Generations, one pass</td><td>28</td></tr>
+<tr><td>One pass at 480p (3 credits/s)</td><td>1,935 credits</td></tr>
+<tr><td>One pass at 720p (7 credits/s)</td><td>4,515 credits</td></tr>
+</table>
+<p class="seam">Prices from Higgsfield checks on 2026-11-09, to be checked again before any generation. A real shoot needs several takes per generation.</p>
+</div>
+<div style="grid-column:1/-1"><img src="boat/miss-alma_3d_v1_views.png" alt="" style="width:100%;display:block;margin-top:10px"><p class="seam">MISS ALMA, 3D model views (generated from a reference photo).</p></div>
+</div></section>
+
+<section class="script" id="script"><div class="page">
+<h2>The screenplay, with the director's notes</h2>
+<p style="font-family:Inter,sans-serif">Draft 13. The notes in orange boxes explain the boat, the facts and the intent behind each moment. Shot numbers at the right of each scene heading link to the storyboard.</p>
+<p class="note">WHAT IT&#x27;S ABOUT. How an ordinary man ends up killing. Three men in this film use soft words to do hard things. Ray calls smuggling &quot;wreck divers.&quot; Teddy and Brandt plan a murder as &quot;paying him.&quot; When Ray kills, he uses no words at all: his body does it, and for a moment it feels good. The words come afterwards: &quot;Pirates.&quot; &quot;One.&quot; Researchers have named both orders: excuses that make the act possible (Sykes and Matza, Bandura), and excuses that come after it (Grossman). The audience wants these men dead. Afterwards Ray lies about what he did.</p>
+<p class="note">REAL ROOTS. In July 1983 federal agents sealed the road into Everglades City, Florida, and arrested a large share of its men: fishermen who had turned to smuggling when fishing stopped paying. Ray is the same kind of man, forty years later. To verify the numbers.</p>
+<p class="tr">FADE IN:</p>
+<h4 class="sh" id="scene-1"><span>1</span>EXT. CAY SAL BANK - UNDERWATER - DAY<em><a href="#SH010">SH010</a></em></h4>
+<p class="ac">Forty feet down, on sand between coral heads, three black bales are lashed to a cinder block. Taped to the top bale, a strobe fires every two seconds beside a small grey box with a stub antenna.</p>
+<p class="note">The grey box is a GPS tracker: it reports the load&#x27;s position by satellite once it is out of the water. It rides up with the bales.</p>
+<p class="ac">A diver&#x27;s knife saws the lashing. The bales tear loose and rise toward the light one after another, turning, air leaking from the plastic.</p>
+<div class="dg"><p class="cue">COAST GUARD (V.O.)</p><p class="par">(radio, faint)</p><p class="dl">Securité, securité, securité. Coast Guard Sector Key West. Armed boarding of a recreational vessel near Cay Sal Bank. Mariners use caution.</p></div>
+<p class="note">A Coast Guard safety broadcast, announced on channel 16, the channel every boat keeps on. It tells us these waters are dangerous before we see anyone. To verify: whether Key West would make this call for Bahamian waters, whether it carries this far, and whether the message is read on 16 or 22A. A shore station&#x27;s tall, powerful antenna can be heard much farther away than a boat&#x27;s low one can answer.</p>
+<h4 class="sh" id="scene-2"><span>2</span>EXT. MISS ALMA - FLYBRIDGE - DAY<em><a href="#SH010">SH010</a> <a href="#SH020">SH020</a></em></h4>
+<p class="note">THE BOAT. An old sport-fisher, about 50 feet. The FLYBRIDGE is the open upper deck on the cabin roof: the wheel, the engine controls and the radio are up here. The only way up is an eight-rung steel ladder from the COCKPIT, the open deck at the back. The TRANSOM is the back wall; below it, at water level, the SWIM PLATFORM, a teak shelf with a short dive ladder. The film is Ray trying to get from the water back up to this seat.</p>
+<p class="ac">RAY BOYD, 58, Keys charter captain, holds the boat over the dive spot with small nudges of the throttles. The rails are polished. The teak is oiled.</p>
+<div class="dg"><p class="cue">FISHERMAN (V.O.)</p><p class="par">(radio)</p><p class="dl">Ray. Bank man was on the dock again. Asking where you keep her.</p></div>
+<div class="dg"><p class="cue">RAY</p><p class="par">(into the mic)</p><p class="dl">Tell him Monday.</p></div>
+<div class="dg"><p class="cue">FISHERMAN (V.O.)</p><p class="par">(radio)</p><p class="dl">What are you doing out at Cay Sal anyway?</p></div>
+<div class="dg"><p class="cue">RAY</p><p class="dl">Wreck divers.</p></div>
+<p class="note">Another fishing boat on the bank, on a working channel. Two lines of motive: Monday the bank takes his boat. And the first soft word: &quot;wreck divers.&quot;</p>
+<p class="ac">Teddy heaves the bales onto the white foredeck. They leave brown water on it. Ray looks at the stain. Then he turns the radio down to nothing.</p>
+<p class="note">He keeps this boat spotless. The radio goes down so he won&#x27;t hear the Coast Guard while he does this.</p>
+<h4 class="sh" id="scene-3"><span>3</span>INT. MISS ALMA - SALON - MINUTES LATER<em><a href="#SH030">SH030</a></em></h4>
+<p class="note">The SALON is the cabin inside the boat: a small kitchen (the GALLEY), a table, a couch.</p>
+<p class="ac">BRANDT, 30s, wetsuit peeled to the waist, sits at the galley table drying a pistol with a dish towel. On the table: a plate of sandwiches in plastic wrap, and a satellite phone. On its screen, a sea chart. A red dot blinks over Cay Sal.</p>
+<p class="ac">TEDDY, 50s, soft, in a fishing shirt with the store tags still on, stands at the porthole, sweating.</p>
+<p class="ac">Overhead, on the cabin roof, Ray&#x27;s footsteps.</p>
+<div class="dg"><p class="cue">TEDDY</p><p class="dl">He made us sandwiches.</p></div>
+<div class="dg"><p class="cue">BRANDT</p><p class="dl">So eat one.</p></div>
+<div class="dg"><p class="cue">TEDDY</p><p class="dl">We could just pay him. He&#x27;s a fisherman.</p></div>
+<div class="dg"><p class="cue">BRANDT</p><p class="dl">He&#x27;s a man who knows where the drop is. They use this spot every month.</p></div>
+<p class="ac">Brandt slides the magazine in.</p>
+<div class="dg"><p class="cue">BRANDT</p><p class="dl">It&#x27;s not your decision, Teddy. Or mine. You don&#x27;t do anything. You pay him. Five short, so he counts it twice. When he counts, you step out of the way.</p></div>
+<div class="dg"><p class="cue">TEDDY</p><p class="dl">And the money?</p></div>
+<div class="dg"><p class="cue">BRANDT</p><p class="dl">Comes back to you. We meet their boat at dark.</p></div>
+<p class="ac">Teddy looks at the envelope in his hand for a while. He nods.</p>
+<p class="note">The plan, step by step, so the audience can watch it happen: short the money, Ray counts twice, Teddy steps out of the line of fire, Brandt shoots. The motive: Ray knows a drop site that gets used every month, and Teddy gets the money back. And Brandt&#x27;s two excuses, each a mechanism researchers have named: the decision belongs to someone else (&quot;their boat&quot;), and the act is split so nobody is the killer. A satellite phone works where cell phones don&#x27;t. The red dot is the tracker on the bales: whoever owns them can see where they are. To verify how such trackers report.</p>
+<p class="ac">Overhead, the footsteps stop. Both men look up at the ceiling.</p>
+<p class="ac">The anchor chain roars out up in the bow.</p>
+<p class="note">For a second we think Ray heard. He was only dropping the anchor.</p>
+<div class="dg"><p class="cue">TEDDY</p><p class="par">(calling up)</p><p class="dl">Ray! Come down and get paid!</p></div>
+<p class="note">Now the audience knows. Hitchcock&#x27;s bomb under the table: every second from here is suspense, because we know and Ray doesn&#x27;t.</p>
+<h4 class="sh" id="scene-4"><span>4</span>EXT. MISS ALMA - FLYBRIDGE - CONTINUOUS<em><a href="#SH040">SH040</a></em></h4>
+<p class="ac">Ray shuts down both engines. He pulls the two ignition keys, clipped to an orange foam float, and pushes them deep into his shorts pocket.</p>
+<p class="note">Keys on a boat ride on a foam float so they don&#x27;t sink if dropped. Pocketing them is habit. That habit is the reason the killers will need his body, and the float becomes his weapon.</p>
+<h4 class="sh" id="scene-5"><span>5</span>EXT. MISS ALMA - BOW - MOMENTS LATER<em><a href="#SH040">SH040</a></em></h4>
+<p class="ac">Ray stands by the bales. Teddy hands him a thick bank envelope.</p>
+<div class="dg"><p class="cue">TEDDY</p><p class="dl">Count it.</p></div>
+<div class="dg"><p class="cue">RAY</p><p class="dl">I trust you.</p></div>
+<div class="dg"><p class="cue">TEDDY</p><p class="dl">Just count it, Ray.</p></div>
+<p class="ac">Ray counts, licking his thumb, lips moving.</p>
+<p class="ac">Behind him, Brandt comes out of the cabin door and along the side deck, barefoot, one hand behind his back.</p>
+<div class="dg"><p class="cue">RAY</p><p class="dl">Twenty. We said twenty-five.</p></div>
+<div class="dg"><p class="cue">TEDDY</p><p class="dl">Count it again.</p></div>
+<p class="ac">Ray starts again. Brandt is ten feet behind him. Then four.</p>
+<p class="ac">Teddy steps out of the way.</p>
+<p class="ac">Ray sees him do it. He turns, all the way around, and swings the envelope at the gun.</p>
+<p class="ac">The shot goes low. It hits him in the front of the left thigh. The leg folds, he goes into the rail and over it, and the bills burst over the water.</p>
+<p class="note">The plan breaks on its own signal: Ray sees Teddy move. Turning into the gun pushes the shot down from his back to his leg. A pistol round in the thigh doesn&#x27;t throw a man; his leg gives out.</p>
+<h4 class="sh" id="scene-6"><span>6</span>EXT. CAY SAL BANK - UNDERWATER - CONTINUOUS<em><a href="#SH040">SH040</a></em></h4>
+<p class="ac">He sinks in his own bubbles.</p>
+<p class="ac">Above him, broken by the ripples, a head and a pistol lean out against the sky. A second shot punches a white line into the water and dies an arm&#x27;s length from his face.</p>
+<p class="note">Water stops a pistol round within a few feet. To verify the distance.</p>
+<p class="ac">Ray rolls and pulls himself down and away, toward the dark shape of his hull, swimming with his arms. His hand finds the keel without looking for it.</p>
+<p class="note">Ray scrapes barnacles off this hull himself every month. The KEEL is the spine along the bottom.</p>
+<p class="ac">A thread of blood unrolls from his thigh.</p>
+<p class="ac">He pulls himself under the two propellers and comes up beneath the stern.</p>
+<h4 class="sh" id="scene-7"><span>7</span>EXT. MISS ALMA - UNDER THE SWIM PLATFORM - CONTINUOUS<em><a href="#SH050">SH050</a></em></h4>
+<p class="ac">He surfaces into the shade under the swim platform: a gap the height of a hand between the teak and the water. He presses his mouth to the wood and takes small, silent breaths.</p>
+<p class="note">The one blind spot on the boat. From the deck you can&#x27;t see under it.</p>
+<p class="ac">The foam float works out of his pocket and rises. He catches it and holds it shut in his fist under the water.</p>
+<p class="ac">Feet run aft. Someone climbs the ladder.</p>
+<div class="dg"><p class="cue">BRANDT (O.S.)</p><p class="dl">Keys are gone. He&#x27;s down there in the coral with them.</p></div>
+<p class="ac">A knife pries at the helm panel. Wires tear loose. A spark, a curse.</p>
+<p class="note">Brandt tries to hot-wire the engines, fails, and leaves a mess Ray will have to fix tonight.</p>
+<div class="dg"><p class="cue">BRANDT (O.S.)</p><p class="dl">I&#x27;ll go down for them. Take this. Watch the water.</p></div>
+<p class="ac">Through a crack in the teak, Ray watches Teddy&#x27;s boat shoes step onto the platform. Teddy kneels with the pistol a foot above Ray&#x27;s face, one hand locked on the dive ladder, not looking at the water.</p>
+<p class="note">Teddy can&#x27;t swim. This is the only hint.</p>
+<p class="ac">Amidships, Brandt rolls backward off the side of the boat in full scuba gear. His bubbles break the surface and move away toward the bow. A long minute. Then they turn and come back, straight toward the stern.</p>
+<p class="note">A diver&#x27;s exhaled air rises, so his bubbles on the surface show where he is. In a minute Brandt will be under the platform, looking up at Ray&#x27;s legs.</p>
+<p class="ac">Ray opens his hand.</p>
+<p class="ac">The orange float bobs out from under the teak into the sun.</p>
+<div class="dg"><p class="cue">TEDDY (O.S.)</p><p class="dl">Brandt! The keys came up!</p></div>
+<p class="note">From Teddy&#x27;s side it makes sense: the body is down in the coral, the foam float has worked loose.</p>
+<p class="ac">It&#x27;s out of reach. Teddy lets go of the ladder, lies down on his stomach on the teak, the pistol in his left hand, his right arm stretching.</p>
+<p class="ac">Ray&#x27;s hand comes out of the shadow, closes on his wrist and pulls.</p>
+<p class="ac">Teddy goes in headfirst. The pistol clatters on the teak and stops at the edge.</p>
+<p class="ac">Ray keeps the wrist and drags him under.</p>
+<p class="ac">Teddy comes up choking and grabs Ray. His hand finds Ray&#x27;s thigh and closes on it. His thumb goes into the bullet hole.</p>
+<p class="ac">Ray screams with his mouth underwater.</p>
+<p class="note">A drowning man grabs whatever is close and climbs it to get his mouth up. Teddy only wants air.</p>
+<p class="ac">Teddy climbs him, knees in his stomach, pushing him under. A fingernail opens Ray&#x27;s cheek.</p>
+<p class="ac">Ray takes a breath. He wraps one arm around Teddy&#x27;s chest, hooks the other through the bottom rung of the dive ladder, and pulls them both under.</p>
+<p class="note">Two men with air in their lungs float. Ray needs something to pull down on: the ladder.</p>
+<h4 class="sh" id="scene-8"><span>8</span>EXT. MISS ALMA - UNDERWATER - CONTINUOUS<em><a href="#SH050">SH050</a></em></h4>
+<p class="ac">Teddy&#x27;s hands tear at Ray&#x27;s face. Ray holds on.</p>
+<p class="ac">Teddy&#x27;s mouth opens. The air comes out of him in one silver cough. Then the sea goes in. His whole body jerks, again, again.</p>
+<p class="note">Drowning isn&#x27;t quiet underwater. When the air runs out the body inhales by reflex, the lungs take water, and convulsions follow. Ray holds him through all of it.</p>
+<p class="ac">Teddy&#x27;s hands slow. They stop. The store tag on his shirt floats up on its plastic thread and turns in front of Ray&#x27;s eyes.</p>
+<p class="ac">Ray lets go. Teddy sinks, arms out, looking up. Forty feet below, a diver looks up and kicks off the bottom.</p>
+<h4 class="sh" id="scene-9"><span>9</span>EXT. MISS ALMA - SWIM PLATFORM - CONTINUOUS<em><a href="#SH060">SH060</a> <a href="#SH070">SH070</a></em></h4>
+<p class="ac">Ray breaks the surface, choking, and drags his chest onto the teak. His hand finds the pistol.</p>
+<p class="ac">At the dive ladder the water boils. Brandt comes up fast, mask pushed up on his forehead, the regulator out of his mouth, the dive knife in his fist. He grabs the ladder and comes up it at Ray.</p>
+<p class="ac">Ray fires. The bullet takes Brandt in the chest. The knife drops into the water.</p>
+<p class="ac">Brandt hangs on the ladder by one hand. Blood comes out of his mouth with the words.</p>
+<div class="dg"><p class="cue">BRANDT</p><p class="dl">Ray. It wasn&#x27;t my --</p></div>
+<p class="ac">Ray crawls closer and fires again, into his throat, from three feet.</p>
+<p class="ac">The hand stays locked on the rung. Ray reaches over and opens the fingers one at a time.</p>
+<p class="ac">Brandt slides off the ladder. His weight belt takes him down.</p>
+<p class="note">The first shot is self-defense: Brandt is coming at him with a knife. The second is a choice. Brandt dies starting the excuse he gave Teddy, and Ray doesn&#x27;t let him finish it.</p>
+<p class="ac">Ray lies on the teak with the pistol on his chest.</p>
+<p class="ac">He laughs. He can&#x27;t stop. It shakes his whole body on the teak.</p>
+<p class="note">Grossman, who interviewed soldiers about killing, describes a rush of elation right after a kill. Few people admit it. The audience will feel it too, because they wanted these men dead.</p>
+<p class="ac">The laughter turns into retching. He throws up seawater over the edge.</p>
+<p class="note">Then the remorse. Grossman&#x27;s order: elation, remorse, then the excuses.</p>
+<p class="ac">A wet hundred-dollar bill has drifted against the platform. He peels it off and pockets it, and fishes out the orange float, turning in the slack water behind the transom.</p>
+<p class="note">An anchored boat lies with the current, so whatever floats drifts aft along her sides and can circle behind her stern. To verify. Half dead, he still picks up the money.</p>
+<p class="note">PART THREE: the climb home. The longest part.</p>
+<p class="ac">Blood wells from the hole in the front of his thigh. He reaches under the leg and finds the exit hole at the back, bigger.</p>
+<p class="ac">He leans both hands on the front hole and bites his forearm.</p>
+<p class="note">The bullet missed the big artery, or he&#x27;d be dead in minutes. A wound like this bleeds steadily and can be slowed with pressure. To verify with a trauma doctor.</p>
+<p class="ac">He pushes the pistol into the back of his waistband, opens the transom door and crawls into the cockpit.</p>
+<p class="note">The TRANSOM DOOR is a small gate in the back wall, for dragging big fish aboard. Here it&#x27;s the only way in for a man who can&#x27;t stand.</p>
+<h4 class="sh" id="scene-10"><span>10</span>EXT. MISS ALMA - COCKPIT - CONTINUOUS<em><a href="#SH070">SH070</a></em></h4>
+<p class="ac">He gets a hand on the fighting chair and pulls himself upright. His face goes grey and he drops without putting out a hand.</p>
+<p class="note">Lying down, a heart that has lost this much blood can still reach the brain. Standing, it can&#x27;t. From now on, standing up costs him consciousness every time.</p>
+<h4 class="sh" id="scene-11"><span>11</span>EXT. MISS ALMA - COCKPIT - LATE MORNING<em><a href="#SH070">SH070</a></em></h4>
+<p class="ac">Flies walk on his face. His eyes open.</p>
+<p class="ac">The shadow of the fighting chair has moved three feet across the deck.</p>
+<p class="ac">He tries to sit up and can&#x27;t: his shirt is glued to the fiberglass by his own blood, gone dark and tacky. He pulls, and the cloth comes off the deck with a long ripping sound.</p>
+<p class="note">The stuck blood is also a clock: blood takes hours to dry like that. To verify.</p>
+<h4 class="sh" id="scene-12"><span>12</span>INT. MISS ALMA - SALON - CONTINUOUS<em><a href="#SH080">SH080</a></em></h4>
+<p class="ac">The sandwiches are still on the galley table in their plastic wrap. Brandt&#x27;s dish towel is beside them.</p>
+<p class="ac">He drinks water from the fridge in sips. He tears the dish towel into strips and pushes them into the hole in the back of his thigh with two fingers until it&#x27;s full. He screams into the couch cushion. Then the front. Then electrical tape, around and around, until the roll runs out.</p>
+<p class="note">He sips because a body in shock vomits if you drink fast. Packing means stuffing cloth into the wound so it presses on the bleeding from inside. Combat medics use gauze; Ray uses the towel the killer dried the gun with. To verify with a trauma doctor.</p>
+<p class="ac">He unwraps a sandwich and eats it in three bites.</p>
+<h4 class="sh" id="scene-13"><span>13</span>EXT. MISS ALMA - COCKPIT - AFTERNOON<em><a href="#SH090">SH090</a></em></h4>
+<p class="ac">He&#x27;s at the foot of the flybridge ladder, shivering in ninety-degree heat.</p>
+<p class="note">Shivering in the heat is shock: the body pulls blood from the skin to keep the heart and brain alive.</p>
+<p class="ac">Eight steel rungs, straight up. At the top, against the sky, the radio antenna.</p>
+<p class="ac">He pulls himself up the side rails with his arms. Rung one. Rung two. His wounded leg swings into the steel. Something inside the leg tears loose, and warm liquid runs down into his shoe.</p>
+<p class="ac">He slides back to the deck and holds the leg until his sight clears.</p>
+<p class="ac">He crawls to a coil of dock line by the transom and drags it back. He ties it around his chest under the arms with a bowline, climbs a rung, and ties the other end short to the rung at his chest.</p>
+<p class="note">A BOWLINE is the sailor&#x27;s loop knot: it never slips and it unties easily even after holding a load. If he faints, the rope catches him under the arms instead of dropping him to the deck. It costs him a knot for every rung.</p>
+<p class="ac">He climbs a rung, ties the tail to the next rung up, then unties the knot below.</p>
+<p class="ac">His sight goes grey. His hands open.</p>
+<p class="ac">The rope catches him under the arms. He hangs against the ladder, his good foot on a rung, his cheek on the steel.</p>
+<h4 class="sh" id="scene-14"><span>14</span>EXT. MISS ALMA - LADDER - SUNSET<em><a href="#SH090">SH090</a></em></h4>
+<p class="ac">He opens his eyes into red light.</p>
+<p class="ac">The rope has cut into his armpits. His fingers are white. The blood on his leg has dried into a crust that cracks when he moves.</p>
+<p class="ac">Rung five: the knot takes a full minute. Rung six: he rests his forehead on the steel before he can lift his arms. Rung seven: he ties it with his teeth.</p>
+<p class="ac">He rolls over the top onto the flybridge floor.</p>
+<h4 class="sh" id="scene-15"><span>15</span>EXT. MISS ALMA - FLYBRIDGE - DUSK<em><a href="#SH100">SH100</a></em></h4>
+<p class="ac">The panel under the wheel hangs open where Brandt pried it.</p>
+<p class="ac">Ray hauls himself into the helm seat. He turns both keys. Nothing.</p>
+<p class="ac">He strips the torn ends with his teeth, finds the right pairs and twists them together. The two diesels cough black smoke and catch.</p>
+<p class="note">Twin engines, two keys. PROPOSED: Ray has rewired this boat himself for years.</p>
+<p class="ac">The anchor chain clatters aboard. He turns the radio back up from zero, flips up a red plastic cover and holds the button under it, marked DISTRESS. The radio beeps. DISTRESS SENT. Then: WAITING FOR ACK.</p>
+<p class="note">Most fixed marine radios have this red button (DSC). It sends a mayday with the boat&#x27;s GPS position and repeats it every few minutes until a station acknowledges. No answer: sixty miles out, his low antenna may not reach the Keys. To verify the range and the display text.</p>
+<p class="ac">On the chart screen he finds a waypoint named BOOT KEY and presses GO TO. The autopilot swings the bow north.</p>
+<p class="ac">His head goes down onto the wheel.</p>
+<h4 class="sh" id="scene-16"><span>16</span>EXT. MISS ALMA - FLYBRIDGE - NIGHT<em><a href="#SH110">SH110</a></em></h4>
+<p class="ac">The wake glows green behind the boat.</p>
+<p class="note">Plankton that lights up when the water is churned. It&#x27;s real.</p>
+<p class="ac">Ray lifts his head. The radio is talking.</p>
+<p class="note">Hours north, the boat has run into radio range, and the repeating alert has been heard.</p>
+<div class="dg"><p class="cue">COAST GUARD (V.O.)</p><p class="par">(radio)</p><p class="dl">Miss Alma, Coast Guard Sector Key West. We have your distress alert. What is the nature of your distress?</p></div>
+<p class="ac">Below him, on the bales, the strobe blinks beside the grey box.</p>
+<div class="dg"><p class="cue">RAY</p><p class="par">(into the mic)</p><p class="dl">I&#x27;m shot. Pirates.</p></div>
+<div class="dg"><p class="cue">COAST GUARD (V.O.)</p><p class="par">(radio)</p><p class="dl">Roger, Miss Alma. How many persons on board?</p></div>
+<p class="ac">Ray looks back at the black water behind the boat.</p>
+<div class="dg"><p class="cue">RAY</p><p class="dl">One.</p></div>
+<p class="note">&quot;Pirates&quot; leaves himself out: he took the bales aboard for money. &quot;One&quot; is true, and leaves out the two men on the bottom.</p>
+<div class="dg"><p class="cue">COAST GUARD (V.O.)</p><p class="par">(radio)</p><p class="dl">Roger, one. We have boats on the way. Show your navigation lights.</p></div>
+<p class="ac">He switches them on.</p>
+<p class="ac">Ahead, far off on the black water, lights. Two boats, low, close together, coming toward him.</p>
+<div class="dg"><p class="cue">RAY</p><p class="dl">Coast Guard, Miss Alma. I have two boats ahead of me. Is that you?</p></div>
+<div class="dg"><p class="cue">COAST GUARD (V.O.)</p><p class="par">(radio)</p><p class="dl">Miss Alma, stand by.</p></div>
+<p class="note">We never find out. The Coast Guard has boats coming. The owners of the bales were meeting at dark, and the red dot has been showing them where the bales are all day. The lights could be either.</p>
+<p class="ac">Ray takes the pistol out of his waistband and puts it on the seat beside him.</p>
+<p class="ac">He pushes the throttles forward.</p>
+<p class="ac">The old boat lifts her bow and runs at the lights.</p>
+<p class="tr">CUT TO BLACK.</p>
+</div></section>
+
+<footer class="foot"><div class="wrap"><p class="pnote" style="display:none">The screenplay with the director's notes follows on the next pages.</p>Shot at Sea · pitch · screenplay draft 13 (2026-12-19) · Leonard Menchiari</div></footer>
+</body></html>

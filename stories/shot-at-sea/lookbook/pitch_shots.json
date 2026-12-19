@@ -1,0 +1,172 @@
+{
+  "film": "Shot at Sea",
+  "draft": "screenplay draft 13 (2026-12-19)",
+  "shots": [
+    {
+      "id": "SH010", "title": "The drop", "scenes": [1, 2], "pages": "1",
+      "where": "Underwater, Cay Sal Bank, day, to the surface",
+      "frames": ["frame05_bales_v1.webp", "look_frame_v1.webp"],
+      "camera": "Starts on the sand at the strobe, rises with the bales to the surface and breaks through at the waterline, half under and half over (the Jaws glass box). Holds on Miss Alma.",
+      "story": "The cargo leads us to the men. We meet the bales before the people, and the Coast Guard warning grows louder as we rise: the danger is announced before anyone is on screen.",
+      "seams": "1, at the surface break",
+      "panels": [
+        [8, "A strobe blinks every two seconds beside a small grey box, forty feet down. Faint radio."],
+        [8, "A diver's knife saws the lashing. The bales tear loose."],
+        [12, "The camera rises with the last bale, turning, air leaking. \"Armed boarding near Cay Sal Bank. Mariners use caution.\""],
+        [12, "The waterline: Miss Alma, white and small on the bank. Hands haul the bale aboard."]
+      ]
+    },
+    {
+      "id": "SH020", "title": "Wreck divers", "scenes": [2], "pages": "1",
+      "where": "Flybridge, day",
+      "frames": ["look_frame_v1.webp"], "missing": 11,
+      "camera": "Close on Ray's hand nudging the throttles, up to his face for the radio, then past his shoulder down to the foredeck, and back to him.",
+      "story": "The lie and the stain. Ray tells a friend he has wreck divers aboard, looks down at brown water on his white deck, and turns the radio down to nothing. He chooses not to hear.",
+      "seams": "1, on the move past his shoulder",
+      "panels": [
+        [10, "Ray's hand nudges the throttles. Radio: \"Bank man was on the dock again. Asking where you keep her.\""],
+        [10, "\"Tell him Monday.\" \"What are you doing out at Cay Sal anyway?\" \"Wreck divers.\""],
+        [8, "Over his shoulder, down: Teddy heaves a bale onto the white foredeck. Brown water spreads."],
+        [7, "Ray looks at the stain. He turns the radio down to nothing."]
+      ]
+    },
+    {
+      "id": "SH030", "title": "The plan", "scenes": [3], "pages": "1-2",
+      "where": "Salon, minutes later",
+      "frames": ["frame06_cabin_v1.webp"],
+      "camera": "Starts on the cabin ceiling under Ray's footsteps, tilts down past the sandwiches and the satellite phone, then circles the table slowly while they talk. Ends on Teddy looking up.",
+      "story": "Two men turn a murder into a payment. Ray is in every second of the shot as footsteps overhead. When the footsteps stop, both men freeze. Then the anchor chain roars, and Teddy calls him down.",
+      "seams": "2, on Brandt's back crossing the lens",
+      "panels": [
+        [10, "The ceiling. Footsteps cross it. Tilt down: sandwiches in plastic wrap, a satellite phone, a red dot blinking over Cay Sal."],
+        [12, "Brandt dries a pistol with a dish towel. Teddy at the porthole, store tags on his shirt. \"He made us sandwiches.\" \"So eat one.\""],
+        [14, "\"We could just pay him.\" \"He's a man who knows where the drop is.\" The magazine slides in."],
+        [12, "\"You pay him. Five short, so he counts it twice. When he counts, you step out of the way.\" Teddy nods."],
+        [12, "The footsteps stop. Both look up. The anchor chain roars out. \"Ray! Come down and get paid!\""]
+      ]
+    },
+    {
+      "id": "SH040", "title": "The count", "scenes": [4, 5, 6], "pages": "2-3",
+      "where": "Flybridge, bow, under the hull",
+      "frames": ["frame07_count_v1.webp"],
+      "camera": "From the keys in Ray's hand, down the ladder with him, leading him along the side deck to the bow. A deep frame: Ray and Teddy in front, the cabin door behind. Over the rail with him and under the water.",
+      "story": "Hitchcock's bomb in one frame. Ray counts in the foreground while Brandt walks toward him in the background, and the audience watches the distance close: ten feet, then four. The turn is Teddy stepping out of the frame, and Ray seeing it.",
+      "seams": "3: Ray behind the ladder, Teddy crossing the lens, the plunge",
+      "panels": [
+        [10, "Engines off. Ray pulls the two keys on their orange foam float and pushes them deep into his pocket."],
+        [15, "Down the ladder, forward along the side deck to the bow, where Teddy holds a thick bank envelope."],
+        [15, "\"Count it.\" \"I trust you.\" \"Just count it, Ray.\" He licks his thumb. Deep in the frame, Brandt comes out of the cabin door, one hand behind his back."],
+        [15, "\"Twenty. We said twenty-five.\" \"Count it again.\" Brandt ten feet behind him. Then four."],
+        [10, "Teddy steps out of the frame. Ray sees him go, turns and swings the envelope at the gun. The shot goes low, into his thigh."],
+        [15, "Over the rail with him: bills burst over the water. Under, in his own bubbles. A second shot dies an arm's length from his face."],
+        [10, "He pulls himself down and away, a hand on the keel, a thread of blood, under the propellers."]
+      ]
+    },
+    {
+      "id": "SH050", "title": "The keys came up", "scenes": [7, 8], "pages": "3-5",
+      "where": "Under the swim platform, underwater",
+      "frames": ["frame08_stern_v1.webp"],
+      "camera": "In the hand-high gap under the teak, at the waterline, Ray's face half in the water. A crack of light above. Past the transom, the open sea where the bubbles travel. Then under with both men, and down with Teddy.",
+      "story": "The hiding place is a trap that works both ways. Brandt's bubbles on the surface are the clock: they go away, turn, come back. Ray's only move is to give up the thing they want. The man above him can't swim. The man below is coming up.",
+      "seams": "3: the float flaring in the sun, the pull, the water surface",
+      "panels": [
+        [12, "Ray surfaces in the shade under the teak, mouth on the wood. The orange float rises out of his pocket; he catches it and holds it shut under the water."],
+        [12, "Above: feet, the ladder. \"Keys are gone. He's down there in the coral with them.\" Wires torn, a spark. \"Watch the water.\""],
+        [10, "Through the crack: Teddy's new boat shoes, the pistol a foot above Ray's face, one hand locked on the dive ladder."],
+        [16, "Past the transom, Brandt's bubbles move away toward the bow. A long minute. They turn and come straight back."],
+        [12, "Ray opens his hand. The float bobs out into the sun. \"Brandt! The keys came up!\" Teddy lies down and reaches."],
+        [14, "Ray's hand takes the wrist and pulls. Teddy goes in headfirst; the pistol stops at the edge. Teddy's thumb finds the bullet hole. Ray screams under water."],
+        [10, "A fingernail opens Ray's cheek. Ray takes a breath, hooks the bottom rung of the dive ladder and pulls them both under."],
+        [14, "The silver cough. The convulsions. The store tag floats up and turns in front of Ray's eyes."],
+        [10, "Ray lets go. Teddy sinks, arms out, looking up. Forty feet below, a diver looks up and kicks off the bottom."]
+      ]
+    },
+    {
+      "id": "SH060", "title": "Two shots", "scenes": [9], "pages": "5-6",
+      "where": "Swim platform",
+      "frames": ["brandt_v1.webp"], "missing": 12,
+      "camera": "Low on the teak beside Ray, the dive ladder in the frame. It never leaves his level.",
+      "story": "Self-defense, then a choice, then a feeling nobody admits. The first shot saves him. The second he decides. The laugh comes out of him before the shame does.",
+      "seams": "1, on a muzzle flash",
+      "panels": [
+        [8, "Ray drags his chest onto the teak. His hand finds the pistol. At the dive ladder the water boils."],
+        [8, "Brandt comes up fast, mask on his forehead, the dive knife in his fist. Ray fires: the chest. The knife drops."],
+        [10, "\"Ray. It wasn't my --\" Ray crawls closer and fires into his throat from three feet."],
+        [10, "The hand stays locked on the rung. Ray opens the fingers one at a time. The weight belt takes Brandt down."],
+        [12, "Ray on his back, the pistol on his chest. He laughs and can't stop. The laugh turns into retching."],
+        [7, "He peels a wet hundred off the teak and pockets it, and fishes out the orange float."]
+      ]
+    },
+    {
+      "id": "SH070", "title": "The shadow", "scenes": [9, 10, 11], "pages": "6",
+      "where": "Cockpit, late morning",
+      "frames": [], "missing": 13,
+      "camera": "High and locked, straight down on the cockpit: the transom door, the fighting chair, the deck.",
+      "story": "Time passing in one frame. The chair's shadow is the clock. When he wakes, his own blood has glued him to his boat.",
+      "seams": "1, inside the time-lapse",
+      "panels": [
+        [10, "The transom door opens. Ray crawls in, pulls himself up on the fighting chair, goes grey and drops."],
+        [12, "The frame holds. The chair's shadow crawls three feet across the deck. Flies on his face."],
+        [13, "His eyes open. The shirt is glued to the deck by his blood. He pulls; the long ripping sound."]
+      ]
+    },
+    {
+      "id": "SH080", "title": "The towel", "scenes": [12], "pages": "6",
+      "where": "Salon",
+      "frames": ["frame06_cabin_v1.webp"],
+      "camera": "The same frame that opened SH030 (the sandwiches, the dish towel), now with nobody at the table. Ray drags himself into it.",
+      "story": "The room where they planned it, used to survive it. He packs the wound with the towel the killer dried the gun with, and eats the sandwiches he made for them.",
+      "seams": "1, on the couch cushion",
+      "panels": [
+        [10, "The sandwiches, the dish towel. Ray drags himself in. Water from the fridge, in sips."],
+        [15, "He tears the towel into strips and packs the hole in the back of his thigh. He screams into the couch cushion."],
+        [10, "Then the front. Electrical tape, around and around, until the roll runs out."],
+        [10, "He unwraps a sandwich and eats it in three bites."]
+      ]
+    },
+    {
+      "id": "SH090", "title": "Eight rungs", "scenes": [13, 14], "pages": "6-7",
+      "where": "Cockpit and flybridge ladder, afternoon to sunset",
+      "frames": ["frame09_ladder_v1.webp"],
+      "camera": "Locked from the cockpit corner: the whole ladder in frame, the radio antenna at the top against the sky. The light moves. The camera doesn't.",
+      "story": "The whole film in one obstacle: eight rungs between him and the radio. He fails, invents a method, faints inside it, and the method catches him. One frame, afternoon to sunset.",
+      "seams": "2: the faint and the change of light",
+      "panels": [
+        [15, "Shivering in the heat at the foot of the ladder. Rung one. Rung two. The leg hits the steel, something tears, he slides back."],
+        [15, "He drags a dock line back, ties a bowline around his chest, ties the other end to the rung."],
+        [15, "A rung up, the tail tied above, the knot below untied. His sight goes grey, his hands open. The rope catches him."],
+        [20, "Same frame, red light. His eyes open. Rung five: a full minute. Rung six: forehead on the steel. Rung seven: with his teeth."],
+        [10, "He rolls over the top onto the flybridge."]
+      ]
+    },
+    {
+      "id": "SH100", "title": "Wires", "scenes": [15], "pages": "7",
+      "where": "Flybridge, dusk",
+      "frames": [], "missing": 14,
+      "camera": "Behind his shoulder, a slow push from the helm seat to the chart screen.",
+      "story": "He fixes what his killer broke, with his teeth, and sends the call he turned off this morning.",
+      "seams": "1, in the engine smoke",
+      "panels": [
+        [8, "The panel under the wheel hangs open. Both keys: nothing."],
+        [10, "He strips the torn wires with his teeth and twists the pairs. Black smoke; the diesels catch."],
+        [12, "The anchor chain clatters aboard. The radio back up from zero. The red cover: DISTRESS. WAITING FOR ACK."],
+        [10, "BOOT KEY, GO TO. The bow swings north. His head goes down on the wheel."]
+      ]
+    },
+    {
+      "id": "SH110", "title": "One", "scenes": [16], "pages": "7-8",
+      "where": "Flybridge, night",
+      "frames": ["frame10_lights_v1.webp"],
+      "camera": "Low on the green glowing wake, then forward along the boat and up to the flybridge as the radio wakes him. Ends behind him, the two lights ahead.",
+      "story": "The lie he will live with, and a choice he can't know the answer to. He gives the Coast Guard a story with himself left out, then runs at two lights that may be rescue or the owners of the bales.",
+      "seams": "1, rising past the flybridge rail",
+      "panels": [
+        [10, "The wake glows green. The camera travels forward to the flybridge. The radio is talking."],
+        [12, "\"What is the nature of your distress?\" Below him, the strobe blinks on the bales. \"I'm shot. Pirates.\""],
+        [10, "\"How many persons on board?\" He looks back at the black water. \"One.\""],
+        [14, "Navigation lights on. Ahead, two lights, low, close together, coming. \"Is that you?\" \"Miss Alma, stand by.\""],
+        [14, "The pistol on the seat beside him. Throttles forward. The bow lifts and runs at the lights. Cut to black."]
+      ]
+    }
+  ]
+}

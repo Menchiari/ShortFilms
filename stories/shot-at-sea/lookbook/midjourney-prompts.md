@@ -55,3 +55,27 @@ To keep the faces, add `--oref <URL of your Ray, Teddy or Brandt image>` to a pr
 ```
 35mm film still, 1977, anamorphic widescreen. Night at sea from the open flybridge of an old fishing boat running fast. A gray-bearded captain in a dark shirt sits slumped at the wheel, a pistol on the seat beside him, his face lit only by the dim instrument panel and the red and green navigation lights. Below on the foredeck a small strobe flashes on three black bales. Behind the boat the wake glows green. Far ahead on the black horizon, two small white lights coming toward him. Eastman 100T film grain, soft anamorphic lens, deep shadows, practical light only, documentary realism --ar 239:100 --style raw
 ```
+
+# Missing storyboard frames (2026-12-19)
+
+The pitch storyboard (pitch.html) has no frame yet for these four shots. Add `--oref <your Ray image URL>` to keep his face.
+
+## 11. SH020 Wreck divers
+```
+35mm film still, 1977, anamorphic widescreen. On the open flybridge of an old white fishing boat, a weathered 58-year-old captain in a dark short-sleeved work shirt and a faded camouflage cap holds a radio microphone and looks down over the rail at the foredeck below, where a heavy sunburned man heaves wet black plastic-wrapped bales onto the white deck, leaving a stain of brown water. Hard tropical midday sun, turquoise sandbank water, no land in sight. Eastman 100T film grain, soft anamorphic lens, faded warm color, natural light, documentary realism --ar 239:100 --style raw
+```
+
+## 12. SH060 Two shots
+```
+35mm film still, 1977, anamorphic widescreen. Camera low on the wet teak swim platform at the stern of an old white boat, at water level. A wounded, soaked 58-year-old captain lies on his side on the teak, gray stubble, blood on his cheek, aiming a pistol at a lean man in a black wetsuit who is coming up the short dive ladder out of the water, mask pushed up on his forehead, a dive knife in his fist. Hard sun, bright turquoise water, splashes. Eastman 100T film grain, soft anamorphic lens, faded warm color, natural light, documentary realism --ar 239:100 --style raw
+```
+
+## 13. SH070 The shadow
+```
+35mm film still, 1977, anamorphic widescreen. Straight top-down view of the open cockpit of an old white fishing boat. A 58-year-old captain lies unconscious on the white fiberglass deck, his dark shirt stuck to the deck by a wide stain of dried, dark brown blood, flies on his face, the long hard shadow of a fighting chair falling across him. Harsh late-morning sun, bleached white surfaces. Eastman 100T film grain, soft anamorphic lens, faded warm color, natural light, documentary realism --ar 239:100 --style raw
+```
+
+## 14. SH100 Wires
+```
+35mm film still, 1977, anamorphic widescreen. Dusk on the open flybridge of an old fishing boat, seen from behind the shoulder of a pale, wounded 58-year-old captain in a faded camouflage cap, slumped in the helm seat, biting the insulation off a torn wire that hangs from a pried-open panel under the wheel, other torn wires in his fist. Black diesel smoke drifting past, the last red light on the horizon, a small glowing chart screen. Eastman 100T film grain, soft anamorphic lens, deep shadows, faded warm color, documentary realism --ar 239:100 --style raw
+```
