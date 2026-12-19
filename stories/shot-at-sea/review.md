@@ -43,3 +43,14 @@ N6 [MAJOR] The bill: four mentions, no want. APPLIED: he counts the money, satis
 N7 [MINOR] Realism. APPLIED: weight belt sinks Brandt; sunburn on the upturned side; drinks from the washdown hose; rods out for show; string lights; "ex-wife's" cut; Sombrero Key cut. OPEN: Cay Sal to Marathon timing with a captain.
 N8 [MINOR] Pace and slop. APPLIED: the first reload shortened; "sixty miles of it" and two similes cut.
 Open for Leonard: Does Ray know he will be caught with the bales (draft 5: yes, he calls anyway, from home)?
+
+ROUND 4: review of screenplay draft 6 (2026-12-19; the Trinidad version, on Leonard's three-part note), condensed by the main session. Applied in draft 7 unless marked OPEN.
+Verdict: the three parts are in the right order; part 3 was not yet the longest, and the rope could not be staged.
+N1 [BLOCKING] The rope geometry. APPLIED: tied short to the rung above his head, retied one rung at a time standing on the good leg; when he faints his foot stays on a rung (no suspension asphyxia).
+N2 [BLOCKING] Proportions and repetition. APPLIED: part 1 cut (chase, key exchange); part 3 now the longest (about half the script), with escalating setbacks: fainting on standing, stuck to the deck, packing the wound, waking shivering in the afternoon, the first climb tears the wound, the rope, hanging at sunset, the cut ignition wires, no answer, passing out at the wheel, night.
+N3 [MAJOR] The float's meaning. APPLIED: Joel reads it as "It came up off him! He's on the bottom!"
+N4 [MAJOR] Others would see him. APPLIED: he sinks under the platform as the pirogue passes; the driver is sent wide; Tito is on the flybridge hacking at the panel during the drowning.
+N5 [MAJOR] Geography. APPLIED: Venezuela seen from Icacos is the flat Orinoco delta, south; mountains cut. OPEN: a local to confirm.
+N6 [MAJOR] Realism. APPLIED: the belt cut (direct pressure, then packing); the phone dead from seawater; Tito tried to hot-wire the helm, so Des must join the cut wires; the end is a searchlight sweeping and outboards heard with his own engines in neutral; the revolver count cut. OPEN: trauma doctor, Coast Guard times, North Post range.
+N7 [MINOR] Narration, similes, repeat line, source-close beats (vomiting at the fridge, "dried black", body by the chair). APPLIED.
+Open for Leonard: Should the struggle cover more ground than the ladder? Why is Des alone off Icacos (left unexplained)?
