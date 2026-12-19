@@ -1,104 +1,96 @@
-BRAINTRUST REVIEW: Borderland, restatement (pitch prep). 2026-12-19.
+BRAINTRUST REVIEW: Borderland, pitch draft 1. 2026-12-19.
 
-Files read: stories/borderland/restatement.md, stories/borderland/idea.md, source (Project Gutenberg #10002: ch. V, ch. VI, ch. VII around the back door, ch. XIV, ch. XX-XXI, the opening "I am an old man"), review.md, anti-slop.md, conflicts.md, writers-and-directors.md.
-Lenses: Spielberg early (hide the threat, show its effect), Garland (contained, dialogue-less, meaning by inference), Kubrick (what the audience knows, and when).
+Files read: stories/borderland/pitch.md, idea.md, restatement.md, review.md (the earlier review); source, Project Gutenberg #10002 (ch. V, VI, VII, end of XIII and XIV, XXI); reference review.md, anti-slop.md, conflicts.md, structure.md section 5, writers-and-directors.md.
+Lenses: Spielberg early (hide the threat, show its effect), Garland (dialogue-less, meaning by inference), Kubrick (what the audience knows, and when).
 
-Bottom line for tomorrow: the document is a sound research file but not yet a pitch. As it stands Leonard cannot say in one sentence what happens on screen, how it ends, or what the hook is. All three depend on Q1 to Q3.
+Answers to your four questions:
+- Does the ending land? Not yet. Its last beat contradicts the source while tagged as source (N1). It also moves the climax away from the protagonist and ends on a default horror sting (N2).
+- Does it fill 5+ minutes? Yes. Counting beats, it runs nearer 6.5 to 7 minutes than "5 to 6": day about 3:15 including the window, night 2:30 to 3:00, ending about 0:45. The stated split (2.5 + 2.5) leaves the ending out. Length is not the risk.
+- Are the source tags accurate? Mostly yes, with one serious error (ch. VII, N1), one overstatement (N10) and one tag that undersells the source (N7).
+- Is it pitchable? Not as a document to hand over. It is an internal working file (N5).
 
 NOTES
 
-N1 BLOCKING restatement.md: Source map / Q1 to Q5
-Problem: The three things Leonard put in scene B never happen together in the book, and the restatement does not say so plainly. Ch. V has the first sighting and the barking dog, and no sister. Ch. VI has the sister, no dog in the passage, and it is not the first sighting.
-Evidence: ch. V: "had not Pepper at once begun to bark savagely"; the sister only "inquired what had happened to Pepper" afterwards. Ch. VI: "My sister had risen to her feet, with a sharp exclamation of surprise and fright"; Pepper does not appear in the passage.
-Effect: Whatever Leonard pitches as scene B is already a merge of two chapters. If he describes it as "the scene from the book", anyone who knows the book will correct him.
-Principle: conflicts.md A.14 (merging is allowed, but it has to be declared).
-Direction: Put this fact in front of Leonard as one line before Q1. Merging V and VI is allowed condensing. Is that what he remembers?
+N1 BLOCKING pitch.md: Ending, "His sister at the back door, sliding the last bolt, calm and serious [SOURCE ch. VII action...]"
+Problem: Ch. VII is the opposite of this beat. It happens at about three in the afternoon, not at night with candles. She is terrified. He catches her before the door opens. "The door opens on the dark garden" and "the dog growls" have no tag and no source. The Assumptions line ("ch. VII she unbars the back door") and idea.md ("at night he hears") repeat the misreading. The earlier review (N5) also cited ch. VII as support, and that was wrong.
+Evidence: "It was already afternoon"; "Just as her hand was on the last bolt, I reached her... She glanced up quickly, like a frightened animal, and screamed aloud"; "only trembled, violently, gasping and sobbing, as though in the last extremity of fear"; he tells her "not attempt to leave the house". In the source she is trying to get out, not let something in.
+Effect: The pitch's final image and its stated meaning ("the house is already being opened from inside") give the sister a new motive and the film a new meaning, presented as the book's. Anyone who knows the book will catch it.
+Principle: conflicts.md A.14 (no new motives or meanings); anti-slop 33, 34; review.md fidelity check.
+Direction: If the calm, door-opening sister stays, it is a [PROPOSED] ADAPTATION BRIDGE that needs Leonard's approval, and its tag should say it inverts ch. VII. Which does Leonard want: the book's terrified sister trying to flee, or his calm one?
 
-N2 BLOCKING restatement.md: Honest assessment > Missing; Candidate controlling ideas
-Problem: There is no climax for either version, so the controlling ideas float. The combined version's only choice is "staying", which is a non-action. Nothing visible shows the choice.
-Evidence: "he must respond by staying, and facing what comes out of the Pit"; "Protagonist: single, mostly reactive."
-Effect: A pitch without a last image ends on a description of a mood. The listener cannot picture the ending.
-Principle: review.md restatement checks (climax exists; controlling idea derived from it); Garland (can it play without dialogue?).
-Direction: What does he do with his body that says "I stay"? Does the source already give one, such as bolting the door (ch. VI) or not stepping toward her?
+N2 BLOCKING pitch.md: Ending (Leonard: "it needs a good ending")
+Problem: The protagonist's climax is a three-second beat ("He puts it back"), and the dream had already decided it. The last and most memorable image belongs to another character, and his choice did not cause it. A door ajar on black, a dog growling and a cut to black is the first ending this genre suggests.
+Evidence: "He puts it back [PROPOSED...]. Downstairs, the rattle of bolts... Behind him, the dog growls. Cut to black."
+Effect: The central question ("will he leave?") is answered quietly, and a new, unexplained question opens in the last 20 seconds. The audience leaves with "to be continued", not with a finished ending. Leonard asked for the second.
+Principle: McKee, the climax is the protagonist's irreversible action and answers the major dramatic question; anti-slop 37 (default ending), 29; Spielberg lens (the hero's weakness tested at the climax).
+Direction: What visible act of his would cost him something on screen as the price of staying? Can the last image belong to him? If Leonard wants a series hook instead of an ending, that choice should be his, stated openly (see open questions).
 
-N3 BLOCKING restatement.md: Central question
-Problem: The combined version asks two questions that never meet. The dream asks "will he leave?" and answers it in the dream (he stays). The creature scene asks "what is in the Pit?", which is a different question. The climax cannot answer both.
-Evidence: "Will he leave the house?" next to "Audience at the obligatory scene: what is in the Pit, and will it get in?"
-Effect: The second scene plays as a new short film, not as the consequence of the first.
-Principle: McKee, major dramatic question answered at the climax; structure.md.
-Direction: Does the creature scene put "leave or stay" back on the table, with something concrete to lose?
+N3 MAJOR pitch.md: Night, "He asks her whether she will come to him anywhere else. She stands silent [... the warning ... stays wordless here]"
+Problem: The pitch's hook, "she can only reach him in this house", never reaches the screen. The source's real dilemma, that she begs him to leave although it costs her, has been cut. The rule on speech is also inconsistent: his question is reported speech in the source and is spoken here, while her warning, also reported, is dropped.
+Evidence: logline "she can only reach him in this house"; source ch. XIV "warned me passionately against this house; begged me to leave it; but admitted... she could not have come to me, had I been elsewhere".
+Effect: Someone who has not read the logline sees a silence that could mean anything, then a man putting a bag away. The irony is lost.
+Principle: Garland (inference needs evidence on screen); Kubrick lens (what the audience knows); the earlier review's load-bearing item 1.
+Direction: How does an audience with no logline learn that leaving means losing her? If her warning becomes a line, is it declared as rendering of reported speech, under the same rule as his question?
 
-N4 MAJOR restatement.md: Formula, D (Martyr) "[SOURCE, reordered]"
-Problem: The reordering reverses the source's causality and labels the result as source. In the book the horror comes first. He then thinks of leaving, and she is the reason he stays. The restatement puts her first and the horror second, as the price of staying. That is a new causal meaning.
-Evidence: ch. XIV: "I had serious thoughts of leaving this house, and might have done so; but for the great and wonderful thing".
-Effect: A fidelity slip under A.14 (a new meaning). It also passes over the book's own order, which may be the stronger pitch: horror, the wish to leave, then she makes him stay.
-Principle: conflicts.md A.14; anti-slop 34.
-Direction: Offer the book's order as Q3 option e, and tag the dream-first causality [PROPOSED].
+N4 MAJOR pitch.md: Day, sister's calm; key frame 1
+Problem: Leonard's image is "the dog barking and the sister calm and serious" in the same moment. The draft puts her in the garden as the dog barks but never stages her reaction there. Her calm comes only afterwards, at the house. Key frame 1 has no dog.
+Evidence: "The dog barks and will not stop" (no sister reaction); "Calm and serious [MINE]" placed after the wildcat line; key frame 1: "The sister knitting... the old man reading".
+Effect: The one image Leonard asked for is not shown in the pitch. The earlier review marked it load-bearing.
+Principle: Fidelity ([MINE] slot moved); Spielberg lens (the effect is shown in the people who react).
+Direction: Does the hook frame have the panicking dog and the knitting sister together?
 
-N5 MAJOR restatement.md: Honest assessment > Strong, bullet 2; idea.md Q2
-Problem: The draft misses the one source line that supports Leonard's "calm and serious" sister. Q2 b ("she has seen it before") is offered as an invention when the text already hints at it.
-Evidence: ch. V: "She seemed only half satisfied, and went back into the house, with an expression of doubt upon her face. I wondered whether she had seen or guessed anything." Later, ch. VII: she secretly unbolts the back door ("That foolish sister of mine was actually unbarring the back door").
-Effect: Leonard is asked to choose between "faithful" and "his", when his version may be faithful. That makes the pitch's hook stronger and defensible.
-Principle: Fidelity; anti-slop 34 (a slot he filled treated as open).
-Direction: Quote both lines under Q1 and Q2 and let him decide.
+N5 MAJOR pitch.md: whole document, as a pitch
+Problem: Nothing here can go to Higgsfield as it stands. Tags, assumptions, the cost table and the credit balance sit next to the story. There is no title decision, and no clean paragraph without tags. The program asks for "original stories", and this is an adaptation of a 1908 novel. The document never says whether the application will credit Hodgson.
+Evidence: "Borderland (working title)"; "Balance on 2026-12-19: 9,463 credits"; "Room to grow... The book goes much further".
+Effect: Leonard would have to edit it in the room. The question of originality could cost credibility if a reader recognises the book.
+Principle: the earlier review N8; anti-slop 39.
+Direction: Make a separate external version for Leonard to approve. The attribution question goes to him (open question 3).
 
-N6 MAJOR restatement.md: Honest assessment, "Generic" bullet 2
-Problem: The dream "rules" mix two meetings in different places. The warning is never dramatized in the source; it is summarized.
-Evidence: The study, mist and shore are ch. XIV. The dark sun is ch. XXI, a second meeting reached from deep space, not from the study. The warning is reported: "begged me to leave it; but admitted, when I questioned her...". Ch. XIV also has her come over and touch him ("she came over, swiftly, and touched me"), so "she stays on the water" covers only the first beat.
-Effect: Any spoken warning on screen is new dialogue. Unless it is declared as condensing, the pitch overstates how much is "in the book".
-Principle: A.14 [ADAPTATION BRIDGE].
-Direction: The source's strongest beat for the dilemma is wordless: "I just asked her, again, whether she would come to me elsewhere, and she could only stand, silent." Is the silence the scene?
+N6 MINOR pitch.md: Day, "The old man goes to the edge... Something white runs upright into the trees"
+Problem: In the source he goes down 150 feet with the dog and sees the creature in a clearing at the bottom. The river is "so overhung by trees as scarcely to be seen from above". Seeing it from the edge is a staging change, and the draft does not declare it.
+Effect: As written, the shot is hard to stage and hard to believe.
+Principle: A.14 (condensing is allowed when declared).
 
-N7 MAJOR restatement.md: Source map row 2
-Problem: The cross-reference is broken. "which sighting is 'first': Q5" points to a question that asks about the last image. No question in idea.md asks which sighting is first. The book also has an earlier swine-Thing in the arena vision ("the hideous Thing that had haunted the great arena", ch. V).
-Effect: Leonard will look for a question that does not exist.
-Principle: Internal consistency.
-Direction: Add the question, or fix the pointer.
+N7 MINOR pitch.md: "A black curve moves across the globe [SOURCE ch. XXI, moved into the first dream: condensing]"
+Problem: The tag undersells the source. Ch. XXI says the eclipse also ended the first meeting: "It was thus, that the darkness had come, before our last parting."
+Direction: Tag it as source for the first parting, not as a move.
 
-N8 MAJOR restatement.md (pitch readiness, missing)
-Problem: The pitch has no runtime or format, no vibe and no plain "what happens" paragraph. The logline is a list of alternatives ("and/or").
-Evidence: idea.md intake: Length "missing", Vibe "missing". Logline: "sees the creature ... ; and/or, in a dream...".
-Effect: In the room, a pitch with "and/or" reads as undecided.
-Principle: anti-slop 39 (keep his words while the question is open, which the draft does correctly). For tomorrow, though, the open questions are the blocker.
-Direction: Prepare one plain paragraph per Q3 option, so that whichever he picks becomes the pitch at once.
+N8 MINOR pitch.md: Room to grow
+Problem: The claim is overstated, and one item is counted twice. The solar-system journey does not take place "in the same house". "The second meeting on the sea" is already used in this pitch (the dark sun and "I may not stay longer, Dear One").
+Evidence: "Each is a self-contained episode in the same house."
+Principle: anti-slop 35.
 
-N9 MINOR restatement.md: Logline tagging
-Problem: Source facts are tagged [MINE]. "An old man" comes from the source ("I am an old man"), and so does "the woman he lost". The sister's age was not checked: "his old sister" (idea.md Q4 a) is unverified in the passages read.
-Direction: Retag them, and check her age in the text before casting.
+N9 MINOR pitch.md: the sister and the dream are never linked
+Problem: The draft leaves out a source fact that ties the sister to the dead woman without any invention. She is the only person alive who knows about the lost love.
+Evidence: ch. XIV "though few know it, none now save my sister Mary, I have loved and... lost."
+Direction: Can this fact explain her calm or her look in the corridor, instead of an invented motive?
 
-N10 MINOR restatement.md: Logline [PROPOSED]
-Problem: "he cannot" overstates the source. He chooses to stay; nothing stops him from leaving.
-Evidence: "admitted ... that she could not have come to me, had I been elsewhere."
-Direction: Does "he will not" fit better?
-
-N11 MINOR restatement.md: Place and period
-Problem: "loses the gas light". The passages read show candles in the study ("The flames of the candles shone through it"). Gas light is not verified.
-Direction: Treat it as a research item, or say "candles".
-
-N12 MINOR restatement.md: Generic, bullet 1
-Problem: It names the risk (a pig-faced B-movie look) but no pitch image handles it. The ch. V window ledge ("the eyes and ears alone showing") and the eyes "flickering away from my face, over the details of the room" are the source's own solution.
-Direction: Should one of these be the hook image of the pitch (Spielberg: show the effect first)?
+N10 MINOR pitch.md: Logline "decides to leave [SOURCE ch. V, XIV]"
+Problem: The source has "serious thoughts of leaving... might have done so", and only after a long run of incidents (ch. XIII-XIV), not after the first sighting. "Decides" and the travelling bag are [PROPOSED].
+Principle: anti-slop 34.
 
 FIDELITY CHECK
-- Dream-first causality (stays for love, then horror) is labeled [SOURCE, reordered] but is a new meaning (N4).
-- Merging ch. V and VI is not declared (N1).
-- The warning dialogue is a bridge, not source (N6).
-- Candidate controlling idea 3 ("the house's bait") adds meaning. It is correctly tagged and flagged as a bridge.
-- No non-negotiables were stated, so none are broken. No em dash or en dash found in stories/borderland/.
-- [SOURCE] tags checked and accurate: Kraighten and the west of Ireland; the Pit (ch. V); the creature's look (ch. V); the sister's fright and her absence at the ch. V sightings; the shore, foam, invisible barrier and warning (ch. XIV); the dark sun and "I may not stay longer, Dear One." (ch. XXI). The public-domain reasoning is correct (pre-1931 US; Hodgson died 1918).
+- Ch. VII ending: the source is inverted while tagged [SOURCE] (night, calm, the door opening, the dog). The calm is Leonard's, but he gave it to the creature scene, not the door scene (N1).
+- New meaning, "the house is already being opened from inside": tagged [PROPOSED], which is correct, but it needs A.14 approval as a bridge.
+- Leonard's "dog barking and the sister calm" slot is moved to after the sighting (N4).
+- Assumption Q8 b cites ch. VII as support. Only ch. V ("expression of doubt") supports it.
+- Accurate: ch. V (stones, the dog, the squeal, the wound, the white thing, the wildcat lie, the doubt, the face at the window, the eyes avoiding his, the step forward and it is gone), ch. VI (knitting, reading), ch. XIV (mist, candles, shore, globe, foam face, barrier, stern hands, the question and the silence), ch. XXI line.
+- No non-negotiables stated beyond "at least 5 min" (met) and "a good ending" (not yet met, N2).
 
 ANTI-SLOP
-- 35: "Good." (Link check); "the most interesting new element"; "The dog is a strong horror device".
-- 38: "is a question the audience carries out of the pitch"; candidate 2 phrasing.
-- 37: candidate 1 is correctly marked [DEFAULT].
+- 37 and 29: the ending is the default sting (N2).
+- 33 and 34: the ch. VII inversion tagged as source (N1); "decides to leave" (N10).
+- 35: "Each is a self-contained episode in the same house" (N8).
+- 26: no em or en dash in stories/borderland/. Section E search: no hits in pitch.md.
 
 LOAD-BEARING, KEEP
-- The source dilemma: she warns him to leave, and she can only reach him in this house (ch. XIV).
-- Leonard's calm sister set against a panicking dog. It is now supported by the ch. V "expression of doubt" line.
-- Showing the creature in parts first (the window ledge, ch. V).
+- The book's order and causality: horror, the urge to leave, the dream, he stays.
+- The eyes over the window ledge "flickering away from my face, over the details of the room": the creature shown in parts.
+- The rules of the dream: the invisible barrier, the "tenderly stern hands", the eclipse ending the meeting, the question met with silence.
+- "I may not stay longer, Dear One."
 
 OPEN QUESTIONS FOR LEONARD
-1. Scene B merges ch. V (first sighting, dog) and ch. VI (sister). Is that what you remember? (N1)
-2. Does the sister's calm come from knowing? The book hints at it (ch. V doubt, ch. VII she unbolts the door). (N5)
-3. For both scenes: book order (horror, then she keeps him) or dream first? (N4)
-4. Runtime and vibe for the pitch. (N8)
+1. Ending: a closed ending that belongs to him, or an open series hook? You asked for "a good ending", and the program likes "room to grow". (N2)
+2. At the back door: the book's terrified sister trying to flee, or your calm one, which would make her the house's accomplice (new meaning, needs your approval)? (N1)
+3. Will the application say the film is adapted from Hodgson's public-domain novel, given that Higgsfield asks for "original stories"? (N5)
+4. May her warning in the dream be spoken, as condensed reported speech? (N3)

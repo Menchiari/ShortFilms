@@ -1,101 +1,84 @@
-BRAINTRUST REVIEW: Rooftop, restatement (pitch prep). 2026-12-19.
+BRAINTRUST REVIEW: Rooftop, pitch draft 1. 2026-12-19.
 
-Stage reviewed: restatement (step 2), read as preparation for a pitch tomorrow.
-Files read: stories/rooftop/restatement.md, stories/rooftop/idea.md, the source excerpt (Leonard's PDF, pages 204 to 208). Reference files read: review.md, anti-slop.md, conflicts.md, writers-and-directors.md.
-Lenses: Bukowski (does the draft pretend, and where is the shame), Ridley Scott (the setting carries class and money), Boyle (is the violence felt from inside, or only described). Catmull is the frame for the review, not a lens.
+Files read: stories/rooftop/pitch.md, idea.md, restatement.md, review.md (previous), the source excerpt (pdftotext lines 6130 to 6294); reference files review.md, anti-slop.md, conflicts.md, writers-and-directors.md.
+Lenses: Bukowski (where does the draft pretend), Ridley Scott (setting carries class and money), Boyle (is the violence felt from inside). Catmull is the frame.
 
-Bottom line: as written, this can't be pitched. Everything that would make it pitchable is either still an open question or kept from the source. If you pitch the "[PROPOSED] reading" tomorrow, anyone who has read the book will recognize it.
+Bottom line: the draft can't be pitched yet. Seen from the side it tells the story from, it is the source's scene. The turn is still mostly an accident. And the ending shows the climax a second time.
 
-NOTES
+## NOTES
 
-N1 [BLOCKING] restatement.md: "Source distance" table
-Problem: The "Kept" column keeps the whole chain of events in the source's order: low job, mocked by privileged ex-classmates, roof challenge, beaten almost to quitting, the turn, the champion's first defeat. The "emotional engine" line then copies the source's inner beats one by one.
-Evidence: "fear first, then astonishment at the other's strength, then the champion's terror at his first defeat" against the source's "my fear vanished. I felt only astonishment at his strength" and "Terrified because he didn't know how to handle defeat."
-Effect: Swapping a few props leaves the same scene with the same structure and the same inner arc, and it is recognizable. The non-negotiable "no mention of the book" doesn't protect the pitch if the book can be recognized in it.
-Principle: conflicts.md A.14 (this story is inspired by the book, not adapted from it, so distance has to be designed); anti-slop 30 (keep the mechanism, rebuild the content).
-Direction: Which two of these does the pitch actually need: the class grudge, the roof, the near-quit, the turn, the champion's defeat? Can the rest be rebuilt from Leonard's own world (Q5)?
+N1 [BLOCKING] pitch.md: header claim and "The film"
+- Problem: The header says "Nothing here comes from the inspiring book beyond what Leonard named: a violent fist fight on a roof." That is false. Following the champion changes the camera, not the events. On screen the chain of events is still the source's, in the source's order: a man in a low job at his workplace; a privileged, admired man laughing with friends; an exchange, then up to the roof parking of that workplace; the champion strips something off (source: shirt; pitch: "takes off his watch"); the low man is beaten down and bleeds, and the friends watch; an injury weakens the champion; the low man lands the blow; the champion meets his first defeat and can't cope with it.
+- Evidence: the pitch's climax, "is on the concrete for the first time in his life, and doesn't know how to get up from there", against the source's "Terrified because he didn't know how to handle defeat". The city is also the source's (Los Angeles).
+- Effect: Anyone who knows the book will recognize the scene. Worse, the header tells Leonard the distance work is done when it isn't.
+- Principle: the team's own standard in idea.md round 2 ("a violent fist fight on a roof, a grudge, and nothing else in common"); anti-slop 30.
+- Direction: Which of these does the pitch need: the workplace, the class gap, the watching friends, the never-lost champion, LA? Each one kept moves the pitch closer to the book. The lawyer item stays open whatever happens.
 
-N2 [BLOCKING] restatement.md and idea.md: the table contradicts the drafts around it
-Problem: Elements the table lists as "Replaced" come back elsewhere in the restatement and in the round 1 options.
-Evidence:
-- The table replaces "the friend's punch from behind", but the declension of courage reads "cruelty disguised as courage (the friend who hits from behind)".
-- The table replaces "being fired after", but Q4a reads "loses the job for it".
-- The table replaces "take me home", but Q4b ("the stronger man's friends carry the stronger man away") and "Place and period" ("a way down that one of them will not take on his own feet") are the source's exit down the stairway.
-- Q3a is the source's world exactly. Q2a is labeled "closest to the source".
-- Honest assessment plans to keep "the look that asks to be friends", rewritten.
-Effect: Leonard is being offered a menu where the default picks rebuild the book.
-Principle: anti-slop 30; review.md fidelity check.
-Direction: Should every option that matches a source beat be marked [SOURCE] so Leonard picks with open eyes?
+N2 [MAJOR] pitch.md: "Assumptions", Q3 b
+- Problem: The reason given for LA is a fact about Leonard that appears in none of the files.
+- Evidence: "Reason: Leonard lives in LA". The sister pitch, stories/shot-at-sea/pitch.md, gives "Leonard's world" as southern Italy. The repo's sync runs on "Italian time" (CLAUDE.md).
+- Effect: An invented fact is used to justify choosing the source's own city.
+- Principle: anti-slop 36; review.md fidelity.
 
-N3 [BLOCKING] restatement.md: source items the table doesn't list
-Problem: Several distinctive source beats are on neither side of the table, so drafts could reuse them without anyone noticing.
-Evidence:
-- The challenge exchange about never trying out for the team and "no guts".
-- "You know where the parking lot on the roof is?"
-- The champion stripped to the waist in the sun while the hero keeps his shirt on.
-- The hero, down on one knee, throws an obscene insult that sets off the champion's second rush. This beat causes the turn in the source.
-- The airplane overhead, the colored flashes of light, the bleeding nose.
-- The disdainful supervisor's "you are going to get your ass whipped" and his line afterward.
-- The elevator man's "heavyweight champion" line.
-- The undefeated-halfback past.
-Effect: The table reads as complete when it isn't.
-Principle: anti-slop 30.
+N3 [MAJOR] pitch.md: the roof, the turn
+- Problem: The turn is half an accident. The first hand cracks by chance. The son's second swing is a real choice with a cost. That part works. The washer's dropped hands are never explained, so the audience can't tell whether he chose them as a tactic, gave up, or is in shock. Both hands breaking makes the chance part bigger. One punch from a man who has been knocked down again and again then fells a trained fighter, with nothing set up to explain it.
+- Evidence: "doesn't put his hands up any more"; "something cracks in his own hand"; "it cracks too"; "The washer hits him once."
+- Effect: It reads as luck, the same kind of cause as the source's head hitting a car. idea.md said that had to change: "ours needs a cause the protagonist chooses".
+- Principle: McKee on turning points (choice over coincidence); anti-slop 29.
+- Direction: Does the washer know what a skull does to a bare fist? If yes, where does the audience learn that before the roof? If no, whose choice is the turn?
 
-N4 [BLOCKING] restatement.md: nothing in it can be pitched yet
-Problem: The pitch's protagonist, place, length, turn and ending are all open (Q1 to Q4, "Missing"). The only [MINE] logline is "A violent fist fight on a roof."
-Effect: A pitch room hears a genre (an underdog fight), not a scene. The draft's own assessment calls that the default.
-Principle: review.md restatement checks (concrete desire, climax, controlling idea); anti-slop 29.
-Direction: Leonard has to answer Q1 to Q4 before the pitch. Is there one image he can open the pitch with that only his version has?
+N4 [MAJOR] pitch.md: "Downstairs"
+- Problem: The film's irony rests on two facts the audience never gets. Nothing on screen shows the son has never lost. Only the logline says so. The provocation is hidden: "says something we don't hear."
+- Effect: The audience can't feel "first time in his life", and it has no idea what the fight is about. It sees a beating and then a lucky reversal.
+- Principle: setup and payoff; review.md universality.
+- Direction: What does the audience see in the first 40 seconds that tells them he has never been on the ground?
 
-N5 [MAJOR] restatement.md: "Missing: The cause of the turn"
-Problem: The turn is the scene's whole engine, the draft admits the source's cause must go, and it offers no candidates. In the source the turn is luck: a head hits a car. That luck also undercuts candidate controlling idea 3, because if the champion loses to an accident the scene proves nothing about privilege.
-Effect: Without a cause, the pitch has nothing between "he's losing" and "he wins".
-Principle: McKee on turning points (a turn caused by choice beats a turn caused by coincidence); anti-slop 29 (list method).
-Direction: Does the turn come from something the protagonist does or knows, which the golden boy never had to learn? Run the list method: 10 causes, none taken from the source.
+N5 [MAJOR] pitch.md: point of view and empathy
+- Problem: Q6 a promised "the scene is his face learning it". The son gets no human moment: he tosses keys, says "Roof.", hits. The restatement had already flagged "The rich bully is a stock figure".
+- Effect: The audience doesn't experience the defeat with him. It watches him get punished from outside.
+- Principle: conflicts.md A.1 (empathy is required); Boyle lens.
 
-N6 [MAJOR] restatement.md: "Formula" and "Source map"
-Problem: Readings are tagged as Leonard's.
-Evidence:
-- "he takes them to the roof [MINE "the fist fight on the roof"]". Leonard never said who challenges whom.
-- Source map row: "something violent" becomes "the violence is the point, shown". That is a reading, not his words.
-- His "possibly" (this is a maybe among four pitches) is not recorded in the intake.
-Effect: These readings will harden into facts in later stages.
-Principle: anti-slop 33, 34; review.md fidelity.
+N6 [MAJOR] pitch.md: "Ending (30 s)"
+- Problem: Leonard wants "a good ending", and this one has two faults. It shows the climax again: the son was down and not getting up, and the last image is him down and not getting up. It is the default ending: the bully gets what he deserves, which the logline already predicts. Nothing is lost on the washer's side. The friends leaving is the only new event, and it is underbuilt: "look at each other, then at their phones". The keys plant is unresolved. He tossed his keys to a friend, the friends' cars leave, and with two broken hands he can't drive. Is he stranded on purpose? The pitch doesn't say.
+- Principle: anti-slop 18, 37; conflicts.md A.6 (gain and loss); anti-slop 24 ("the sky going dark" mirrors the fall).
 
-N7 [MAJOR] restatement.md: "Logline", [PROPOSED] reading
-Problem: The logline settles Q4, which is still open. "finds out the admired man has never learned how to lose" assumes the admired man loses, while Q4c has the protagonist lose.
-Principle: anti-slop 39.
+N7 [MAJOR] pitch.md: "Runtime about 3 to 4 minutes [ASSUMPTION]"
+- Problem: The only runtime Leonard gave is "It has to be at least 5 min but it needs a good ending". The answer key assigns that line to Borderland, but the draft doesn't mention it at all.
+- Effect: If the minimum applies to all pitches, the film is too short.
+- Principle: fidelity.
 
-N8 [MAJOR] restatement.md: the "violent" vibe has no design
-Problem: "The violence must hurt" is the whole plan. Nothing says what makes this violence different: cost to the body, duration, sound, ugliness, or who watches. The draft also flags that Seedance may not render a close fist fight, and that flag is the biggest risk to pitch assets made tomorrow.
-Effect: The vibe Leonard named is the thing least developed.
-Principle: Boyle lens (visceral, from inside); Bukowski lens (no decoration, the shameful detail).
-Direction: Should the fight be built from what Seedance can do (single impacts, aftermath, witnesses' faces) before the story commits to a long exchange of blows?
+N8 [MAJOR] pitch.md: "Room to grow"
+- Problem: The program looks for "worlds with room to grow". The pitch answers in one line, "The day after, at work, both of them", and that line points at the source's next beat (what happens to the low man's job).
+- Effect: The program's main criterion gets one line, and that line leads back toward the book.
 
-N9 [MINOR] restatement.md: "Candidate controlling ideas" and "Honest assessment"
-Problem: Slogan phrasing, and praise for strengths that belong to the source.
-Evidence:
-- "He wins the fight and loses everything else" (anti-slop 38).
-- "not to strength but to never having lost before" (anti-slop 10).
-- "Fight scenes rarely turn twice like that." and "a natural pitch scene" (anti-slop 35). The double turn being praised is the source's, and N1 says it can't be kept as is.
+N9 [MINOR] line level
+- "fast, heavy, trained" is a triad (anti-slop 11).
+- "the man everyone in the showroom watches" is abstract (anti-slop 20).
+- "Sodium-orange sunset" mixes streetlamp and sunset.
+- The "What it is about" line is an antithetical flourish (anti-slop 38, 35).
+- The watch is planted and never used.
+- Modern credibility: phones and deck cameras would record the fight. Is that a gap, or material for the story?
+- Research items: whether dealerships in the area have rooftop decks; the real job title (porter, detailer, lot attendant).
 
-N10 [MINOR] restatement.md: "Story triangle position"
-Problem: It says "Conflict: personal and inner", but the antagonism table relies on an extra-personal class level. Choose one.
+## FIDELITY CHECK
+- The header's distance claim is false (N1).
+- "Leonard lives in LA" is not traceable to any file (N2).
+- "Possibly" is kept as an [ASSUMPTION], correctly tagged.
+- Non-negotiables: the book is not named anywhere, and the roof is intact. "Inspired, rewritten" is broken in substance (N1).
 
-FIDELITY CHECK
-- Unlabeled or mislabeled: "he takes them to the roof" tagged [MINE] (N6); "the violence is the point" kept as his (N6); "possibly" dropped (N6).
-- Non-negotiables: the book is not named anywhere, and the roof is intact. The spirit of "inspired, rewritten" is at risk because of N1 to N3.
+## ANTI-SLOP FINDINGS
+11, 18, 20, 24, 29, 30, 35, 36, 37, 38. A grep found no em dash, no en dash and none of the E.1 search phrases.
 
-ANTI-SLOP FINDINGS
-10, 29, 30, 33, 34, 35, 38, 39. No em dash or en dash in either file, and none of the search phrases (checked by grep).
+## LOAD-BEARING, KEEP
+- "The cracked hands are the most violent image, not the faces." It is a direction idea and it is not in the source.
+- The son swinging the second hand after the first cracks: a choice with a cost.
+- "The friends stop cheering."
+- The friends' cars leaving one by one.
+- The five key frames avoid contact, which fits what Seedance can likely do. Keep the facts table.
 
-LOAD-BEARING, KEEP
-- The Source distance table as a device. It needs completing (N3), not removing.
-- The legal research item and the Seedance fight test: both decide whether this pitch survives.
-- "What the roof must give: open sky, nowhere to go, witnesses." This is the location brief, and it doesn't depend on the source.
-
-OPEN QUESTIONS FOR LEONARD
-1. Q1 to Q4 need answers before tomorrow (N4).
-2. "Inspired" means how far from the book: same scene in new clothes, or the same feeling built from a different chain of events (N1)?
-3. Q5: a fight from your own life would give the turn a cause the book doesn't have (N5).
-4. Is this pitch still a "possibly"? That decides how much prep it gets next to the other three.
+## OPEN QUESTIONS FOR LEONARD
+1. Does "at least 5 min" apply to this pitch?
+2. Is the washer dropping his hands a choice? Does he know what it will do?
+3. What did the washer say downstairs? (The draft asks this too.)
+4. Where do you live and work: LA or Italy? It changes the setting reason.
+5. Is this pitch still a "possibly"?

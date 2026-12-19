@@ -102,3 +102,6 @@ Q8 [BLOCKING] [CRAFT] Why is the sister calm? (replaces Q1 and Q2, now that the 
 a) She does not see it; she sees only her brother.
 b) She has seen it before and has never told him (supported by ch. V and ch. VII).
 c) Your own.
+
+## Correction (2026-12-19, night)
+Round 2 above misstates ch. VII ("at night he hears ... unbarring the back door", and offered as support for the calm sister). The text: it is three in the afternoon, the sister is terrified ("only trembled, violently, gasping and sobbing, as though in the last extremity of fear"), and he stops her before the door opens; she is trying to get out ("not attempt to leave the house"). Only ch. V ("an expression of doubt") supports a sister who knows. Ch. XIV adds: "none now save my sister Mary" knows of his lost love. Q7 a's last image is therefore an invention, not the book.
