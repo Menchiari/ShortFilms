@@ -60,3 +60,10 @@ Blocking: who holds the pistol (Teddy holds Brandt's pistol); Brandt surfacing a
 Realism: anchor dropped before the dive, raised at dusk; a satellite phone; the DSC distress button first, so the Coast Guard has his position; two keys on one float for twin diesels; US words (feet, Band-Aids, packet).
 Cuts: float recovery folded in; shivering moved to the cockpit; the late-afternoon wide shot cut.
 Source: no exact phrase copied. OPEN: does the Coast Guard broadcast a securite call for an armed boarding; Sector Key West at Cay Sal (Bahamian waters).
+
+ROUND 6: review of screenplay draft 10, first pass (2026-12-19; rewritten on Leonard's note on draft 9: boring, generic, AI sentences, no motives, no meaning), condensed by the main session. Applied in the draft 10 sent to Leonard.
+AI prose: the "doesn't X, does Y" line, stacked fragments, "And again. And again.", same-fragment scene openings, stock images and symbol-pointing lines cut or rewritten; tagline notes rewritten.
+Motives on the page: Teddy on the phone "The captain's not coming back" (the audience knows before Ray: suspense, not surprise); "Yes, sir. I know what it's worth" (Teddy's boss); the rehearsed lie "Lousy visibility" (Ray knows the cargo); the bank photographing the boat; the radio on the fishermen's channel, not 16.
+Theme on the page: Ray looks Teddy in the face while he peels the fingers; the pocketed hundred; the ending rhymes with the shot (a light he can't see past, his hand going for the pistol) instead of the light switch, which did not hold (the Coast Guard already has his DSC position).
+Facts: the beacon now rides on the top bale (was on the block left on the sand); the radio volume turned back up; DSC repeats until acknowledged; the diver's weights claim cut; towel strips, not a whole towel.
+OPEN: trauma doctor (packing), captain (DSC range, Coast Guard times). Does Ray know the cargo (draft 10: yes).
