@@ -1,17 +1,17 @@
 Title: SHOT AT SEA
 Author: Leonard Menchiari
-Draft date: 2026-12-19 (draft 12)
+Draft date: 2026-12-19 (draft 13)
 
-/* Draft 12: draft 11 plus the first round of director reviews (review.md, round 7). Notes in [[double brackets]] print only in the annotated PDF.
+/* Draft 13: draft 11 plus two rounds of director and writer reviews (review.md, rounds 7 and 8). Notes in [[double brackets]] print only in the annotated PDF.
    The action flow follows the inspiring scene, as Leonard asked. Names, place, cargo, the plan, the keys, both kills, the wound, the rope, the wires, the radio, the beacon and the ending are new.
    ASSUMPTION: today; Cay Sal Bank (Bahamas, about 60 nautical miles south of the Florida Keys, a known smuggling and migrant waypoint); home is Boot Key Harbor, Marathon, Florida Keys. MISS ALMA: an old sport-fisher, about 50 feet, open flybridge, no cockpit canvas.
-   PROPOSED, each for Leonard to approve: all names; the bank debt; the drop reused monthly; the meeting at dark; the beacon; the short count as the timer; the sandwiches; the store tags; the float lure; the drowning; the chest and throat shots; the laugh; "Pirates"; "One."; the ending.
+   PROPOSED, each for Leonard to approve: all names; the bank debt; the drop reused monthly; the meeting at dark; the beacon; the short count as the timer; the sandwiches; the store tags; the float lure; Teddy can't swim; the envelope swung at the gun; the drowning; Brandt's knife; the hot-wiring; the rope on the ladder; the distress button; the chest and throat shots; the laugh; "Pirates"; "One."; the ending.
    Research behind the theme: Bandura, moral disengagement; Sykes and Matza, techniques of neutralization (1957); Grossman, On Killing (exhilaration, remorse, rationalization after a kill); Operation Everglades, 1983.
    To verify: a trauma doctor (wound, packing, hours); a Keys captain or the Coast Guard (VHF and distress-alert range at Cay Sal, the broadcast, response procedure). */
 
-[[WHAT IT'S ABOUT. How an ordinary man ends up killing. Three men in this film use soft words to do hard things. Ray calls smuggling "wreck divers." Teddy and Brandt plan a murder as "paying him." When Ray kills, he uses no words at all: his body does it, and for a moment it feels good. The words come afterwards, to make it livable: "Pirates." "One." Psychologists describe this order (Bandura, Sykes and Matza, Grossman). The audience will cheer the killing, then watch the man they cheered start lying about it.]]
+[[WHAT IT'S ABOUT. How an ordinary man ends up killing. Three men in this film use soft words to do hard things. Ray calls smuggling "wreck divers." Teddy and Brandt plan a murder as "paying him." When Ray kills, he uses no words at all: his body does it, and for a moment it feels good. The words come afterwards: "Pirates." "One." Researchers have named both orders: excuses that make the act possible (Sykes and Matza, Bandura), and excuses that come after it (Grossman). The audience wants these men dead. Afterwards Ray lies about what he did.]]
 
-[[REAL ROOTS. In July 1983 federal agents sealed the road into Everglades City, Florida, and arrested a large share of its men: fishermen who had turned to smuggling when fishing stopped paying. Ray is one of those men, forty years later.]]
+[[REAL ROOTS. In July 1983 federal agents sealed the road into Everglades City, Florida, and arrested a large share of its men: fishermen who had turned to smuggling when fishing stopped paying. Ray is the same kind of man, forty years later. To verify the numbers.]]
 
 FADE IN:
 
@@ -27,7 +27,7 @@ COAST GUARD (V.O.)
 (radio, faint)
 Securité, securité, securité. Coast Guard Sector Key West. Armed boarding of a recreational vessel near Cay Sal Bank. Mariners use caution.
 
-[[A Coast Guard safety broadcast on channel 16, the channel every boat keeps on. It tells us these waters are dangerous before we see anyone. To verify: whether Key West would make this call for Bahamian waters, and whether it carries this far.]]
+[[A Coast Guard safety broadcast, announced on channel 16, the channel every boat keeps on. It tells us these waters are dangerous before we see anyone. To verify: whether Key West would make this call for Bahamian waters, whether it carries this far, and whether the message is read on 16 or 22A. A shore station's tall, powerful antenna can be heard much farther away than a boat's low one can answer.]]
 
 EXT. MISS ALMA - FLYBRIDGE - DAY
 
@@ -37,7 +37,7 @@ RAY BOYD, 58, Keys charter captain, holds the boat over the dive spot with small
 
 FISHERMAN (V.O.)
 (radio)
-Ray. Bank man was on the dock again. Taking pictures of her.
+Ray. Bank man was on the dock again. Asking where you keep her.
 
 RAY
 (into the mic)
@@ -45,22 +45,22 @@ Tell him Monday.
 
 FISHERMAN (V.O.)
 (radio)
-What are you doing out on the bank anyway?
+What are you doing out at Cay Sal anyway?
 
 RAY
 Wreck divers.
 
 [[Another fishing boat on the bank, on a working channel. Two lines of motive: Monday the bank takes his boat. And the first soft word: "wreck divers."]]
 
-The bales thump onto his white foredeck and leave brown water on it. Ray looks at the stain. Then he turns the radio down to nothing.
+Teddy heaves the bales onto the white foredeck. They leave brown water on it. Ray looks at the stain. Then he turns the radio down to nothing.
 
-[[He minds the dirt on his deck more than what's in the bales. The radio goes down so he won't hear the Coast Guard while he does this.]]
+[[He keeps this boat spotless. The radio goes down so he won't hear the Coast Guard while he does this.]]
 
-INT. MISS ALMA - SALON - CONTINUOUS
+INT. MISS ALMA - SALON - MINUTES LATER
 
 [[The SALON is the cabin inside the boat: a small kitchen (the GALLEY), a table, a couch.]]
 
-BRANDT, 30s, wetsuit peeled to the waist, sits at the galley table drying a pistol with a dish towel. On the table: a plate of sandwiches in plastic wrap, and his phone. On its screen, a sea chart. A red dot blinks over Cay Sal.
+BRANDT, 30s, wetsuit peeled to the waist, sits at the galley table drying a pistol with a dish towel. On the table: a plate of sandwiches in plastic wrap, and a satellite phone. On its screen, a sea chart. A red dot blinks over Cay Sal.
 
 TEDDY, 50s, soft, in a fishing shirt with the store tags still on, stands at the porthole, sweating.
 
@@ -81,7 +81,7 @@ He's a man who knows where the drop is. They use this spot every month.
 Brandt slides the magazine in.
 
 BRANDT
-It's not your decision, Teddy. You don't do anything. You pay him. Five short, so he counts it twice. A man counting money doesn't look up. When he counts, you step back.
+It's not your decision, Teddy. Or mine. You don't do anything. You pay him. Five short, so he counts it twice. When he counts, you step out of the way.
 
 TEDDY
 And the money?
@@ -91,14 +91,11 @@ Comes back to you. We meet their boat at dark.
 
 Teddy looks at the envelope in his hand for a while. He nods.
 
-BRANDT
-He knew what this was when he said yes.
-
-[[The plan, step by step, so the audience can watch it happen: short the money, Ray counts twice, Teddy steps back, Brandt shoots. The motive: Ray knows a drop site that gets used every month, and Teddy gets the money back. And Brandt's three excuses, each one a real mechanism psychologists have named: the decision belongs to someone else, the act is split so nobody is the killer, and the victim deserves it. The red dot on the phone is the tracker on the bales. Whoever owns them can see where they are.]]
+[[The plan, step by step, so the audience can watch it happen: short the money, Ray counts twice, Teddy steps out of the line of fire, Brandt shoots. The motive: Ray knows a drop site that gets used every month, and Teddy gets the money back. And Brandt's two excuses, each a mechanism researchers have named: the decision belongs to someone else ("their boat"), and the act is split so nobody is the killer. A satellite phone works where cell phones don't. The red dot is the tracker on the bales: whoever owns them can see where they are. To verify how such trackers report.]]
 
 Overhead, the footsteps stop. Both men look up at the ceiling.
 
-The anchor chain roars out over their heads.
+The anchor chain roars out up in the bow.
 
 [[For a second we think Ray heard. He was only dropping the anchor.]]
 
@@ -125,7 +122,7 @@ RAY
 I trust you.
 
 TEDDY
-Nobody trusts anybody, Ray. Count it.
+Just count it, Ray.
 
 Ray counts, licking his thumb, lips moving.
 
@@ -137,15 +134,15 @@ Twenty. We said twenty-five.
 TEDDY
 Count it again.
 
-Ray starts again. Brandt is ten feet behind him. Six.
+Ray starts again. Brandt is ten feet behind him. Then four.
 
-Teddy takes a step back.
+Teddy steps out of the way.
 
 Ray sees him do it. He turns, all the way around, and swings the envelope at the gun.
 
 The shot goes low. It hits him in the front of the left thigh. The leg folds, he goes into the rail and over it, and the bills burst over the water.
 
-[[The plan breaks on one detail: Teddy steps back too early, and Ray sees it. Turning into the gun pushes the shot down from his back to his leg. A pistol round in the thigh doesn't throw a man; his leg gives out.]]
+[[The plan breaks on its own signal: Ray sees Teddy move. Turning into the gun pushes the shot down from his back to his leg. A pistol round in the thigh doesn't throw a man; his leg gives out.]]
 
 EXT. CAY SAL BANK - UNDERWATER - CONTINUOUS
 
@@ -157,7 +154,7 @@ Above him, broken by the ripples, a head and a pistol lean out against the sky. 
 
 Ray rolls and pulls himself down and away, toward the dark shape of his hull, swimming with his arms. His hand finds the keel without looking for it.
 
-[[Ray scrapes barnacles off this hull himself every month. He knows the underside of his boat better than its deck. The KEEL is the spine along the bottom.]]
+[[Ray scrapes barnacles off this hull himself every month. The KEEL is the spine along the bottom.]]
 
 A thread of blood unrolls from his thigh.
 
@@ -183,9 +180,9 @@ A knife pries at the helm panel. Wires tear loose. A spark, a curse.
 BRANDT (O.S.)
 I'll go down for them. Take this. Watch the water.
 
-Through a crack in the teak, Ray watches Teddy's boat shoes step onto the platform. Teddy kneels with the pistol a foot over his head, one hand locked on the dive ladder, not looking at the water.
+Through a crack in the teak, Ray watches Teddy's boat shoes step onto the platform. Teddy kneels with the pistol a foot above Ray's face, one hand locked on the dive ladder, not looking at the water.
 
-[[Teddy can't swim. This is the only hint, and it's enough.]]
+[[Teddy can't swim. This is the only hint.]]
 
 Amidships, Brandt rolls backward off the side of the boat in full scuba gear. His bubbles break the surface and move away toward the bow. A long minute. Then they turn and come back, straight toward the stern.
 
@@ -206,13 +203,13 @@ Ray's hand comes out of the shadow, closes on his wrist and pulls.
 
 Teddy goes in headfirst. The pistol clatters on the teak and stops at the edge.
 
-Ray keeps the wrist and drags him under and away from the boat.
+Ray keeps the wrist and drags him under.
 
 Teddy comes up choking and grabs Ray. His hand finds Ray's thigh and closes on it. His thumb goes into the bullet hole.
 
 Ray screams with his mouth underwater.
 
-[[A drowning man grabs whatever is close and climbs it to get his mouth up. Teddy is trying to breathe, and that is what makes this ugly.]]
+[[A drowning man grabs whatever is close and climbs it to get his mouth up. Teddy only wants air.]]
 
 Teddy climbs him, knees in his stomach, pushing him under. A fingernail opens Ray's cheek.
 
@@ -222,7 +219,7 @@ Ray takes a breath. He wraps one arm around Teddy's chest, hooks the other throu
 
 EXT. MISS ALMA - UNDERWATER - CONTINUOUS
 
-Teddy's hands tear at Ray's face. Ray holds on. Past Teddy's shoulder, out over the coral, a column of silver bubbles is coming toward them.
+Teddy's hands tear at Ray's face. Ray holds on. Past Teddy's shoulder, forty feet down on the coral, a diver looks up and kicks off the bottom.
 
 Teddy's mouth opens. The air comes out of him in one silver cough. Then the sea goes in. His whole body jerks, again, again.
 
@@ -251,7 +248,7 @@ The hand stays locked on the rung. Ray reaches over and opens the fingers one at
 
 Brandt slides off the ladder. His weight belt takes him down.
 
-[[The first shot is self-defense: Brandt is coming at him with a knife. The second is a choice. Brandt dies using his own excuse, "it's not my decision," and Ray doesn't let him finish it.]]
+[[The first shot is self-defense: Brandt is coming at him with a knife. The second is a choice. Brandt dies starting the excuse he gave Teddy, and Ray doesn't let him finish it.]]
 
 Ray lies on the teak with the pistol on his chest.
 
@@ -263,9 +260,9 @@ The laughter turns into retching. He throws up seawater over the edge.
 
 [[Then the remorse. Grossman's order: elation, remorse, then the excuses.]]
 
-A wet hundred-dollar bill has drifted against the platform. He peels it off and pockets it, and grabs the orange float as it drifts by.
+A wet hundred-dollar bill has drifted against the platform. He peels it off and pockets it, and reaches the orange float, turning in the slack water behind the transom.
 
-[[An anchored boat lies with the current, so whatever floats drifts aft along her sides. Half dead, he still picks up the money.]]
+[[An anchored boat lies with the current, so whatever floats drifts aft along her sides and can circle behind her stern. To verify. Half dead, he still picks up the money.]]
 
 [[PART THREE: the climb home. The longest part.]]
 
@@ -293,7 +290,7 @@ The shadow of the fighting chair has moved three feet across the deck.
 
 He tries to sit up and can't: his shirt is glued to the fiberglass by his own blood, gone dark and tacky. He pulls, and the cloth comes off the deck with a long ripping sound.
 
-[[The stuck blood is also a clock: blood takes hours to dry like that.]]
+[[The stuck blood is also a clock: blood takes hours to dry like that. To verify.]]
 
 INT. MISS ALMA - SALON - CONTINUOUS
 
@@ -304,8 +301,6 @@ He drinks water from the fridge in sips. He tears the dish towel into strips and
 [[He sips because a body in shock vomits if you drink fast. Packing means stuffing cloth into the wound so it presses on the bleeding from inside. Combat medics use gauze; Ray uses the towel the killer dried the gun with. To verify with a trauma doctor.]]
 
 He unwraps a sandwich and eats it in three bites.
-
-[[He made it for the men who meant to kill him. He eats it.]]
 
 EXT. MISS ALMA - COCKPIT - AFTERNOON
 
@@ -323,7 +318,7 @@ He crawls to a coil of dock line by the transom and drags it back. He ties it ar
 
 [[A BOWLINE is the sailor's loop knot: it never slips and it unties easily even after holding a load. If he faints, the rope catches him under the arms instead of dropping him to the deck. It costs him a knot for every rung.]]
 
-He climbs a rung. Standing on his good leg, he unties the knot and reties it one rung higher.
+He climbs a rung, ties the tail to the next rung up, then unties the knot below.
 
 His sight goes grey. His hands open.
 
@@ -341,17 +336,17 @@ He rolls over the top onto the flybridge floor.
 
 EXT. MISS ALMA - FLYBRIDGE - DUSK
 
-The panel under the wheel hangs open where Brandt pried it, torn wires hanging out.
+The panel under the wheel hangs open where Brandt pried it.
 
-Ray hauls himself into the helm seat. The keys in the two ignitions. Nothing.
+Ray hauls himself into the helm seat. He turns both keys. Nothing.
 
 He strips the torn ends with his teeth, finds the right pairs and twists them together. The two diesels cough black smoke and catch.
 
-[[Twin engines, two keys. Ray has rewired this boat himself for years.]]
+[[Twin engines, two keys. PROPOSED: Ray has rewired this boat himself for years.]]
 
-The anchor chain clatters aboard. He turns the radio back up from zero, flips up a red plastic cover and holds the button under it, marked DISTRESS. The radio beeps. DISTRESS SENT. Then: NO ACK.
+The anchor chain clatters aboard. He turns the radio back up from zero, flips up a red plastic cover and holds the button under it, marked DISTRESS. The radio beeps. DISTRESS SENT. Then: WAITING FOR ACK.
 
-[[Every modern marine radio has this red button: it sends a mayday with the boat's GPS position and repeats it until someone answers. NO ACK means nobody heard: sixty miles out, his antenna can't reach the stations on the Keys. To verify the range.]]
+[[Most fixed marine radios have this red button (DSC). It sends a mayday with the boat's GPS position and repeats it every few minutes until a station acknowledges. No answer: sixty miles out, his low antenna may not reach the Keys. To verify the range and the display text.]]
 
 On the chart screen he finds a waypoint named BOOT KEY and presses GO TO. The autopilot swings the bow north.
 
@@ -371,11 +366,11 @@ COAST GUARD (V.O.)
 (radio)
 Miss Alma, Coast Guard Sector Key West. We have your distress alert. What is the nature of your distress?
 
-Below him, on the bales, the strobe blinks.
+Below him, on the bales, the strobe blinks beside the grey box.
 
 RAY
 (into the mic)
-I'm shot. They boarded me. Pirates.
+I'm shot. Pirates.
 
 COAST GUARD (V.O.)
 (radio)
@@ -386,11 +381,11 @@ Ray looks back at the black water behind the boat.
 RAY
 One.
 
-[[Two lies, and each is half true. There were pirates, and he leaves himself out. There is one person aboard, and he leaves out the two men he left on the bottom. These are the words that will let him live with it.]]
+[["Pirates" leaves himself out: he took the bales aboard for money. "One" is true, and leaves out the two men on the bottom.]]
 
 COAST GUARD (V.O.)
 (radio)
-Roger, one. We have a boat on the way. Show your navigation lights.
+Roger, one. We have boats on the way. Show your navigation lights.
 
 He switches them on.
 
