@@ -67,3 +67,18 @@ Motives on the page: Teddy on the phone "The captain's not coming back" (the aud
 Theme on the page: Ray looks Teddy in the face while he peels the fingers; the pocketed hundred; the ending rhymes with the shot (a light he can't see past, his hand going for the pistol) instead of the light switch, which did not hold (the Coast Guard already has his DSC position).
 Facts: the beacon now rides on the top bale (was on the block left on the sand); the radio volume turned back up; DSC repeats until acknowledged; the diver's weights claim cut; towel strips, not a whole towel.
 OPEN: trauma doctor (packing), captain (DSC range, Coast Guard times). Does Ray know the cargo (draft 10: yes).
+
+## Round 7: draft 11, director and writer lenses (2026-12-19)
+Three Braintrust passes, condensed by the main session. Lenses: McKee, Kubrick, Garland, Kaufman / Spielberg, Fincher, Scorsese, Coppola, Boyle, Lucas / King, Wilbur Smith, Cussler and Clancy, Patterson and Stine, Sorkin. Every lens: NOT YET. Draft 12 applies it.
+
+N1 [BLOCKING] Ending: the ETA ("forty minutes") then lights at once, then convenient static: the audience decides "pirates"; the beacon was readable only in notes. APPLIED: no ETA; "Miss Alma, stand by." instead of static; the beacon planted on screen (red dot on Brandt's phone); "We meet their boat at dark" gives the second candidate.
+N2 [MAJOR] The plan had no visible mechanism or timer. APPLIED: "Five short, so he counts it twice. A man counting money doesn't look up. When he counts, you step back." Paid off: Teddy steps back too early, Ray sees it.
+N3 [MAJOR] Wound geometry reversed; turning the head can't move a shot to the thigh; the bullet "throws" him. APPLIED: Ray turns all the way into the gun and swings the envelope at it; the shot goes low into the front of the thigh; the leg folds.
+N4 [MAJOR] The mask kill is the source's signature image, cut in round 2. APPLIED: Brandt comes up with the dive knife, mask pushed up; chest shot (self-defense), then the throat (a choice), "Ray. It wasn't my --".
+N5 [MAJOR] Teddy drowns beside a platform; two men can't sink with air. APPLIED: Teddy can't swim (hand locked on the ladder, not looking at the water); Ray drags him away, takes a breath, hooks the ladder's bottom rung and pulls them under.
+N6 [MAJOR] The echo line said to the bales stated the theme; the footsteps stopping implied Ray heard the plan. APPLIED: echo cut; the footsteps stop for the anchor; the theme moves to "Pirates." and "How many persons on board?" / "One."
+N7 [MAJOR] Notes full of reversal aphorisms and claims not on the page (Teddy's debt, the "same gesture"). APPLIED: notes rewritten as plain facts; WHAT IT'S ABOUT now matches the screen (he kills without words; the words come after).
+N8 [MAJOR] Diver's bubbles "along the bottom"; white sand would show no body. APPLIED: bubbles on the surface; coral heads.
+N9 [MAJOR] Rope geometry on an eight-rung ladder. APPLIED: tied to the rung at his chest.
+N10 [MINOR] Bills at the bow found in the cockpit; MORNING heading on continuous action; "reaches up"; wires snapped then untwisted; barracuda unused; unfilmable lines; HOME waypoint echoing the source; "Copy, pirates." APPLIED: bill drifts aft to the platform; heading cut; "reaches over"; torn wires stripped with his teeth; barracuda cut; lines cut; waypoint BOOT KEY; "Roger".
+Cuts: about 35 lines; clean script 8 pages. Open for Leonard: the PROPOSED list in the header. Research still open: Coast Guard range and procedure at Cay Sal, the trauma doctor.
