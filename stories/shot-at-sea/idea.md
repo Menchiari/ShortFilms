@@ -67,3 +67,32 @@ d) Your own.
 
 Q6 [LATER] [EXCAVATION] Have you ever seen someone lose a lot of blood, faint, or come back from fainting (or been that person)?
 Helps: the sound, the vision, what the body does, what the mind says while it happens. Any detail is useful, even a small one.
+
+## Round 1 answers, Leonard verbatim (2026-12-19; one message answered the five points of the chat summary, for all four pitches)
+```
+1. Higgsfield creative program. I don't know anything else
+2. I'll look into it
+3. As close as possible without getting into trouble
+4. Two scenes or combined. It has to be at least 5 min but it needs a good ending
+5. Will find tomorrow
+
+Any more work you can do tonight is welcome
+```
+Key to the numbers: 1 = who the pitches are for; 2 = the BLOCKING round 1 questions; 3 = distance from the copyrighted books (shot-at-sea, rooftop); 4 = Borderland, book order or dream first; 5 = the producer script.
+
+## Round 2 (2026-12-19)
+
+What "as close as possible without getting into trouble" means in practice. Facts, not legal advice:
+- US copyright protects expression, not ideas (17 U.S.C. 102(b)). When courts compare two works for infringement they look at plot, sequence of events, characters, setting, mood, pace and dialogue together, not one element at a time.
+- So the safe kind of close is: the same premise and genre (a man shot on a boat, blood loss, fainting, survival), and nothing else in common: a different man, different shooters, a different sequence, different images.
+- Higgsfield Talent asks for "original stories" and says "You keep the rights to your original stories, characters, and worlds" (higgsfield.ai/talents-intro, read 2026-12-19). A pitch that follows the book scene by scene works against both. A lawyer confirms before any public use.
+
+Options in round 1 that reproduce the book's own beats (marked so you choose knowingly): Q1 b (ends stranded on land), Q2 b (the fight back aboard), Q3 a (charter clients who shoot the skipper), Q4 a (tropical 1970s), Q5 c (throwing the cargo overboard).
+
+Q7 [BLOCKING] [CRAFT] Two rebuilt chains that keep your premise and break the book's sequence. Which one, or your own?
+Decides: the whole structure.
+a) Pieces [PROPOSED]. He comes to on the deck already shot, alone, the boat drifting, and he does not remember what happened. Each blackout costs him something (an arm, then his sight goes grey, then his voice) and each waking gives back one piece of memory. The last piece shows who shot him: someone he trusted. Last image: he reaches the radio and says the name.
+b) Dead weight [PROPOSED]. He is shot and falls on the deck with the shooters still aboard. He plays dead while they argue over what to do with him; the blood spreads toward their shoes; each blackout risks a sound or a movement that gives him away. They leave him for the fish. Last image: their engine fades and he opens his eyes.
+c) Your own.
+
+Q8 [BLOCKING] [EXCAVATION] Who is he, in one line? (job, age, one thing that makes his survival personal)

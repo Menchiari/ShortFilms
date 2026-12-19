@@ -26,3 +26,15 @@ Prepare as much as you can tonight and tomorrow we'll go ahead and make whatever
 | Existing material in repo | none found (searched stories/ and films/ on 2026-12-19) | |
 
 Nothing else is prepared: every question depends on the script. When it arrives it goes below, verbatim.
+
+## Round 1 answers, Leonard verbatim (2026-12-19; one message answered the five points of the chat summary, for all four pitches)
+```
+1. Higgsfield creative program. I don't know anything else
+2. I'll look into it
+3. As close as possible without getting into trouble
+4. Two scenes or combined. It has to be at least 5 min but it needs a good ending
+5. Will find tomorrow
+
+Any more work you can do tonight is welcome
+```
+Key to the numbers: 1 = who the pitches are for; 2 = the BLOCKING round 1 questions; 3 = distance from the copyrighted books (shot-at-sea, rooftop); 4 = Borderland, book order or dream first; 5 = the producer script.

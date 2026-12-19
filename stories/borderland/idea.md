@@ -70,3 +70,35 @@ c) Your own.
 
 Q6 [LATER] [EXCAVATION] Do you have a dream of someone lost that you remember as a place (a shore, water, light)? What could you not do in it?
 Helps: the rule of the dream world: what he cannot do there is the scene's conflict.
+
+## Round 1 answers, Leonard verbatim (2026-12-19; one message answered the five points of the chat summary, for all four pitches)
+```
+1. Higgsfield creative program. I don't know anything else
+2. I'll look into it
+3. As close as possible without getting into trouble
+4. Two scenes or combined. It has to be at least 5 min but it needs a good ending
+5. Will find tomorrow
+
+Any more work you can do tonight is welcome
+```
+Key to the numbers: 1 = who the pitches are for; 2 = the BLOCKING round 1 questions; 3 = distance from the copyrighted books (shot-at-sea, rooftop); 4 = Borderland, book order or dream first; 5 = the producer script.
+
+## Round 2 questions (2026-12-19)
+
+Facts from the text that bear on these choices:
+- The first sighting (ch. V: falling rocks, Pepper barking, the white thing in the bushes, the face at the window) has no sister in it. In ch. VI the sister is present and frightened. Your scene merges the two: allowed (condensing), and it is a change.
+- Your "calm and serious" sister has support in the book. Ch. V, after he lies to her that it was a wildcat: "She seemed only half satisfied, and went back into the house, with an expression of doubt upon her face. I wondered whether she had seen or guessed anything." Ch. VII: at night he hears "the rattle of bolts being unshot. That foolish sister of mine was actually unbarring the back door", with the creatures outside.
+- Book order: the horror comes first, he thinks of leaving, and the dream is what keeps him (ch. XIV: "I had serious thoughts of leaving this house, and might have done so; but for the great and wonderful thing"). She warns him against the house, and admits she can only reach him there.
+- "I am an old man ... I live here alone with my old sister" (ch. II).
+
+Q7 [BLOCKING] [CRAFT] Shape of the 5+ minutes, and its ending. Each option is two scenes and ends on an action.
+Decides: the order, the climax, the last image.
+a) Book order [SOURCE order]. Day: rocks fall into the Pit, Pepper barks, the brother is afraid, the sister is calm; the face over the window ledge. He decides to leave. Night: the study dissolves into the Sea of Sleep; she rises from the water; he asks if she will come to him anywhere else; she stands silent; the dark sun covers the light and she is gone. He wakes, stays. Last image: the rattle of bolts downstairs, his sister calmly opening the back door into the dark [SOURCE ch. VII, moved; her calm is yours]. Down.
+b) Dream first [PROPOSED order]. Night: the Sea of Sleep, she begs him to leave, he will not. Day: Pepper barks at the Pit, the creature, the sister calm. Last image: that night he sits in the study with the rifle across his knees; the mist begins to rise in the room, and at the same moment the face rises over the window ledge. Both come for him at once. Ironic.
+c) The two scenes cut together [PROPOSED structure]: the dark sun covering the dream's light becomes the face covering the window. Last image: he wakes alone, the dog growling at the window, the sister in the doorway, calm, watching him and not the window. Open.
+d) Your own.
+
+Q8 [BLOCKING] [CRAFT] Why is the sister calm? (replaces Q1 and Q2, now that the book's lines are above)
+a) She does not see it; she sees only her brother.
+b) She has seen it before and has never told him (supported by ch. V and ch. VII).
+c) Your own.

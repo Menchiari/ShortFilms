@@ -61,3 +61,32 @@ d) Your own.
 
 Q5 [LATER] [EXCAVATION] Have you been in a fight you thought you would lose? What changed in your head, or in the other person's face, when it turned?
 Helps: the turn of the scene, which is the moment fear stops.
+
+## Round 1 answers, Leonard verbatim (2026-12-19; one message answered the five points of the chat summary, for all four pitches)
+```
+1. Higgsfield creative program. I don't know anything else
+2. I'll look into it
+3. As close as possible without getting into trouble
+4. Two scenes or combined. It has to be at least 5 min but it needs a good ending
+5. Will find tomorrow
+
+Any more work you can do tonight is welcome
+```
+Key to the numbers: 1 = who the pitches are for; 2 = the BLOCKING round 1 questions; 3 = distance from the copyrighted books (shot-at-sea, rooftop); 4 = Borderland, book order or dream first; 5 = the producer script.
+
+## Round 2 (2026-12-19)
+
+What "as close as possible without getting into trouble" means in practice. Facts, not legal advice:
+- US copyright protects expression, not ideas (17 U.S.C. 102(b)). Courts compare plot, sequence of events, characters, setting, mood, pace and dialogue together.
+- So the safe kind of close is: a violent fist fight on a roof, a grudge, and nothing else in common: different men, a different cause for the fight, a different turn, different lines.
+- Higgsfield Talent asks for "original stories" (higgsfield.ai/talents-intro, read 2026-12-19). A lawyer confirms before any public use.
+
+Options in round 1 that reproduce the book's own beats: Q2 a (low-job young man vs the golden boy of his old school), Q3 a (LA late 1930s, store rooftop parking), Q4 a (wins and loses the job), Q4 b (the friends carry the beaten man away). The turn in the book is luck (a head hits a car): ours needs a cause the protagonist chooses.
+
+Q6 [BLOCKING] [CRAFT] Two rebuilt chains that keep your fight and break the book's sequence. Which one, or your own?
+Decides: whose story, and the turn.
+a) The champion's story [PROPOSED]. We follow the one who has never lost. He goes up to the roof to teach someone a lesson, and the fight is his first defeat; the scene is his face learning it.
+b) The man who stops hitting [PROPOSED]. Two men who know each other well go up to the roof to settle something personal. The one who is losing stops defending and lets the blows land, and the one winning cannot finish, because he finds out he does not want to. Last image: the winner sits down beside the man he beat.
+c) Your own.
+
+Q7 [BLOCKING] [CRAFT] You wrote "possibly" for this one. Is it in or out of the pitch set?
