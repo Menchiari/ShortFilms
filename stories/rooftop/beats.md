@@ -1,6 +1,6 @@
 # Beat sheet: Rooftop (draft 1, 2026-12-19)
 File: stories/rooftop/beats.md. Built after Leonard's notes on pitch draft 5: "more intimate", "Too many people won't work", "no one around to help"; earlier: "Classic high school bullying. Hardcore. Brutal. Realistic.", "Los Angeles in the 60s", "Nothing family related". Target 6 to 7 pages.
-Status: screenplay draft 2 (2026-12-19) changed several beats after review; where they differ, the screenplay and review.md are current.
+Status: screenplay draft 3 (2026-12-19) changed several beats after review; where they differ, the screenplay and review.md are current.
 Tags: [MINE], [PROPOSED], [ASSUMPTION]. Everything below not tagged [MINE] is [PROPOSED].
 
 ## The engine

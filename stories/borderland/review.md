@@ -19,3 +19,8 @@ N14 [MINOR] The labeled sun comparison. APPLIED: cut.
 Protected: "the way a buyer looks over a house"; the garden frame with the needles ticking; the bolts slid shut, iron on iron; "Her hair and her dress are dry."; "He stands there with the stick raised over nothing."; the study dissolving.
 
 Open questions for Leonard: was the dream real (draft 2 leaves it open)? In the last image, he looks back at the thing: acceptance, or the start of something worse? Both readings are left open.
+
+ROUND 2: review of draft 2 (2026-12-19), condensed by the main session. Applied in draft 3 unless marked OPEN.
+Verdict: a demanding reader keeps reading after page 1.
+APPLIED: the portrait carries the choice (packed in the valise, taken out after the dream, standing on the desk in the last scene). The timeline made explicit (STUDY - EVENING: packing; STUDY - NIGHT: the dream). Cut: "Come with me." and "as if he had answered out loud". After the bolts, Pepper scratches at the door, then the wheels and a far bark. Similes and fear cues cut.
+Open for Leonard: Was the dream real? In the last image the eyes stay and he looks back: acceptance, or the start of something worse (left open on purpose)?

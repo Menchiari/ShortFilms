@@ -25,3 +25,9 @@ Open questions for Leonard:
 1. Did Luca miss on purpose? Draft 2 leaves it open.
 2. How much closeness to the book's wording is acceptable before a lawyer reads it? Draft 2 removes every match the review found.
 3. Is the underwater part long enough for you? It's your favorite and it's about half a page.
+
+ROUND 2: review of draft 2 (2026-12-19), condensed by the main session. Applied in draft 3 unless marked OPEN.
+Verdict: a demanding reader keeps reading after page 1. Several phrases and three incidents still followed the source closely; page 6 (the fight) was the weakest page.
+APPLIED: the remaining phrases close to the book reworded (the shot over the rail, the water, the swim under the hull, the blood cloud, the dead arm, surfacing at the transom, the dried blood). The ring, the raised hands and the dive mask cut. The swell that freed his knife hand replaced: his dead arm comes back and his thumb goes into Denis's eye. The patching is now grappa, a dish towel and silver tape; one blackout cut. "Not yet." replaced: he tries twice to say what happened on the radio, can't, and hangs up. Denis introduced on page 1; his line replaced by action. The opening is a drift for tuna with the engines off. "Too late." cut; "surprised" once.
+OPEN: a lawyer should still read it against the book before any submission (the action flow follows it by Leonard's choice).
+Open for Leonard: Is the radio hesitation clear enough (he can't tell it without naming his son)? Is the 42-foot boat right?

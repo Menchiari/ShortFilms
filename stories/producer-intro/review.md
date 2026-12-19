@@ -16,3 +16,16 @@ N11 [MINOR] Montage heading; the agent named LEON; the credit. APPLIED: no monta
 Protected: the cold open and the 14 on his hand; "I tested it." became "You hit me on purpose." / "Yes."; the shadow on the curtain and the counted pages; "crying, very neatly" with "I wouldn't."; she signs, then calls the officer.
 
 Open questions for Leonard: does your own script exist yet? Is a single escalating chain of stunts what you meant by "crazy means"?
+
+ROUND 2: review of draft 2 (2026-12-19), condensed. Applied in draft 3 unless marked OPEN.
+Verdict: a demanding reader keeps reading after page 1; the cold open hooks and makes sense; the backing-up Volvo is the best suspense beat.
+N1 [MAJOR] Ruth has agency but no opposing want; she should use her reason for refusing scripts. OPEN (a question for Leonard: why did she stop?). Partly answered: the white lily every Thursday hints at a grief ritual for the feature.
+N2 [MAJOR] Pharmacy bags read as a health secret and split the final question; page 2 flags its own twist. APPLIED: a florist's receipt (one white lily, Thursdays); "That part's routine." and "You said healthy as a horse." cut.
+N3 [MAJOR] "He looks at the light. Red." contradicted "Not at the light"; her stillness read as distraction. APPLIED: he looks at the back of her head; at the green light she braces, head back into the headrest, the way he did in the cold open. She chooses to be hit.
+N4 [MINOR] "Says it was all her." APPLIED: cut. Research item: how a collision report handles the injuries.
+N5 [MINOR] The kid filming a staged crash, never used. APPLIED: no filming; a speedometer app.
+N6 [MINOR] Trash-bin geography. APPLIED: bent into the bin, then drops in and closes the lid.
+N7 [MINOR] "She could walk out right now." APPLIED: cut.
+N8 [MINOR] The last-Thursday clock not visible. APPLIED: a text on his phone, TOMORROW 9AM.
+N9 [MINOR] Commentary lines. APPLIED: "The 14, smeared."; others kept as playable.
+Open for Leonard: Why did Ruth stop acting (the lily)? Does she choose to be hit (draft 3 says yes)?

@@ -21,3 +21,8 @@ Open questions for Leonard:
 1. "No one around to help": is a distant neighbor who doesn't hear acceptable, or literally nobody in sight?
 2. Is the parapet ritual "classic high school bullying" to you, or should the bullying be ordinary and the roof only the place?
 3. Should the audience enjoy Walt's revenge or be disturbed by it? Draft 2 goes for disturbed.
+
+ROUND 2: review of draft 2 (2026-12-19), condensed by the main session. Applied in draft 3 unless marked OPEN.
+Verdict: a demanding reader keeps reading after page 1.
+APPLIED: the grip has one rule (Walt lets go with both hands; only Ronnie's fist in his shirt holds him), and Ronnie hauls him up one-armed. The vent pipe stands a foot from the wall, so Ronnie's lock is believable. Walt needs three tries to climb the parapet. The stairwell scene added; the coda ends on Walt, with the neighbor kept far away and never meeting him. Cut: "rusted", "one car", "OVER THE EDGE", "heart in his teeth".
+Open for Leonard: Does the neighbor stay (the "Yell" beat)? Is Walt ready for both of them to fall? Should the ending release or leave unease (draft 3: unease, Walt walks on)?

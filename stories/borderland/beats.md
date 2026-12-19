@@ -1,6 +1,6 @@
 # Beat sheet: Borderland (draft 1, 2026-12-19)
 File: stories/borderland/beats.md. Built from pitch draft 4 (book order, two scenes, morning ending). Target 7 pages.
-Status: screenplay draft 2 (2026-12-19) changed several beats after review; where they differ, the screenplay and review.md are current.
+Status: screenplay draft 3 (2026-12-19) changed several beats after review; where they differ, the screenplay and review.md are current.
 Tags: [MINE], [SOURCE ch.], [PROPOSED], [ADAPTATION BRIDGE], [ASSUMPTION].
 
 ## Names and place

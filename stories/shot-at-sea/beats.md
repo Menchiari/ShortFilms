@@ -1,6 +1,6 @@
 # Beat sheet: Shot at Sea (draft 1, 2026-12-19)
 File: stories/shot-at-sea/beats.md. Built from pitch draft 5 and Leonard's notes: keep the action flow of the inspiring scene ("going down the water and getting back on the ship", "at least the same size", "the whole feeling of the blood being stuck", "The flow, absolutely", "No need for real names"). Target 7 pages.
-Status: screenplay draft 2 (2026-12-19) changed several beats after review; where they differ, the screenplay and review.md are current.
+Status: screenplay draft 3 (2026-12-19) changed several beats after review; where they differ, the screenplay and review.md are current.
 Tags: [MINE], [SOURCE-FLOW], [PROPOSED], [ASSUMPTION].
 
 ## Names and place [PROPOSED]
