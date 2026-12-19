@@ -1,5 +1,6 @@
 # Beat sheet: Producer Intro (draft 1, 2026-12-19) [PROPOSED]
 File: stories/producer-intro/beats.md.
+Status: screenplay draft 2 (2026-12-19) changed several beats after review; where they differ, the screenplay and review.md are current.
 Leonard's script for this idea has not arrived ("I need to find the script I wrote somewhere, I'll send tomorrow"). He then asked for "4 really good scripts", so this is a stand-in built only from his one line: "the intro of a movie, in which a producer needs to go through crazy means to get the project started". When his script arrives, his wins and this one is only a comparison.
 Target 6 to 7 pages. Tone [ASSUMPTION]: dark comedy played straight, Los Angeles today.
 

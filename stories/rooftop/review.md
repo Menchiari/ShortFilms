@@ -1,28 +1,23 @@
-BRAINTRUST REVIEW: Shot at Sea and Rooftop, pitch draft 4 (Higgsfield Talent). 2026-12-19.
-Condensed by the main session (wording shortened, every note kept). One review covered both pitches; the same text is saved in each folder. Draft 5 applies it.
-Lenses: Shot at Sea, Wilbur Smith (the physical world carries the danger) and Cameron (geography and rules first). Rooftop, Bukowski (where the draft pretends) and Kubrick (the counter-idea at full strength). Scope note: Leonard's decision that Shot at Sea follows the book's action flow is not argued.
+BRAINTRUST REVIEW: Rooftop, screenplay draft 1. 2026-12-19.
+Condensed by the main session (wording shortened, every note kept). Draft 2 applies it; status after each note. Lenses: Bukowski, Kubrick, Garland, Cameron.
 
-SHOT AT SEA. Delivers the vibe: the dive under the hull, the climb back over the transom, a boat of comparable size, the stuck blood. Ending lands as an image, only partly as a choice.
-S1 [MAJOR] The son's exit contradicts his earlier act (he screamed to dive for the body, then abandons his living father) and the tender was never set up. Direction: what leaves him no other move? Where is the tender in paragraph 1?
-S2 [MAJOR] No reason for the hit, and none for making the son pull the trigger. "The men's debt" appears only in the last line, ambiguous. Direction: one clause in paragraph 1.
-S3 [MAJOR] The risk note says the flow is kept "from the shot to the first blackout"; in fact the After and Ending beats also follow the book in order to dusk near land (sunburn, dried blood "black and shiny", the drink, disinfectant and packing, engines and heading, waking at dusk with land ahead). "There's blood all over the deck." is the book's line tagged [PROPOSED wording].
-S4 [MINOR] The silence's price is not on the page; the refused question is only in the film section.
-S5 [MINOR] The shotgun aboard an Italian charter boat is unverified (practice and firearms licensing), and the turn depends on it.
-S6 [MINOR] "both of them sliding in his blood" is ambiguous; "his father's blood on him" is a flourish.
-Keep: "Under water, with no air in his lungs, he does not go up"; "He patches himself, passes out, gets the engines started, passes out."; "the deck black and sticky with dried blood"; "He gives his position, and nothing else."; the son screaming to dive for the body.
+N1 [BLOCKING] The ledge trick is physically false: a blind backward drop onto a hand-wide ledge, standing back-to-wall on it, pulling a heavier boy across the parapet and stopping him to the inch, climbing over a body balanced on its tipping point. APPLIED: the ledge is gone. Walt grabs Ronnie's wrist and steps off; Ronnie, anchored to the vent pipe, has to hold him. Walt climbs back using the wall.
+N2 [MAJOR] The beating cost Walt nothing afterwards. APPLIED: three tries to climb the parapet, ribs, shaking, vomiting after.
+N3 [MAJOR] Walt's punchlines ("Kind eyes.", "Tax.") turn realism into revenge-movie buttons. APPLIED: both cut; the dollar plays in silence.
+N4 [MAJOR] The ending was comfortable; Walt lost nothing. APPLIED: Walt lets go with one hand and we do not know if he will drop; the last scene puts Walt among the people who don't help (he greets the neighbor and walks on).
+N5 [MAJOR] "You've never stood up here." said the discovery out loud. APPLIED: cut; Walt only looks.
+N6 [MAJOR] No cause for today's refusal; the walk's rules unclear. APPLIED: his heel slips at the corner, he nearly falls, Ronnie laughs; the count is one to twenty, corner at ten.
+N7 [MAJOR] "You think this is about money?" APPLIED: cut; Ronnie puts the money back in Walt's pocket instead.
+N8 [MINOR] "I'm not doing it anymore." APPLIED: cut.
+N9 [MINOR] Unfilmable or self-referential lines. APPLIED: cut or replaced.
+N10 [MINOR] Pipe not planted, cigarette not introduced, Ronnie "along" vs "across" the parapet. APPLIED: pipe planted in the first walk, cigarette in his first image, "across".
+N11 [MINOR] Fountain transitions. APPLIED: "> FADE OUT.", no fake headings.
+N12 [MINOR] Research items: ball game on the radio in football season; pay envelopes and $12.40 a week in 1963; who holds the roof key; three-story 1930s LA schools; how a height-panic freeze presents. PARTLY: the janitor's key on a shoelace; the winged-horse logo removed; late September (baseball still on the radio) is an ASSUMPTION; the rest still to verify.
+N13 [MINOR] 1963 is set dressing, not pressure. OPEN.
 
-ROOFTOP. "Classic high school bullying", "Hardcore", "Brutal" are there; "Realistic" breaks in three places. "Nothing family related": met.
-R1 [MAJOR] A crew that kicks a downed kid would pull him off their losing captain; "He's mine" does not hold once he is losing; the crew is still laughing while he is pounded.
-R2 [MAJOR] The last sentence explains the meaning; the claimed symmetry is not shown; being feared may play as triumph; nothing lost on screen.
-R3 [MAJOR] The trigger is the default and is the book's own sequence (mocked at his job, then he names the roof). The girl has no payoff; the escalation is only in who watches; the shoes on the gym roof are never paid off.
-R4 [MAJOR] A clinch and takedown favour the bigger trained fighter; nothing planted gives the kid an edge. Research item: how smaller fighters actually turn fights.
-R5 [MINOR] Half a school on one gym roof via one ladder; a crowd already in the parking lot when he comes down first; no adult notices.
-R6 [MINOR] Nothing in the text could only happen in LA in 1963. Research items for concrete period detail.
-Keep: "The kid gets up. Goes down. Gets up, blind with blood, and the crowd is chanting."; "He keeps hitting after the chanting stops."; "When he finally stands, nobody on the roof moves toward him."
+Protected: the "Yell" beat with the neighbor and the sprinkler; the pipe; Ronnie's crawl; "Breathe in. Come on. In."; "I've got scouts next week."; "You're down."; the dollar behind the ear; the faint "Help!" at the end.
 
-OPEN QUESTIONS FOR LEONARD (answered by the main session in draft 5 where Leonard had said the specifics do not matter; overturn any)
-1. Why the men want the father dead and make the son do it: they want the boat for night runs; with the father dead the boat is the son's, and the son is theirs.
-2. Why the son leaves: the father sends him away at speargun point, to take the two bodies on himself.
-3. The book's line: reworded.
-4. Rooftop triumph or cost: the ending now shows a cost (the freshman flinches) without explaining it.
-5. Rooftop trigger: moved inside the school (the freshman).
+Open questions for Leonard:
+1. "No one around to help": is a distant neighbor who doesn't hear acceptable, or literally nobody in sight?
+2. Is the parapet ritual "classic high school bullying" to you, or should the bullying be ordinary and the roof only the place?
+3. Should the audience enjoy Walt's revenge or be disturbed by it? Draft 2 goes for disturbed.

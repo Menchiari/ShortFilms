@@ -1,28 +1,27 @@
-BRAINTRUST REVIEW: Shot at Sea and Rooftop, pitch draft 4 (Higgsfield Talent). 2026-12-19.
-Condensed by the main session (wording shortened, every note kept). One review covered both pitches; the same text is saved in each folder. Draft 5 applies it.
-Lenses: Shot at Sea, Wilbur Smith (the physical world carries the danger) and Cameron (geography and rules first). Rooftop, Bukowski (where the draft pretends) and Kubrick (the counter-idea at full strength). Scope note: Leonard's decision that Shot at Sea follows the book's action flow is not argued.
+BRAINTRUST REVIEW: Shot at Sea, screenplay draft 1. 2026-12-19.
+Condensed by the main session. Draft 2 applies it; status after each note. Lenses: Cameron, Wilbur Smith, Kubrick. Leonard's decision to keep the source's action flow is not argued.
 
-SHOT AT SEA. Delivers the vibe: the dive under the hull, the climb back over the transom, a boat of comparable size, the stuck blood. Ending lands as an image, only partly as a choice.
-S1 [MAJOR] The son's exit contradicts his earlier act (he screamed to dive for the body, then abandons his living father) and the tender was never set up. Direction: what leaves him no other move? Where is the tender in paragraph 1?
-S2 [MAJOR] No reason for the hit, and none for making the son pull the trigger. "The men's debt" appears only in the last line, ambiguous. Direction: one clause in paragraph 1.
-S3 [MAJOR] The risk note says the flow is kept "from the shot to the first blackout"; in fact the After and Ending beats also follow the book in order to dusk near land (sunburn, dried blood "black and shiny", the drink, disinfectant and packing, engines and heading, waking at dusk with land ahead). "There's blood all over the deck." is the book's line tagged [PROPOSED wording].
-S4 [MINOR] The silence's price is not on the page; the refused question is only in the film section.
-S5 [MINOR] The shotgun aboard an Italian charter boat is unverified (practice and firearms licensing), and the turn depends on it.
-S6 [MINOR] "both of them sliding in his blood" is ambiguous; "his father's blood on him" is a flourish.
-Keep: "Under water, with no air in his lungs, he does not go up"; "He patches himself, passes out, gets the engines started, passes out."; "the deck black and sticky with dried blood"; "He gives his position, and nothing else."; the son screaming to dive for the body.
+N1 [BLOCKING] Wording and details echoed the book while the header claimed none did: "halfway, in the open" + "Now", "He came in over the back", "Look at the deck", the ring winking as he lifts his hands, thinking he is going blind, air tasting of metal, "one try", head on the fighting chair, choking and spilling a drink down his chest, engines on the first try, "the motion has changed", the exact wound path, the swollen body. APPLIED: every item replaced or cut; the header now states what the flow keeps.
+N2 [MAJOR] The page-1 radio count ("Four. Luca and two clients.") disproved "One." APPLIED: Tonino is gone; Arturo asks him to turn the radio off.
+N3 [MAJOR] He reaches the radio in the afternoon and doesn't call: a plot hole. APPLIED: his hand stops on the radio; he looks where the speedboat went; "Not yet." A choice to give Luca time.
+N4 [MAJOR] The fight was implausible (two misses, the boss going first unarmed, the win skipped). APPLIED: Denis comes down first, blind from the sun; ankle cut; the pistol under the bench; Denis on top strangling; the roll and the blood free the knife hand; Arturo shot in the cockpit after "Talk."
+N5 [MAJOR] The blood never cost him anything in the action. APPLIED: the grey-out under Denis, the knife slipping from his hand, the pistol braced on his knee and shaking.
+N6 [MAJOR] Geography of the shot and the fall; the towed speedboat fouling the lure. APPLIED: the bullet spins him into the rail and he goes over head first; the speedboat is rafted alongside; engines off before he comes down; Luca seen at the deckhouse corner.
+N7 [MAJOR] The coast guard couldn't know to ask "who did this". APPLIED: "Nature of distress?" / "Gunshot." / "Persons aboard?" / "One." / "Who shot you?"
+N8 [MINOR] "You did pay. This is how." didn't parse; a triad. APPLIED: "You can't pay. So you pay like this."
+N9 [MINOR] "He'll come up alone." ambiguous. APPLIED: "Go in. We need the body."
+N10 [MINOR] Engines left idling. APPLIED: killed before he climbs down.
+N11 [MINOR] Coordinates and heading. APPLIED: dusk at 39 04 N, 17 10 E, off Crotone's harbor lights, bow toward the low sun; to verify on a chart.
+N12 [MINOR] "Lies back" vs cheek stuck to the deck. APPLIED: he lies on his side.
+N13 [MINOR] Nothing triggered the men noticing. APPLIED: Luca sees the blood trail and looks away; Denis follows his eyes.
+N14 [MINOR] Which pistol. APPLIED: Denis takes it back from Luca after the shot.
+N15 [MINOR] Commentary lines and too many similes. APPLIED: cut.
+N16 [MINOR] Continuity: wood vs white wall, flat hand climbing, bloating in hours, silent splash, searchlight making blood wet, season, "It drops", CUT TO BLACK format. APPLIED: all fixed; August stated.
+N17 [MINOR] The cost of the silence not shown. APPLIED: the searchlight finds Arturo and the cabin door.
 
-ROOFTOP. "Classic high school bullying", "Hardcore", "Brutal" are there; "Realistic" breaks in three places. "Nothing family related": met.
-R1 [MAJOR] A crew that kicks a downed kid would pull him off their losing captain; "He's mine" does not hold once he is losing; the crew is still laughing while he is pounded.
-R2 [MAJOR] The last sentence explains the meaning; the claimed symmetry is not shown; being feared may play as triumph; nothing lost on screen.
-R3 [MAJOR] The trigger is the default and is the book's own sequence (mocked at his job, then he names the roof). The girl has no payoff; the escalation is only in who watches; the shoes on the gym roof are never paid off.
-R4 [MAJOR] A clinch and takedown favour the bigger trained fighter; nothing planted gives the kid an edge. Research item: how smaller fighters actually turn fights.
-R5 [MINOR] Half a school on one gym roof via one ladder; a crowd already in the parking lot when he comes down first; no adult notices.
-R6 [MINOR] Nothing in the text could only happen in LA in 1963. Research items for concrete period detail.
-Keep: "The kid gets up. Goes down. Gets up, blind with blood, and the crowd is chanting."; "He keeps hitting after the chanting stops."; "When he finally stands, nobody on the roof moves toward him."
+Protected: "Come down. Please." to "Give it to me."; the stuck blood; "One." and the swinging handset; "Cosimo, we can talk." / "Talk."; the ladder of red handprints; the apple gone brown beside the knife; "Take their boat. You were never on this boat."
 
-OPEN QUESTIONS FOR LEONARD (answered by the main session in draft 5 where Leonard had said the specifics do not matter; overturn any)
-1. Why the men want the father dead and make the son do it: they want the boat for night runs; with the father dead the boat is the son's, and the son is theirs.
-2. Why the son leaves: the father sends him away at speargun point, to take the two bodies on himself.
-3. The book's line: reworded.
-4. Rooftop triumph or cost: the ending now shows a cost (the freshman flinches) without explaining it.
-5. Rooftop trigger: moved inside the school (the freshman).
+Open questions for Leonard:
+1. Did Luca miss on purpose? Draft 2 leaves it open.
+2. How much closeness to the book's wording is acceptable before a lawyer reads it? Draft 2 removes every match the review found.
+3. Is the underwater part long enough for you? It's your favorite and it's about half a page.
