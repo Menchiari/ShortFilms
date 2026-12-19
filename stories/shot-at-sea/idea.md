@@ -129,3 +129,21 @@ you actually made it worse... I liked the beginning. You can add the very beginn
 and close to the US would be better
 
 Read as: go back to draft 5's opening (the Keys charter, the payment, the two men turning on him, the shot, the swim under the hull), add the radio chatter at the very start for atmosphere, keep it close to the US. He did not read past the shot in draft 7, so the rest still follows his note on draft 5 (hide unfound, the clever kill, the long struggle to the helm, the open ending).
+
+## Leonard on screenplay draft 9, verbatim (2026-12-19)
+
+as I read this, I'm still bored out of my mind. Also, "Ray doesn't go up. He goes down." is such a Claude/GPT AI sentence, please be careful. The way is written is unclear, generic, and boring. Also motivations are scarse, feels like a basic soulless movie. What is this thing trying to say? What's the whole meaning behind this? There is no depth. I need you to write it again, this time try to aim for quality not soap opera or hallmark bs. If you can, add comments on things so I can understand why you wrote or made certain choices, or what do all the boat stuff mean because I know nothing about boats and this should teach you about it a lot.
+
+Read as: no AI-style sentences; clear, specific prose; every character's motive on the page; a meaning underneath the action; notes in the script explaining choices and boat terms.
+
+## Leonard on screenplay draft 10, verbatim (2026-12-19)
+
+About the script:
+* better, especially with notes explaining, you can review and give it more direction by having all the directors I mentioned review and criticize in a way that they will all end up loving it.
+* I see no motivation behind them shooting him. I think the buildup needs to be more clear, not so abrupt. If you can find another motivation that works best, like how those two planned something, I need to understand. Right now I skim through it and it feels like it's a bit forced. I want the audience to know he's going to get killed for sure right before he gets shot.
+* the whole part where he kills them needs to work more, it wasn't very satisfying. More brutal, more details, more shock.
+* the whole topic of the story is not strong enough. Needs to go deeper into human kind, what makes us do certain things or act in certain ways. How does someone get to do something like this. You have documents about it, I need you to research more. I want to show something that people do not want to know, something very uncomfortable, but in the end very satisfying.
+* the end, I would like to end it with the ship going towards the ships in the background, but we don't know if they are allies or pirates. It needs to be clear that we don't know.
+
+Read as: show the two men planning the killing before it happens (Hitchcock's bomb), with a motive that holds; make both kills brutal and specific; a theme about how ordinary people come to kill (research: Bandura's moral disengagement, Sykes and Matza's neutralization, Grossman on the aftermath of killing, Everglades City 1983); end with the boat running toward unknown lights; keep the notes; review through the lenses of the directors and writers he listed until they all approve.
+Research (2026-12-19): Bandura, mechanisms of moral disengagement (Wikipedia; SFU PDF); Grossman, On Killing, stages after a kill: concern, the kill, exhilaration, remorse, rationalization; Sykes and Matza 1957, techniques of neutralization; Operation Everglades, July 1983: much of Everglades City's male population arrested for marijuana smuggling after fishing declined.
