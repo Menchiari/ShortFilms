@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Renders the Shot at Sea animatic from pitch_shots.json and the frames in refs/.
-Silent, 1280x536 (2.39:1), 24 fps. Output: animatic/shot-at-sea_animatic_v2.mp4 (never overwritten)."""
+Silent, 1280x536 (2.39:1), 24 fps. Output: animatic/shot-at-sea_animatic_v3.mp4 (never overwritten)."""
 import json, os, subprocess, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "animatic", "shot-at-sea_animatic_v2.mp4")
+OUT = os.path.join(HERE, "animatic", "shot-at-sea_animatic_v3.mp4")
 if os.path.exists(OUT):
     sys.exit(f"{OUT} exists: bump the version instead of overwriting.")
 W, H, FPS = 1280, 536, 24
@@ -19,7 +19,8 @@ ACC, INK, BG = (242, 106, 27), (236, 231, 221), (12, 16, 19)
 DATA = json.load(open(os.path.join(HERE, "pitch_shots.json")))
 PORTRAITS = ("ray_v1.webp", "teddy_v1.webp", "brandt_v1.webp")
 # Which frame each panel shows, where it is not the shot's first frame.
-SWITCH = {("SH010", 3): "look_frame_v1.webp"}
+SWITCH = {("SH010", 3): "look_frame_v1.webp", ("SH100", 1): "frame15_engines_v1.jpg",
+          ("SH100", 2): "frame16_waiting_v1.jpg", ("SH100", 3): "frame16_waiting_v1.jpg"}
 
 
 def tc(s):
