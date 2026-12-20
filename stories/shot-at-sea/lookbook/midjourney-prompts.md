@@ -79,3 +79,8 @@ The pitch storyboard (pitch.html) has no frame yet for these four shots. Add `--
 ```
 35mm film still, 1977, anamorphic widescreen. Dusk on the open flybridge of an old fishing boat, seen from behind the shoulder of a pale, wounded 58-year-old captain in a faded camouflage cap, slumped in the helm seat, biting the insulation off a torn wire that hangs from a pried-open panel under the wheel, other torn wires in his fist. Black diesel smoke drifting past, the last red light on the horizon, a small glowing chart screen. Eastman 100T film grain, soft anamorphic lens, deep shadows, faded warm color, documentary realism --ar 239:100 --style raw
 ```
+
+## 15. SH080 The towel (the salon, empty)
+```
+35mm film still, 1977, anamorphic widescreen. Cramped wood-paneled cabin of an old fishing boat, late afternoon light through a round porthole. A wounded 58-year-old captain in a faded camouflage cap sits alone at the small galley table, his thigh wrapped in black electrical tape over torn strips of a white dish towel, eating a sandwich from a torn plastic wrap, tears on his dirty face, still chewing. Other sandwiches in plastic wrap on the table, a satellite phone with a red dot on its screen. Eastman 100T film grain, soft anamorphic lens, faded warm color, natural light, documentary realism --ar 239:100 --style raw
+```
