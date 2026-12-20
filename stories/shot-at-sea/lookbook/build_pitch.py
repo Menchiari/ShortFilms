@@ -6,7 +6,7 @@ import html, json, math, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, "pitch_shots.json")))
 FOUNTAIN = open(os.path.join(HERE, "..", "screenplay.fountain")).read()
-ANIMATIC = "animatic/shot-at-sea_animatic_v3.mp4"
+ANIMATIC = "animatic/shot-at-sea_animatic_v4.mp4"
 E = html.escape
 
 
@@ -299,7 +299,7 @@ video{{width:100%;display:block;background:#000;aspect-ratio:2.39}}
 <section class="band" id="animatic"><div class="wrap">
 <h2>Animatic</h2>
 <video controls preload="metadata" poster="refs/frame10_lights_v1.webp" src="{ANIMATIC}"></video>
-<p class="vidnote" style="display:none">The animatic ({tc(TOTAL)}) is a separate file sent with this document: shot-at-sea_animatic_v3.mp4.</p>
+<p class="vidnote" style="display:none">The animatic ({tc(TOTAL)}) is a separate file sent with this document: shot-at-sea_animatic_v4.mp4.</p>
 <p class="seam">Every beat of the storyboard on the film's clock, {tc(TOTAL)}.</p>
 </div></section>
 

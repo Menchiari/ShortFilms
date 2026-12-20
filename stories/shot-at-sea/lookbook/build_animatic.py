@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Renders the Shot at Sea animatic from pitch_shots.json and the frames in refs/.
-Silent, 1280x536 (2.39:1), 24 fps. Output: animatic/shot-at-sea_animatic_v3.mp4 (never overwritten)."""
+Silent, 1280x536 (2.39:1), 24 fps. Output: animatic/shot-at-sea_animatic_v4.mp4 (never overwritten)."""
 import json, os, subprocess, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "animatic", "shot-at-sea_animatic_v3.mp4")
+OUT = os.path.join(HERE, "animatic", "shot-at-sea_animatic_v4.mp4")
 if os.path.exists(OUT):
     sys.exit(f"{OUT} exists: bump the version instead of overwriting.")
 W, H, FPS = 1280, 536, 24
