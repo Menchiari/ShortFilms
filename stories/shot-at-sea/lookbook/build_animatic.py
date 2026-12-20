@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Renders the Shot at Sea animatic from pitch_shots.json and the frames in refs/.
-Silent, 1280x536 (2.39:1), 24 fps. Output: animatic/shot-at-sea_animatic_v1.mp4 (never overwritten)."""
+Silent, 1280x536 (2.39:1), 24 fps. Output: animatic/shot-at-sea_animatic_v2.mp4 (never overwritten)."""
 import json, os, subprocess, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "animatic", "shot-at-sea_animatic_v1.mp4")
+OUT = os.path.join(HERE, "animatic", "shot-at-sea_animatic_v2.mp4")
 if os.path.exists(OUT):
     sys.exit(f"{OUT} exists: bump the version instead of overwriting.")
 W, H, FPS = 1280, 536, 24
@@ -53,7 +53,7 @@ def caption(shot, text, t):
     d = ImageDraw.Draw(ov)
     for i in range(150):
         d.line([(0, i), (W, i)], fill=(0, 0, 0, int(215 * min(1, i / 70))))
-    d.text((40, 38), f"{shot['id']}  {shot['title'].upper()}", font=F_TAG, fill=ACC)
+    d.text((40, 38), f"{shot['id']}  {shot['title'].upper()}   {shot['feel']}", font=F_TAG, fill=ACC)
     d.text((W - 40, 38), tc(t), font=F_TAG, fill=ACC, anchor="ra")
     y = 66
     for l in textwrap.wrap(text, 88)[:3]:

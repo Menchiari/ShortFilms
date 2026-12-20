@@ -8,6 +8,7 @@ T=$(mktemp -d); mkdir -p "$T/refs" "$T/boat"; cp pitch.html "$T/"; cp boat/miss-
 python3 -c "
 from PIL import Image;import glob,os,sys
 for f in glob.glob('refs/*.webp'): Image.open(f).convert('RGB').save(sys.argv[1]+'/refs/'+os.path.basename(f)[:-5]+'.jpg',quality=86)" "$T"
+cp refs/*.jpg "$T/refs/"
 sed -i 's/\.webp/.jpg/g' "$T/pitch.html"
 node -e "const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://$T/pitch.html',{waitUntil:'networkidle'});await p.emulateMedia({media:'print'});

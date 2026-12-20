@@ -6,7 +6,7 @@ import html, json, math, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = json.load(open(os.path.join(HERE, "pitch_shots.json")))
 FOUNTAIN = open(os.path.join(HERE, "..", "screenplay.fountain")).read()
-ANIMATIC = "animatic/shot-at-sea_animatic_v1.mp4"
+ANIMATIC = "animatic/shot-at-sea_animatic_v2.mp4"
 E = html.escape
 
 
@@ -100,7 +100,10 @@ def board(s):
   <header><h3><b>{s["id"]}</b> {E(s["title"])}</h3>
   <p class="meta">{tc(s["start"])} to {tc(s["start"]+s["dur"])} · {s["dur"]} s · {E(s["where"])} · script p. {s["pages"]}, scene {scenes}</p></header>
   <div class="pics">{"".join(pics)}</div>
+  <p class="feel">{E(s["feel"])}</p>
   <div class="sb"><div><p class="story">{E(s["story"])}</p>
+  <p class="cam"><b>Ray.</b> {E(s["ray"])}</p>
+  <p class="cam"><b>The face.</b> {E(s["face"])}</p>
   <p class="cam"><b>Camera.</b> {E(s["camera"])}</p>
   <p class="seam">Hidden joins: {E(s["seams"])}.</p></div>
   <ol class="beats">{"".join(rows)}</ol></div>
@@ -109,7 +112,7 @@ def board(s):
 
 shot_rows = "".join(
     f'<tr><td><a href="#{s["id"]}">{s["id"]}</a></td><td>{E(s["title"])}</td><td>{tc(s["start"])}</td>'
-    f'<td>{s["dur"]} s</td><td>{s["pages"]}</td><td>{E(s["story"])}</td></tr>'
+    f'<td>{s["dur"]} s</td><td>{s["pages"]}</td><td class="fl">{E(s["feel"])}</td><td>{E(s["face"])}</td></tr>'
     for s in DATA["shots"])
 
 bars = "".join(
@@ -184,6 +187,8 @@ td:first-child,td:nth-child(3),td:nth-child(4),td:nth-child(5){{font-family:"Cou
 .beats li{{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px;font-size:15px}}
 .beats time{{font-family:"Courier Prime",monospace;color:var(--acc)}}
 .seam{{color:var(--dim);font-size:14px}}
+.feel{{color:var(--acc);font:600 18px/1.3 Archivo,Inter,sans-serif;margin:0 0 10px}}
+td.fl{{color:var(--acc);font-family:Inter,sans-serif!important;white-space:normal!important}}
 .sb{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:start}}
 .sb .beats{{margin-top:4px}}
 video{{width:100%;display:block;background:#000;aspect-ratio:2.39}}
@@ -208,10 +213,12 @@ video{{width:100%;display:block;background:#000;aspect-ratio:2.39}}
  section.band{{padding:12mm 0}}
  .shot{{padding:9mm 0 0;break-before:page;break-inside:avoid;border:0}}
  .shot h3{{font-size:28px}}
- .pics{{max-width:205mm;margin-bottom:10px}}
- .shot .story{{font-size:14px;margin-top:0}}
+ .pics{{max-width:165mm;margin-bottom:8px}}
+ .shot .story{{font-size:12.5px;margin:0 0 6px}}
+ .feel{{font-size:15px;margin-bottom:6px}}
+ .shot .cam{{margin:4px 0}}
  .beats{{gap:3px}}
- .beats li,.cam,.seam,.meta{{font-size:11.5px}}
+ .beats li,.cam,.seam,.meta{{font-size:11px}}
  .sb{{gap:22px}}
  .ch img{{aspect-ratio:auto;height:100mm;object-fit:cover;object-position:top}}
  .ch p{{font-size:13px}}
@@ -277,10 +284,10 @@ video{{width:100%;display:block;background:#000;aspect-ratio:2.39}}
 
 <section class="band" id="shots"><div class="wrap">
 <h2>Eleven shots</h2>
-<p class="big">The film is staged in long takes. Each shot is a short film with its own turn: the danger is placed in the depth of the frame, and the audience sees it before Ray does. The camera cuts only when the story changes place or time.</p>
+<p class="big">The film is staged in long takes, and every take is built around one emotional turn. The danger sits in the depth of the frame, so the audience feels it before Ray does; then the camera finds his face at the moment it reaches him, and holds. It cuts only when the story changes place or time.</p>
 <div class="time">{bars}</div>
 <div class="scroll"><table>
-<thead><tr><th>Shot</th><th>Title</th><th>Starts</th><th>Length</th><th>Script p.</th><th>The story in the shot</th></tr></thead>
+<thead><tr><th>Shot</th><th>Title</th><th>Starts</th><th>Length</th><th>Script p.</th><th>What we feel</th><th>The shot lands on</th></tr></thead>
 <tbody>{shot_rows}</tbody></table></div>
 <p class="seam">Total {tc(TOTAL)}. The orange bars are the two centerpiece shots. Times are a staged estimate from the storyboard, to be checked against a read-through.</p>
 </div></section>
@@ -291,8 +298,8 @@ video{{width:100%;display:block;background:#000;aspect-ratio:2.39}}
 <section class="band" id="animatic"><div class="wrap">
 <h2>Animatic</h2>
 <video controls preload="metadata" poster="refs/frame10_lights_v1.webp" src="{ANIMATIC}"></video>
-<p class="vidnote" style="display:none">The animatic ({tc(TOTAL)}) is a separate file sent with this document: shot-at-sea_animatic_v1.mp4.</p>
-<p class="seam">Every beat of the storyboard on the film's clock, {tc(TOTAL)}. Shots without a frame yet run as text cards.</p>
+<p class="vidnote" style="display:none">The animatic ({tc(TOTAL)}) is a separate file sent with this document: shot-at-sea_animatic_v2.mp4.</p>
+<p class="seam">Every beat of the storyboard on the film's clock, {tc(TOTAL)}.</p>
 </div></section>
 
 <section class="band" id="making"><div class="wrap two">

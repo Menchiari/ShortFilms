@@ -1,171 +1,204 @@
 {
   "film": "Shot at Sea",
-  "draft": "screenplay draft 13 (2026-12-19)",
+  "draft": "screenplay draft 13 (2026-12-19), shot list v2 (2026-12-20)",
   "shots": [
     {
       "id": "SH010", "title": "The drop", "scenes": [1, 2], "pages": "1",
       "where": "Underwater, Cay Sal Bank, day, to the surface",
       "frames": ["frame05_bales_v1.webp", "look_frame_v1.webp"],
-      "camera": "Starts on the sand at the strobe, rises with the bales to the surface and breaks through at the waterline, half under and half over (the Jaws glass box). Holds on Miss Alma.",
-      "story": "The cargo leads us to the men. We meet the bales before the people, and the Coast Guard warning grows louder as we rise: the danger is announced before anyone is on screen.",
+      "feel": "Wonder → dread",
+      "ray": "Not on screen yet. The boat stands in for him: small, white, alone.",
+      "story": "The sea is beautiful, and something wrong is buried in it. The strobe beats like a pulse. The bales rise slowly, almost holy, and the radio warning grows as they climb. We break the surface and find one old boat, very small, on an empty sea. Whatever happens here, nobody is coming.",
+      "face": "Miss Alma, tiny on the horizon line, the bale coming aboard.",
+      "camera": "Starts on the sand at the strobe, rises with the bales and breaks through at the waterline, half under and half over (the Jaws glass box). The move ends wide: the boat small in the frame.",
       "seams": "1, at the surface break",
       "panels": [
-        [8, "A strobe blinks every two seconds beside a small grey box, forty feet down. Faint radio."],
-        [8, "A diver's knife saws the lashing. The bales tear loose."],
-        [12, "The camera rises with the last bale, turning, air leaking. \"Armed boarding near Cay Sal Bank. Mariners use caution.\""],
-        [12, "The waterline: Miss Alma, white and small on the bank. Hands haul the bale aboard."]
+        [8, "Forty feet down, a strobe blinks every two seconds beside a small grey box. A pulse in the dark. Silence."],
+        [8, "A diver's knife saws the lashing. The bales tear loose and start to climb."],
+        [12, "We rise with the last bale, slow, turning, into the light. The radio warning grows: \"Armed boarding near Cay Sal Bank. Mariners use caution.\""],
+        [12, "The waterline. One old white boat, small on an empty sea. Hands haul the bale aboard."]
       ]
     },
     {
       "id": "SH020", "title": "Wreck divers", "scenes": [2], "pages": "1",
       "where": "Flybridge, day",
-      "frames": ["look_frame_v1.webp"], "missing": 11,
-      "camera": "Close on Ray's hand nudging the throttles, up to his face for the radio, then past his shoulder down to the foredeck, and back to him.",
-      "story": "The lie and the stain. Ray tells a friend he has wreck divers aboard, looks down at brown water on his white deck, and turns the radio down to nothing. He chooses not to hear.",
+      "frames": ["frame11_radio_v1.jpg"],
+      "feel": "Warmth → the first crack",
+      "ray": "Shame he won't admit. He loves this boat, and Monday the bank takes her. Today he is doing something he has never done to keep her.",
+      "story": "A friend's voice on the radio: the world Ray belongs to. Ray covers with a smile and lies too fast. Then he looks down at brown water on the white deck he keeps spotless, and the stain hurts him more than the lie. He turns the radio down to nothing: he cuts himself off from the only people who know him.",
+      "face": "Ray looking at the stain. The smile is gone.",
+      "camera": "Starts on Ray's face, smiling into the mic. Drifts past his shoulder down to the foredeck, then comes back to his face, closer than before.",
       "seams": "1, on the move past his shoulder",
       "panels": [
-        [10, "Ray's hand nudges the throttles. Radio: \"Bank man was on the dock again. Asking where you keep her.\""],
-        [10, "\"Tell him Monday.\" \"What are you doing out at Cay Sal anyway?\" \"Wreck divers.\""],
-        [8, "Over his shoulder, down: Teddy heaves a bale onto the white foredeck. Brown water spreads."],
-        [7, "Ray looks at the stain. He turns the radio down to nothing."]
+        [10, "Ray at the rail, the mic in his hand, easy in the sun. Radio: \"Bank man was on the dock again. Asking where you keep her.\""],
+        [10, "He smiles, too quickly. \"Tell him Monday.\" \"What are you doing out at Cay Sal anyway?\" A beat. \"Wreck divers.\""],
+        [8, "Below him, a bale lands on the white foredeck. Brown water spreads across it."],
+        [9, "Back on Ray, closer. He looks at the stain the way you look at a wound. He turns the radio down to nothing."]
       ]
     },
     {
       "id": "SH030", "title": "The plan", "scenes": [3], "pages": "1-2",
       "where": "Salon, minutes later",
       "frames": ["frame06_cabin_v1.webp"],
-      "camera": "Starts on the cabin ceiling under Ray's footsteps, tilts down past the sandwiches and the satellite phone, then circles the table slowly while they talk. Ends on Teddy looking up.",
-      "story": "Two men turn a murder into a payment. Ray is in every second of the shot as footsteps overhead. When the footsteps stop, both men freeze. Then the anchor chain roars, and Teddy calls him down.",
+      "feel": "Unease → helpless dread",
+      "ray": "Overhead, working his boat. He made them lunch.",
+      "story": "Ray is in every second of this shot as footsteps on the ceiling: a man working on his boat above two men planning to kill him. Teddy is our conscience and he is too weak to use it. The sandwiches Ray made are the worst thing in the room. When Teddy nods, a soft man has agreed to a murder, and we know something Ray doesn't. Then Teddy calls him down in a friendly voice.",
+      "face": "Teddy's nod. And Teddy's face as he calls \"Come down and get paid\": warm voice, dead eyes.",
+      "camera": "Starts on the ceiling under Ray's footsteps, tilts down to the sandwiches, then circles the table slowly. It ends pushing in on Teddy's face as he calls up.",
       "seams": "2, on Brandt's back crossing the lens",
       "panels": [
-        [10, "The ceiling. Footsteps cross it. Tilt down: sandwiches in plastic wrap, a satellite phone, a red dot blinking over Cay Sal."],
-        [12, "Brandt dries a pistol with a dish towel. Teddy at the porthole, store tags on his shirt. \"He made us sandwiches.\" \"So eat one.\""],
-        [14, "\"We could just pay him.\" \"He's a man who knows where the drop is.\" The magazine slides in."],
-        [12, "\"You pay him. Five short, so he counts it twice. When he counts, you step out of the way.\" Teddy nods."],
-        [12, "The footsteps stop. Both look up. The anchor chain roars out. \"Ray! Come down and get paid!\""]
+        [10, "The ceiling. Ray's footsteps cross it, unhurried. Tilt down: sandwiches in plastic wrap, a satellite phone, a red dot blinking over Cay Sal."],
+        [12, "Brandt dries a pistol with a dish towel. Teddy sweats at the porthole, store tags on his new shirt. \"He made us sandwiches.\" \"So eat one.\""],
+        [14, "Teddy tries once: \"We could just pay him. He's a fisherman.\" Brandt doesn't look up. \"He's a man who knows where the drop is.\" The magazine slides in."],
+        [14, "\"You pay him. Five short, so he counts it twice. When he counts, you step out of the way.\" Teddy looks at the envelope a long time. He nods."],
+        [12, "The footsteps stop. Both men freeze, eyes on the ceiling. The anchor chain roars out. Teddy breathes, and calls up in a friendly voice: \"Ray! Come down and get paid!\""]
       ]
     },
     {
       "id": "SH040", "title": "The count", "scenes": [4, 5, 6], "pages": "2-3",
       "where": "Flybridge, bow, under the hull",
       "frames": ["frame07_count_v1.webp"],
-      "camera": "From the keys in Ray's hand, down the ladder with him, leading him along the side deck to the bow. A deep frame: Ray and Teddy in front, the cabin door behind. Over the rail with him and under the water.",
-      "story": "Hitchcock's bomb in one frame. Ray counts in the foreground while Brandt walks toward him in the background, and the audience watches the distance close: ten feet, then four. The turn is Teddy stepping out of the frame, and Ray seeing it.",
+      "feel": "Suspense → betrayal → shock → a strange calm",
+      "ray": "Dignity. He doesn't want to count a friend's money. When it's short he is hurt, not suspicious. The moment Teddy moves, hurt turns into understanding, and understanding into fury.",
+      "story": "Hitchcock's bomb, in one frame. Ray counts in front, and behind him Brandt walks closer, ten feet, then four, and we can't warn him. The money is short and Ray thinks he is being cheated, not killed. What tells him is a friend stepping out of the way. He turns into the gun and swings the money at it. Then the sea takes the sound away: under the water, bleeding, he sees the men above leaning over his own rail to finish him.",
+      "face": "Ray's eyes coming up from the bills to Teddy, as Teddy steps aside. Betrayal lands before fear.",
+      "camera": "From the keys in Ray's hand, down the ladder with him, leading him along the side deck to the bow. A deep frame: Ray and Teddy in front, the cabin door behind. On the count it pushes in slowly on Ray's face. Over the rail with him and under the water.",
       "seams": "3: Ray behind the ladder, Teddy crossing the lens, the plunge",
       "panels": [
-        [10, "Engines off. Ray pulls the two keys on their orange foam float and pushes them deep into his pocket."],
-        [15, "Down the ladder, forward along the side deck to the bow, where Teddy holds a thick bank envelope."],
-        [15, "\"Count it.\" \"I trust you.\" \"Just count it, Ray.\" He licks his thumb. Deep in the frame, Brandt comes out of the cabin door, one hand behind his back."],
-        [15, "\"Twenty. We said twenty-five.\" \"Count it again.\" Brandt ten feet behind him. Then four."],
-        [10, "Teddy steps out of the frame. Ray sees him go, turns and swings the envelope at the gun. The shot goes low, into his thigh."],
-        [15, "Over the rail with him: bills burst over the water. Under, in his own bubbles. A second shot dies an arm's length from his face."],
-        [10, "He pulls himself down and away, a hand on the keel, a thread of blood, under the propellers."]
+        [10, "Engines off. Ray pulls the two keys on their orange float and pushes them deep into his pocket. A habit, done without thinking."],
+        [14, "Down the ladder, along the side deck. He is almost shy as he reaches Teddy and the envelope."],
+        [16, "\"Count it.\" \"I trust you.\" \"Just count it, Ray.\" He licks his thumb and counts, a little embarrassed. Deep in the frame, Brandt comes out of the cabin door, one hand behind his back."],
+        [15, "\"Twenty. We said twenty-five.\" Hurt, not angry. \"Count it again.\" He starts again. Brandt is ten feet behind him. Then four."],
+        [12, "Teddy steps out of the way. Ray's eyes come up and find him. He understands everything at once. He turns and swings the envelope at the gun. The shot goes into his thigh."],
+        [15, "Over the rail, the bills bursting over the water. Under, the world goes quiet. Above the ripples, a head and a pistol on his own boat. The second shot dies an arm's length from his face."],
+        [10, "He rolls and pulls himself down. His hand finds the keel, the hull he scrapes every month, and she hides him."]
       ]
     },
     {
       "id": "SH050", "title": "The keys came up", "scenes": [7, 8], "pages": "3-5",
       "where": "Under the swim platform, underwater",
       "frames": ["frame08_stern_v1.webp"],
-      "camera": "In the hand-high gap under the teak, at the waterline, Ray's face half in the water. A crack of light above. Past the transom, the open sea where the bubbles travel. Then under with both men, and down with Teddy.",
-      "story": "The hiding place is a trap that works both ways. Brandt's bubbles on the surface are the clock: they go away, turn, come back. Ray's only move is to give up the thing they want. The man above him can't swim. The man below is coming up.",
+      "feel": "Held breath → terror → pity → horror",
+      "ray": "Terror, then a decision. He gives up his way home to make a man come close. Killing Teddy is not triumph: he holds him like an embrace until he stops, and lets him go with something like grief.",
+      "story": "Two frightened men a foot apart: one hiding under the teak, one kneeling on it with a gun he doesn't know how to hold and a hand locked on the ladder because he can't swim. The bubbles on the surface are a clock coming back. Ray opens his hand and gives up the keys. The drowning is the most intimate thing in the film: face to face, Teddy's thumb in his wound, Ray holding him close and looking at him until it's over. The store tag Teddy bought for this trip floats up between them. There is no time to feel it. Below, the other one is coming up.",
+      "face": "Ray's eyes on Teddy's face as Teddy drowns. Then Ray's face when the store tag turns in front of it.",
+      "camera": "In the hand-high gap under the teak, at the waterline, Ray's face half in the water: we share his breath. Through the crack, Teddy's face above. Under the water with both men, close. Then down with Teddy, to the diver below.",
       "seams": "3: the float flaring in the sun, the pull, the water surface",
       "panels": [
-        [12, "Ray surfaces in the shade under the teak, mouth on the wood. The orange float rises out of his pocket; he catches it and holds it shut under the water."],
-        [12, "Above: feet, the ladder. \"Keys are gone. He's down there in the coral with them.\" Wires torn, a spark. \"Watch the water.\""],
-        [10, "Through the crack: Teddy's new boat shoes, the pistol a foot above Ray's face, one hand locked on the dive ladder."],
-        [16, "Past the transom, Brandt's bubbles move away toward the bow. A long minute. They turn and come straight back."],
-        [12, "Ray opens his hand. The float bobs out into the sun. \"Brandt! The keys came up!\" Teddy lies down and reaches."],
-        [14, "Ray's hand takes the wrist and pulls. Teddy goes in headfirst; the pistol stops at the edge. Teddy's thumb finds the bullet hole. Ray screams under water."],
-        [10, "A fingernail opens Ray's cheek. Ray takes a breath, hooks the bottom rung of the dive ladder and pulls them both under."],
-        [14, "The silver cough. The convulsions. The store tag floats up and turns in front of Ray's eyes."],
-        [10, "Ray lets go. Teddy sinks, arms out, looking up. Forty feet below, a diver looks up and kicks off the bottom."]
+        [12, "Ray surfaces in the dark gap under the teak, mouth on the wood, taking tiny breaths. The float slips out of his pocket; he catches it and holds it shut under the water."],
+        [12, "Above: feet, Brandt's voice, flat. \"Keys are gone. He's down there in the coral with them.\" Wires torn, a spark. \"Watch the water.\""],
+        [12, "Through the crack, Teddy's face, a foot above his. Sweating, breathing hard, the pistol shaking, a hand locked on the ladder. Both men terrified."],
+        [14, "Past the transom, Brandt's bubbles move away. A long minute. Then they turn and come straight back. Ray closes his eyes."],
+        [12, "He opens his hand. The orange float bobs out into the sun. \"Brandt! The keys came up!\" Relief in Teddy's voice. He lets go of the ladder, lies down and reaches."],
+        [14, "Ray's hand takes the wrist. Teddy goes in. In the water he grabs Ray like a child and his thumb goes into the bullet hole. Ray screams with his mouth underwater."],
+        [10, "A fingernail opens Ray's cheek. Ray takes one breath, wraps Teddy close, hooks the ladder and pulls them both down."],
+        [16, "Under, face to face. Ray holds him and doesn't look away. The silver cough, the convulsions, the hands slowing. The store tag floats up and turns between their faces."],
+        [10, "Ray lets go. Teddy sinks, arms open, looking up at him. Forty feet below, a diver looks up and kicks off the bottom."]
       ]
     },
     {
       "id": "SH060", "title": "Two shots", "scenes": [9], "pages": "5-6",
       "where": "Swim platform",
-      "frames": ["brandt_v1.webp"], "missing": 12,
-      "camera": "Low on the teak beside Ray, the dive ladder in the frame. It never leaves his level.",
-      "story": "Self-defense, then a choice, then a feeling nobody admits. The first shot saves him. The second he decides. The laugh comes out of him before the shame does.",
+      "frames": ["frame12_twoshots_v1.jpg"],
+      "feel": "Panic → righteous rage → joy → disgust",
+      "ray": "The first shot is fear. The second is a choice, and he knows it. The laugh is the most alive he has felt in years, and that is what makes him sick.",
+      "story": "The audience gets what it wanted: the man who planned this dies, starting his excuse, and Ray won't let him finish. We cheer, and then the film makes us look at the cheering. Ray opens the dead man's fingers one at a time, almost gently. He laughs and can't stop, and we laugh with him, and the laugh turns into vomiting. Then, half dead, he still picks a wet hundred off the teak. He needs the money. That is what all this was for.",
+      "face": "The laugh becoming retching, in one close-up that doesn't cut away.",
+      "camera": "Low on the teak beside Ray, at water level, the dive ladder in the frame. It never leaves his level. After the second shot it moves in until it holds only his face.",
       "seams": "1, on a muzzle flash",
       "panels": [
-        [8, "Ray drags his chest onto the teak. His hand finds the pistol. At the dive ladder the water boils."],
-        [8, "Brandt comes up fast, mask on his forehead, the dive knife in his fist. Ray fires: the chest. The knife drops."],
-        [10, "\"Ray. It wasn't my --\" Ray crawls closer and fires into his throat from three feet."],
-        [10, "The hand stays locked on the rung. Ray opens the fingers one at a time. The weight belt takes Brandt down."],
-        [12, "Ray on his back, the pistol on his chest. He laughs and can't stop. The laugh turns into retching."],
-        [7, "He peels a wet hundred off the teak and pockets it, and fishes out the orange float."]
+        [8, "Ray drags his chest onto the teak. His hand finds the pistol. At the ladder the water boils."],
+        [8, "Brandt comes up fast with the knife. Ray fires without thinking: the chest. The knife drops."],
+        [12, "Brandt hangs on the rung. \"Ray. It wasn't my --\" Ray looks at him. He crawls closer, slowly, and fires into his throat from three feet."],
+        [10, "The hand stays locked on the rung. Ray opens the fingers one at a time, carefully. Brandt slides away."],
+        [14, "Ray on his back, the pistol on his chest. A laugh comes out of him. It shakes him, he can't stop it. It turns into retching."],
+        [8, "He peels a wet hundred off the teak and pockets it. He fishes the orange float out of the water."]
       ]
     },
     {
       "id": "SH070", "title": "The shadow", "scenes": [9, 10, 11], "pages": "6",
       "where": "Cockpit, late morning",
-      "frames": [], "missing": 13,
-      "camera": "High and locked, straight down on the cockpit: the transom door, the fighting chair, the deck.",
-      "story": "Time passing in one frame. The chair's shadow is the clock. When he wakes, his own blood has glued him to his boat.",
+      "frames": ["frame13_shadow_v1.jpg"],
+      "feel": "Desolation → the first stubbornness",
+      "ray": "Nothing left. Then pain, and in the pain, the first refusal to die.",
+      "story": "The camera looks down like something that doesn't care. A man lies in his own blood on the boat he kept spotless, flies walking on him, the fighting chair's shadow crawling across the deck like a clock. When he wakes, his own blood has glued him to her. Tearing his shirt off the deck is the first thing he chooses after the killing: to get up.",
+      "face": "His eyes opening under the flies.",
+      "camera": "High and locked, straight down on the cockpit. It holds while the light moves. At the end it descends slowly toward him as he tears free.",
       "seams": "1, inside the time-lapse",
       "panels": [
-        [10, "The transom door opens. Ray crawls in, pulls himself up on the fighting chair, goes grey and drops."],
-        [12, "The frame holds. The chair's shadow crawls three feet across the deck. Flies on his face."],
-        [13, "His eyes open. The shirt is glued to the deck by his blood. He pulls; the long ripping sound."]
+        [10, "The transom door opens. Ray crawls into his cockpit, pulls himself up on the fighting chair, goes grey and drops like a sack."],
+        [12, "The frame holds. The chair's shadow crawls three feet across the deck. Flies walk on his face."],
+        [13, "His eyes open. He can't sit: the shirt is glued to the deck by his blood. He pulls. The long ripping sound, like skin."]
       ]
     },
     {
       "id": "SH080", "title": "The towel", "scenes": [12], "pages": "6",
       "where": "Salon",
       "frames": ["frame06_cabin_v1.webp"],
-      "camera": "The same frame that opened SH030 (the sandwiches, the dish towel), now with nobody at the table. Ray drags himself into it.",
-      "story": "The room where they planned it, used to survive it. He packs the wound with the towel the killer dried the gun with, and eats the sandwiches he made for them.",
+      "feel": "Grief → hunger to live",
+      "ray": "He is alone at the table where they planned it, using what they left. The sandwich is the moment it all comes up.",
+      "story": "The same frame where the murder was planned, empty now. He packs his wound with the towel the killer dried the gun with, and screams into a cushion on a boat with nobody left to hear. Then he unwraps a sandwich he made for the men who came to kill him, and eats it in three bites. Tears run while he chews. He doesn't stop chewing.",
+      "face": "Ray eating, crying, still chewing.",
+      "camera": "The same frame that opened SH030, the sandwiches and the dish towel, with nobody at the table. Ray drags himself into it. The camera moves in only at the end, onto his face while he eats.",
       "seams": "1, on the couch cushion",
       "panels": [
-        [10, "The sandwiches, the dish towel. Ray drags himself in. Water from the fridge, in sips."],
-        [15, "He tears the towel into strips and packs the hole in the back of his thigh. He screams into the couch cushion."],
-        [10, "Then the front. Electrical tape, around and around, until the roll runs out."],
-        [10, "He unwraps a sandwich and eats it in three bites."]
+        [10, "The sandwiches, the dish towel, the empty table. Ray drags himself in. Water from the fridge, in small sips."],
+        [15, "He tears the killer's towel into strips and packs the hole in his thigh. He screams into the couch cushion, on an empty boat."],
+        [10, "The front. Electrical tape, around and around, until the roll runs out."],
+        [12, "He unwraps a sandwich he made for them and eats it in three bites. Tears run down his face. He keeps chewing."]
       ]
     },
     {
       "id": "SH090", "title": "Eight rungs", "scenes": [13, 14], "pages": "6-7",
       "where": "Cockpit and flybridge ladder, afternoon to sunset",
       "frames": ["frame09_ladder_v1.webp"],
-      "camera": "Locked from the cockpit corner: the whole ladder in frame, the radio antenna at the top against the sky. The light moves. The camera doesn't.",
-      "story": "The whole film in one obstacle: eight rungs between him and the radio. He fails, invents a method, faints inside it, and the method catches him. One frame, afternoon to sunset.",
+      "feel": "Helplessness → admiration → exhaustion",
+      "ray": "Pure will. His craft saves him: forty years of knots.",
+      "story": "Eight rungs stand between him and the radio, and every rung is a fight. He falls back, then a sailor's knot gives him a way: tie, climb, untie. He faints inside his own method and the rope catches him, the way his boat caught him under the hull. The sun goes down on a beautiful sea he doesn't see. Rung six, he rests his forehead on the steel like a man praying. Rung seven, he ties it with his teeth.",
+      "face": "His forehead on the steel at rung six.",
+      "camera": "Locked from the cockpit corner: the whole ladder in frame, the antenna at the top against the sky. The light moves; the camera doesn't. For rung six it is close on his face against the steel.",
       "seams": "2: the faint and the change of light",
       "panels": [
-        [15, "Shivering in the heat at the foot of the ladder. Rung one. Rung two. The leg hits the steel, something tears, he slides back."],
-        [15, "He drags a dock line back, ties a bowline around his chest, ties the other end to the rung."],
-        [15, "A rung up, the tail tied above, the knot below untied. His sight goes grey, his hands open. The rope catches him."],
-        [20, "Same frame, red light. His eyes open. Rung five: a full minute. Rung six: forehead on the steel. Rung seven: with his teeth."],
-        [10, "He rolls over the top onto the flybridge."]
+        [15, "Shivering in the heat at the foot of the ladder. Rung one. Rung two. The leg hits the steel, something tears inside it, he slides back down and holds it."],
+        [15, "He looks at the coil of dock line. He drags it back, ties a bowline around his chest, ties the other end to the rung."],
+        [15, "A rung up, the tail tied above, the knot below untied. His sight goes grey and his hands open. The rope catches him. He hangs there, cheek on the steel."],
+        [20, "Same frame, red light. His eyes open. Rung five: a full minute for the knot. Rung six: he rests his forehead on the steel. Rung seven: he ties it with his teeth."],
+        [10, "He rolls over the top onto the flybridge, on his back, under the sky."]
       ]
     },
     {
       "id": "SH100", "title": "Wires", "scenes": [15], "pages": "7",
       "where": "Flybridge, dusk",
-      "frames": [], "missing": 14,
+      "frames": ["frame14_wires_v1.jpg"],
+      "feel": "Grim relief → loneliness",
+      "ray": "He fixes what they broke. When the engines catch, it is the first good thing in the film. Then the proud man asks for help, and no one answers.",
+      "story": "Two keys, nothing. He strips the wires with his teeth and the diesels cough and catch: his boat's heart starting again. He turns the radio back up, the one he turned down this morning, and presses DISTRESS. The screen says WAITING FOR ACK. Nobody answers. He points her home and his head goes down on the wheel.",
+      "face": "His face when the engines catch. Then the screen: WAITING FOR ACK.",
       "camera": "Behind his shoulder, a slow push from the helm seat to the chart screen.",
-      "story": "He fixes what his killer broke, with his teeth, and sends the call he turned off this morning.",
       "seams": "1, in the engine smoke",
       "panels": [
-        [8, "The panel under the wheel hangs open. Both keys: nothing."],
-        [10, "He strips the torn wires with his teeth and twists the pairs. Black smoke; the diesels catch."],
-        [12, "The anchor chain clatters aboard. The radio back up from zero. The red cover: DISTRESS. WAITING FOR ACK."],
-        [10, "BOOT KEY, GO TO. The bow swings north. His head goes down on the wheel."]
+        [8, "The panel under the wheel hangs open where Brandt pried it. Both keys: nothing."],
+        [10, "He strips the torn wires with his teeth and twists the pairs. Black smoke. The diesels catch. He closes his eyes."],
+        [12, "The chain clatters aboard. He turns the radio back up from zero. The red cover: DISTRESS. The screen: WAITING FOR ACK. Silence."],
+        [10, "BOOT KEY. GO TO. The bow swings north, toward home. His head goes down on the wheel."]
       ]
     },
     {
       "id": "SH110", "title": "One", "scenes": [16], "pages": "7-8",
       "where": "Flybridge, night",
       "frames": ["frame10_lights_v1.webp"],
-      "camera": "Low on the green glowing wake, then forward along the boat and up to the flybridge as the radio wakes him. Ends behind him, the two lights ahead.",
-      "story": "The lie he will live with, and a choice he can't know the answer to. He gives the Coast Guard a story with himself left out, then runs at two lights that may be rescue or the owners of the bales.",
+      "feel": "Guilt → dread → defiance",
+      "ray": "He chooses his story and leaves himself out of it. \"One\" is true, and it is a confession only he can hear. Then he stops hiding: the man who hid under his boat drives her straight at whatever is coming.",
+      "story": "The radio finally answers, and Ray lies to it. \"Pirates.\" When they ask how many on board, he looks back at the black water where two men are lying on the bottom, and says \"One\". Ahead, two lights: rescue, or the owners of the bales, following the red dot. He can't know. He puts the pistol on the seat beside him and pushes the throttles forward.",
+      "face": "Ray saying \"One\", lit only by the panel.",
+      "camera": "Low on the green glowing wake, forward along the boat and up to the flybridge as the radio wakes him. Close on his face for \"One\". It ends behind him, the two lights ahead, as the bow lifts.",
       "seams": "1, rising past the flybridge rail",
       "panels": [
-        [10, "The wake glows green. The camera travels forward to the flybridge. The radio is talking."],
-        [12, "\"What is the nature of your distress?\" Below him, the strobe blinks on the bales. \"I'm shot. Pirates.\""],
-        [10, "\"How many persons on board?\" He looks back at the black water. \"One.\""],
+        [10, "The wake glows green behind the boat. We travel forward and up to the flybridge. The radio is talking."],
+        [12, "\"What is the nature of your distress?\" Below him, the strobe blinks on the bales. He looks at them. \"I'm shot. Pirates.\""],
+        [12, "\"How many persons on board?\" He looks back at the black water behind the boat for a long time. \"One.\""],
         [14, "Navigation lights on. Ahead, two lights, low, close together, coming. \"Is that you?\" \"Miss Alma, stand by.\""],
-        [14, "The pistol on the seat beside him. Throttles forward. The bow lifts and runs at the lights. Cut to black."]
+        [14, "He takes the pistol out and puts it on the seat beside him. Throttles forward. The old boat lifts her bow and runs at the lights. Cut to black."]
       ]
     }
   ]
