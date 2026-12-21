@@ -462,16 +462,14 @@ def sh030():
     A(T, 22, (0.5, 1.4, SAL), (-0.3, -1)); A(T, 26, (0.15, -0.35, SAL), (0.6, -0.4)); walk(T, 22, 26)
     A(T, 36, (0.15, -0.35, SAL), (0.7, -0.5), "look_down"); A(T, 44, (0.15, -0.35, SAL), (0.8, -0.4), "look_down")
     A(T, 48, (0.15, -0.35, SAL), (1, -0.3)); A(T, 51, (0.15, -0.35, SAL), (1, -0.2), "look_up")
-    A(T, 54, (0.2, -0.3, SAL), (1, -0.1)); A(T, 58, (2.0, -0.3, SAL), (0.6, -0.6)); walk(T, 54, 58)
-    A(T, 60, (2.0, -0.3, SAL), (0.6, -0.5), "look_up"); A(T, 62, (2.0, -0.3, SAL), (0.6, -0.45), "look_up")
-    c = camera("SH030_A", 0)
-    M = (2.45, -0.6, 1.65)
-    C(c, 0, M, (-0.4, 0.35, 2.45), 26)
-    C(c, 4, M, (-0.4, 0.35, 2.45), 26)
-    C(c, 12, M, (-0.4, 0.35, 1.5), 26)
-    C(c, 50, M, (-0.2, 0.2, 1.5), 26)
-    C(c, 55, M, (0.8, 0.0, 1.7), 28)
-    C(c, 62, M, (2.0, -0.3, 2.15), 32)
+    A(T, 54, (0.2, -0.3, SAL), (1, -0.1)); A(T, 58, (1.44, -0.5, SAL), (1, -1.1)); walk(T, 54, 58)
+    A(T, 60, (1.44, -0.5, SAL), (1, -1.1), "look_up"); A(T, 62, (1.44, -0.5, SAL), (1, -1.1), "look_up")
+    c = camera("SH030_A", 0)  # aft corner, one tilt from the ceiling to the table, then locked: Teddy walks into his close single
+    M = (2.5, -1.7, 1.9)
+    C(c, 0, M, (0.3, 0.8, 2.9), 20)
+    C(c, 4, M, (0.3, 0.8, 2.9), 20)
+    C(c, 12, M, (0.3, 0.8, 1.6), 20)
+    C(c, 62, M, (0.3, 0.8, 1.6), 20)
 
 
 @shot
@@ -487,21 +485,21 @@ def sh040():  # The count. A: bolted on the bow, looking aft. B: a diver's camer
     A(R, 15, (3.15, 1.38, 1.4), (-1, 0), "climb2"); A(R, 16.5, (3.15, 1.38, CK), (-1, 0), "climb")
     A(R, 17.5, (3.2, 1.95, CK + 0.3), (-1, 0.2)); A(R, 18.5, (2.4, 2.15, SD - 0.12), (-1, 0))
     A(R, 23, (-2.6, 2.1, SD + 0.05), (-1, -0.1)); walk(R, 18.5, 23)
-    A(R, 25, (-4.35, 1.05, FD), (-1, -0.9)); walk(R, 23, 25)
-    A(R, 26, (-4.35, 1.05, FD), (-1, -1.1)); hold("envelope", R, 26, 66.2)
-    A(R, 27, (-4.35, 1.05, FD), (-1, -1.1), "count")
+    A(R, 25, (-4.6, 1.45, FD), (-1, -0.9)); walk(R, 23, 25)
+    A(R, 26, (-4.6, 1.45, FD), (-1, -1.1)); hold("envelope", R, 26, 66.2)
+    A(R, 27, (-4.6, 1.45, FD), (-1, -1.1), "count")
     for k, tt in enumerate(range(28, 56, 2)):
-        A(R, tt, (-4.35, 1.05, FD), (-1, -1.1 + 0.08 * (k % 2)), "count")
-    A(R, 57, (-4.35, 1.05, FD), (-1, -0.8), "count"); A(R, 59, (-4.35, 1.05, FD), (-1, -0.3), "count")
-    A(R, 60.3, (-4.3, 1.1, FD), (1, 0.4), "swing"); A(R, 61, (-4.25, 1.15, FD), (1, 0.6), "hit")
-    A(R, 63.5, (-4.1, 1.7, FD - 0.1), (0.5, 1), "hit"); A(R, 65.2, (-4.0, 2.1, FD - 0.2), (0.2, 1), "fall")
+        A(R, tt, (-4.6, 1.45, FD), (-1, -1.1 + 0.08 * (k % 2)), "count")
+    A(R, 57, (-4.6, 1.45, FD), (-1, -0.8), "count"); A(R, 59, (-4.6, 1.45, FD), (-1, -0.3), "count")
+    A(R, 60.3, (-4.5, 1.5, FD), (1, 0.4), "swing"); A(R, 61, (-4.45, 1.55, FD), (1, 0.6), "hit")
+    A(R, 63.5, (-4.2, 1.85, FD - 0.1), (0.5, 1), "hit"); A(R, 65.2, (-4.0, 2.1, FD - 0.2), (0.2, 1), "fall")
     # over the rail: a fall, then the water brakes him
     path_actor(R, 65.3, 67.0, lambda d: Vector((-4.0, 2.1 + 1.4 * d, FD - 0.2 + 1.2 * d - 0.5 * G * d * d)) if FD - 0.2 + 1.2 * d - 0.5 * G * d * d > -0.6
                else Vector((-4.0, 2.1 + 1.4 * d, -0.6)), lambda d: (0.2, 1), "fall")
     # Teddy waits at the bow on the port side (frame right), steps out of the line at the count's end
-    A(T, 0, (-5.2, -1.15, FD), (1, 0.5)); A(T, 20, (-5.2, -1.15, FD), (1, 0.6)); A(T, 24, (-5.0, -0.7, FD), (0.5, 1)); walk(T, 21, 24); A(T, 26, (-5.0, -0.7, FD), (0.6, 1.2))
-    A(T, 55, (-5.0, -0.7, FD), (0.6, 1.2)); A(T, 57.5, (-5.6, -1.2, FD - 0.2), (1, 1)); walk(T, 55.3, 57.5)
-    A(T, 66, (-5.6, -1.2, FD - 0.2), (0.6, 1.4)); A(T, 92, (-5.5, -1.1, FD - 0.2), (0.4, 1.5))
+    A(T, 0, (-5.5, 0.1, FD), (-1, 0.3)); A(T, 20, (-5.5, 0.1, FD), (1, 0.4)); A(T, 24, (-5.1, -0.4, FD), (0.5, 1)); walk(T, 21, 24); A(T, 26, (-5.1, -0.4, FD), (0.6, 1.2))
+    A(T, 55, (-5.1, -0.4, FD), (0.6, 1.2)); A(T, 57.5, (-5.2, -1.3, FD), (1, 1)); walk(T, 55.3, 57.5)
+    A(T, 66, (-5.25, -1.35, FD), (0.6, 1.4)); A(T, 92, (-5.25, -1.3, FD), (0.4, 1.5))
     # Brandt: out of the wheelhouse door, down the ladder unseen, along the starboard side deck behind Ray
     A(B, 0, (-0.3, 0.5, FB), (1, 0)); A(B, 28, (-0.3, 0.5, FB), (1, 0)); hold("pistol", B, 30, 92)
     A(B, 33, (-1.0, 2.15, SD + 0.02), (-1, 0)); A(B, 46, (-2.2, 2.1, SD + 0.05), (-1, -0.1)); walk(B, 33, 46, 0.7)
@@ -513,17 +511,10 @@ def sh040():  # The count. A: bolted on the bow, looking aft. B: a diver's camer
     for i in range(12):
         n = f"bill{i}"; V(n, 0, False); V(n, 65.4, True)
         flutter(OB[n], 65.4, (-4.0, 2.4, FD + 1.0), (random.uniform(-1.2, 1.2), random.uniform(0.6, 2.2), random.uniform(0.6, 2.0)), t_max=26.6, seed=i)
-    ca = camera("SH040_A", 0)
-    BOW = (-7.45, 0.0, 2.45)
-    C(ca, 0, BOW, (-0.9, -0.2, 4.1), 55)
-    C(ca, 7, BOW, (-0.9, -0.2, 4.1), 55)
-    C(ca, 12, BOW, (-1.5, 0.9, 3.4), 30)
-    C(ca, 24, BOW, (-3.2, 0.6, 3.0), 28)
-    C(ca, 40, BOW, (-4.2, 0.4, 2.9), 28)
-    C(ca, 56, BOW, (-4.3, 0.9, 3.15), 45)
-    C(ca, 60, BOW, (-4.2, 1.0, 3.15), 45)
-    C(ca, 62.5, BOW, (-3.9, 1.5, 2.7), 26)
-    C(ca, 67, BOW, (-3.9, 2.4, 1.7), 26)
+    ca = camera("SH040_A", 0)  # locked on the port bow quarter, eye height: Ray left, Teddy right foreground, Brandt deep between
+    Q = (-6.3, -0.9, 3.25)
+    C(ca, 0, Q, (-2.5, 2.0, 3.1), 24)
+    C(ca, 67, Q, (-2.5, 2.0, 3.1), 24)
     # B: under the starboard side; he plunges in, the bills float above, Brandt at the rail, the second shot, the keel
     rd = Vector((-4.0, 3.5, -0.6))
     path_actor(R, 67.0, 70.0, lambda d: rd + Vector((0, 0.1 * d, -0.9 * (1 - math.exp(-d / 0.6)))), lambda d: (0.2, 1), "drown")
@@ -548,7 +539,7 @@ def sh050():  # The keys came up. A: at the waterline off the starboard quarter.
     setup(112, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
     cast(R, T, B); props("keys_float", "pistol", "store_tag")
     swell(112, roll=0.4, pitch=0.15, heave=0.012)  # a calm hour; the gap is a hand high
-    rp = (6.8, 0.42, -1.68)
+    rp = (6.95, 0.42, -1.56)
     for tt in range(0, 61, 4):
         A(R, tt, (rp[0], rp[1], rp[2] + 0.015 * math.sin(tt)), (-0.5, -0.85), "cling")
     A(R, 46, rp, (-0.5, -0.85), "cling"); A(R, 49.5, rp, (-0.3, -0.9), "cling")
@@ -564,13 +555,13 @@ def sh050():  # The keys came up. A: at the waterline off the starboard quarter.
     A(B, 26, (4.8, -1.1, CK), (1, 0)); A(B, 32, (6.7, -1.2, PL), (1, 0)); walk(B, 26, 32)
     A(B, 33.5, (7.2, -1.3, PL), (1, 0), "crouch")
     path_actor(B, 34.0, 36.0, lambda d: Vector((7.4 + 1.2 * d, -1.3, PL + 1.0 * d - 0.5 * G * d * d)) if PL + 1.0 * d - 0.5 * G * d * d > -1.5 else Vector((7.4 + 1.2 * d, -1.3, -1.5)), lambda d: (-1, 0), "swim")
-    route = [(36, (8.6, -1.4)), (40, (6.0, -4.5)), (44, (2.5, -6.0)), (48, (4.5, -4.0)), (52, (7.2, -2.0)), (56, (8.0, -0.5)), (62, (9.0, 1.5))]
+    route = [(36, (8.6, -1.4)), (40, (9.5, -4.5)), (44, (11.0, -7.0)), (48, (10.0, -4.0)), (52, (8.8, -1.5)), (56, (8.0, 0.0)), (62, (7.8, 1.5))]
     for tt, (x, y) in route:
         A(B, tt, (x, y, -3.0), (-1, 0), "swim")
     for i in range(10):
         pz = new_puff(f"boil{i}", (0.92, 0.96, 1.0)); pz.parent = OB["SWELL"]
         tt = 37 + 2.5 * i; seg = [r for r in route if r[0] <= tt][-1][1]
-        puff(pz, tt, (seg[0], seg[1], 0.0), (0, 0, 0), grow=(0.25, 0.9), life=3.5)
+        puff(pz, tt, (seg[0], seg[1], 0.0), (0, 0, 0), grow=(0.12, 0.45), life=3.0)
     # Teddy kneels on the platform with the pistol, hand locked on the dive ladder; the reach; the pull
     A(T, 0, (4.8, 0.6, CK), (1, 0)); A(T, 24, (5.2, 0.6, CK), (1, 0)); A(T, 27, (6.8, 0.95, PL), (1, -0.4)); walk(T, 24, 27)
     A(T, 28, (6.8, 0.95, PL), (1, -0.4), "kneel"); hold("pistol", T, 0, 52.5)
@@ -583,24 +574,18 @@ def sh050():  # The keys came up. A: at the waterline off the starboard quarter.
     A(R, 61.8, rp, (-0.3, -0.9), "cling"); A(R, 62.4, (7.0, 0.6, -1.6), (1, 0.4), "reach_up")
 
     ca = camera("SH050_A", 0, "SWELL")
-    M = (6.35, -0.35, 0.075)
-    C(ca, 0, M, (6.8, 0.42, 0.0), 24)
-    C(ca, 12, M, (6.85, 0.45, 0.02), 24)
-    C(ca, 30, M, (7.6, 0.2, 0.05), 24)
-    C(ca, 44, M, (7.6, 0.2, 0.05), 24)
-    C(ca, 48, M, (6.82, 0.42, 0.0), 35)
-    C(ca, 51, M, (7.3, 0.5, 0.02), 28)
-    C(ca, 56, M, (7.3, 0.7, 0.04), 28)
-    C(ca, 64, M, (7.3, 0.8, 0.0), 28)
+    M = (9.6, 0.2, 0.12)  # locked at the waterline off the transom: Teddy above the teak, Ray's head in the gap below
+    C(ca, 0, M, (6.8, 0.6, 0.6), 24)
+    C(ca, 64, M, (6.8, 0.6, 0.6), 24)
     # B: under water, the struggle; Ray hooks the ladder and pulls them down; face to face; Teddy sinks
     A(R, 64, (7.4, 0.55, -1.55), (1, 0.2), "tread"); A(T, 64.1, (7.75, 0.6, -1.5), (-1, -0.2), "drown")
     for k, tt in enumerate(range(65, 76)):
         A(T, tt, (7.75 + 0.06 * (k % 2), 0.62, -1.45 - 0.05 * (k % 3)), (-1, -0.2 + 0.15 * (k % 2)), "drown" if k % 2 else "tread")
         A(R, tt + 0.5, (7.42, 0.55 + 0.04 * (k % 2), -1.6), (1, 0.2), "tread")
     A(R, 77, (7.42, 1.2, -1.8), (1, 0.4), "cling"); A(T, 77, (7.72, 1.0, -1.7), (-1, -0.2), "drown")
-    A(R, 82, (7.45, 1.15, -2.9), (1, 0.2), "cling"); A(T, 82, (7.75, 1.0, -2.8), (-1, -0.2), "drown")
+    A(R, 82, (7.45, 1.15, -2.9), (1, 0.2), "cling"); A(T, 82, (7.72, 1.0, -2.85), (-1, -0.2), "tread")
     for k, tt in enumerate(range(84, 101, 2)):
-        A(T, tt, (7.76, 1.0, -2.8 + 0.03 * (k % 2)), (-1, -0.2), "drown" if k < 6 else "tread")
+        A(T, tt, (7.72 + 0.03 * (k % 2), 1.0, -2.85 + 0.03 * (k % 2)), (-1, -0.2), "tread")  # upright, face to face; the convulsions
         A(R, tt, (7.44, 1.15, -2.9), (1, 0.2), "cling")
     for t in frange(101, 112, 2 / FPS):
         d = t - 101; z = -2.8 - 0.55 * (d - 2.0 * (1 - math.exp(-d / 2.0)))
@@ -611,34 +596,35 @@ def sh050():  # The keys came up. A: at the waterline off the starboard quarter.
     A(B, 100, (8.5, 2.5, -11.9), (-1, -0.5), "swim"); A(B, 108, (8.4, 2.4, -11.8), (-1, -0.5), "swim")
     A(B, 112, (8.3, 2.3, -10.4), (-0.3, -1), "tread")
     cb = camera("SH050_B", 64, "SWELL")
-    C(cb, 64, (9.6, 3.4, -2.2), (7.5, 0.8, -1.1), 28)
-    C(cb, 76, (9.6, 3.4, -2.2), (7.5, 0.9, -1.4), 28)
-    C(cb, 84, (9.6, 3.4, -2.2), (7.6, 1.05, -2.5), 34)
-    C(cb, 100, (9.6, 3.4, -2.2), (7.6, 1.05, -2.6), 40)
-    C(cb, 106, (9.6, 3.4, -2.2), (8.0, 1.4, -6.0), 26)
-    C(cb, 112, (9.6, 3.4, -2.2), (8.2, 1.8, -9.0), 24)
+    cp = (7.65, 4.2, -1.9)  # beside them: both faces in profile, the ladder and the hull behind
+    C(cb, 64, cp, (7.55, 0.6, -0.5), 28)
+    C(cb, 76, cp, (7.55, 0.8, -0.7), 28)
+    C(cb, 84, cp, (7.6, 1.05, -1.3), 32)
+    C(cb, 100, cp, (7.6, 1.05, -1.3), 32)
+    C(cb, 106, cp, (8.0, 1.4, -5.0), 26)
+    C(cb, 112, cp, (8.2, 1.8, -8.5), 24)
 
 
 @shot
 def sh060():  # Two shots. A floating camera at water level off the platform's port end, looking along the teak to the dive ladder.
-    # It never leaves his level; after the second shot it zooms until it holds only his face.
+    # Locked at his level; after the second shot it drifts in once until it holds only his face.
     setup(60, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
     cast(R, B); props("pistol", "knife", "keys_float", "hundred")
-    A(R, 0, (7.0, -2.85, -1.45), (0, 1), "tread"); A(R, 2.5, (7.0, -2.5, -1.05), (0, 1), "tread")
-    A(R, 5, (7.0, -2.55, PL - 0.06), (0, 1), "prone_reach"); A(R, 7, (7.0, -2.35, PL), (0, 1), "prone_reach")
+    A(R, 0, (7.65, -1.6, -1.45), (-1, 0.3), "tread"); A(R, 2.5, (7.6, -1.6, -1.05), (-1, 0.3), "tread")
+    A(R, 5, (7.1, -1.7, PL - 0.06), (0, 1), "prone_reach"); A(R, 7, (7.0, -1.7, PL), (0, 1), "prone_reach")
     P("pistol", 0, (7.0, -1.15, PL + 0.03)); hold("pistol", R, 7.2, 60)
-    A(R, 8, (7.0, -2.35, PL), (0.1, 1), "prone_aim"); A(R, 16, (7.0, -2.35, PL), (0.1, 1), "prone_aim")
-    A(R, 18, (7.0, -2.35, PL), (0, 1), "crawl"); A(R, 25, (7.0, -0.7, PL), (0.1, 1), "crawl")
-    A(R, 26.6, (7.0, -0.7, PL), (0.15, 1), "prone_aim"); A(R, 28, (7.0, -0.7, PL), (0.15, 1), "prone_aim")
+    A(R, 8, (7.0, -1.7, PL), (0.1, 1), "prone_aim"); A(R, 16, (7.0, -1.7, PL), (0.1, 1), "prone_aim")
+    A(R, 18, (7.0, -1.7, PL), (0, 1), "crawl"); A(R, 25, (7.0, -1.2, PL), (0.1, 1), "crawl")
+    A(R, 26.6, (7.0, -1.2, PL), (0.15, 1), "prone_aim"); A(R, 28, (7.0, -1.2, PL), (0.15, 1), "prone_aim")
     A(R, 30, (7.0, -0.05, PL), (0.15, 1), "prone_reach"); A(R, 36, (7.0, -0.05, PL), (0.15, 1), "prone_reach")
-    A(R, 38, (7.0, -0.4, PL), (-0.5, 0.8), "prone_reach"); A(R, 40, (7.3, -0.75, PL), (-1, 0), "supine"); A(R, 41, (7.3, -0.75, PL), (-1, 0), "supine")
+    A(R, 38, (7.0, -0.2, PL), (0.05, 1), "prone"); A(R, 40, (7.05, -0.2, PL), (0, 1), "supine"); A(R, 41, (7.05, -0.2, PL), (0, 1), "supine")
     for k, tt in enumerate([42, 43, 44, 45, 46, 47, 48, 49, 50]):
-        A(R, tt, (7.3, -0.75, PL + 0.02 * (k % 2)), (-1, 0), "supine_laugh" if k % 2 else "supine")
-    A(R, 52, (7.3, -0.75, PL), (-1, 0), "supine"); A(R, 54, (7.3, -0.75, PL), (-1, 0), "supine_laugh")
-    A(R, 56, (7.3, -0.75, PL), (-1, 0), "supine"); A(R, 58, (7.3, -0.75, PL), (-1, 0), "supine_laugh"); A(R, 60, (7.3, -0.75, PL), (-1, 0), "supine")
-    P("hundred", 0, (6.6, -0.35, PL + 0.01)); V("hundred", 0, True); V("hundred", 54, False)
+        A(R, tt, (7.05, -0.2, PL + 0.02 * (k % 2)), (0, 1), "supine_laugh" if k % 2 else "supine")
+    A(R, 52, (7.05, -0.2, PL), (0, 1), "supine"); A(R, 54, (7.05, -0.2, PL), (0, 1), "supine_laugh")
+    A(R, 56, (7.05, -0.2, PL), (0, 1), "supine"); A(R, 58, (7.05, -0.2, PL), (0, 1), "supine_laugh"); A(R, 60, (7.05, -0.2, PL), (0, 1), "supine")
+    P("hundred", 0, (6.75, 1.1, PL + 0.01)); V("hundred", 0, True); V("hundred", 54, False)
     OB["keys_float"].scale = (0.3, 0.1, 0.15)
-    float_at(OB["keys_float"], 0, 56, (7.7, -1.6, 0.02), drift=(0.004, -0.004)); V("keys_float", 57.5, False)
+    float_at(OB["keys_float"], 0, 56, (7.7, 1.0, 0.02), drift=(0.004, -0.004)); V("keys_float", 57.5, False)
     A(B, 0, (7.55, 1.42, -3.2), (-1, 0), "swim"); A(B, 7.0, (7.55, 1.42, -2.2), (-1, 0), "cling")
     A(B, 8.5, (7.55, 1.42, -1.1), (-1, -0.3), "cling"); hold("knife", B, 0, 10.4); A(B, 9.8, (7.55, 1.42, -0.95), (-1, -0.5), "swing")
     A(B, 10.6, (7.6, 1.45, -1.05), (-1, -0.3), "hang")
@@ -651,14 +637,12 @@ def sh060():  # Two shots. A floating camera at water level off the platform's p
     for i in range(5):
         pz = new_puff(f"boil{i}", (0.92, 0.96, 1.0)); pz.parent = OB["SWELL"]
         puff(pz, 5.5 + 0.4 * i, (7.6 + 0.1 * i, 1.4, 0.0), (0, 0, 0), grow=(0.2, 0.8), life=3)
-    c = camera("SH060_A", 0, "SWELL")
-    M = (6.7, -4.7, 0.3)
-    C(c, 0, M, (7.0, -2.7, 0.15), 24)
-    C(c, 6, M, (7.1, -0.6, 0.35), 24)
-    C(c, 28, M, (7.15, 0.2, 0.4), 28)
-    C(c, 38, M, (6.9, -0.6, 0.35), 32)
-    C(c, 46, M, (6.7, -0.7, 0.4), 50)
-    C(c, 60, M, (6.6, -0.75, 0.42), 85)
+    c = camera("SH060_A", 0, "SWELL")  # floating in the water aft, at his level: Ray in profile on the teak, the ladder at right
+    M = (9.8, -0.1, 0.45)
+    C(c, 0, M, (7.0, 0.2, 0.4), 28)
+    C(c, 39, M, (7.0, 0.2, 0.4), 28)
+    C(c, 50, (8.3, 0.4, 0.6), (7.05, 0.52, 0.38), 32)  # the only move: it drifts in until it holds only his face
+    C(c, 60, (8.3, 0.4, 0.6), (7.05, 0.52, 0.38), 32)
 
 
 @shot
@@ -670,20 +654,20 @@ def sh070():  # The shadow. High on the upper deck, looking down into the cockpi
     A(R, 0, (7.3, -0.85, PL), (-1, 0), "crawl"); A(R, 4, (5.7, -0.75, CK), (-1, 0.2), "crawl")
     A(R, 5.5, (5.0, -0.2, CK), (-1, 0.4), "crouch"); A(R, 7, (4.95, -0.1, CK), (-1, 0.5), "reach_up")
     A(R, 8.2, (4.95, -0.1, CK), (-1, 0.5), "stand")
-    path_actor(R, 8.5, 9.6, lambda d: Vector((4.95 + 0.4 * d, -0.1, CK)), lambda d: (-1, 0.5), "fall")
-    A(R, 9.8, (5.6, 0.1, CK), (-1, 0.5), "supine")
+    path_actor(R, 8.5, 9.6, lambda d: Vector((4.95 + 0.6 * d, -0.1 - 0.6 * d, CK)), lambda d: (-1, 0.5), "fall")
+    A(R, 9.8, (5.7, -0.85, CK), (-1, 0.5), "supine")
     for tt in (12, 16, 20, 24, 28):
-        A(R, tt, (5.6, 0.1, CK), (-1, 0.5), "supine")
-    A(R, 29, (5.6, 0.1, CK), (-1, 0.5), "supine_laugh"); A(R, 30, (5.6, 0.1, CK), (-1, 0.5), "supine")
-    A(R, 31.5, (5.6, 0.1, CK), (-1, 0.5), "supine_laugh"); A(R, 33, (5.6, 0.1, CK), (-1, 0.4), "slump"); A(R, 35, (5.6, 0.1, CK), (-1, 0.4), "slump")
+        A(R, tt, (5.7, -0.85, CK), (-1, 0.5), "supine")
+    A(R, 29, (5.7, -0.85, CK), (-1, 0.5), "supine_laugh"); A(R, 30, (5.7, -0.85, CK), (-1, 0.5), "supine")
+    A(R, 31.5, (5.7, -0.85, CK), (-1, 0.5), "supine_laugh"); A(R, 33, (5.7, -0.85, CK), (-1, 0.4), "slump"); A(R, 35, (5.7, -0.85, CK), (-1, 0.4), "slump")
     c = camera("SH070_A", 0)
-    C(c, 0, (2.55, -1.55, FB + 1.5), (5.3, 0.0, CK), 28)
-    C(c, 22, (2.55, -1.55, FB + 1.5), (5.3, 0.0, CK), 28)
-    C(c, 35, (2.55, -1.55, FB + 1.5), (5.5, 0.05, CK + 0.3), 50)
+    C(c, 0, (2.55, -1.55, FB + 1.5), (5.6, -0.5, CK), 32)
+    C(c, 22, (2.55, -1.55, FB + 1.5), (5.6, -0.5, CK), 32)
+    C(c, 35, (2.55, -1.55, FB + 1.5), (5.6, -0.5, CK), 32)
 
 
 @shot
-def sh080():  # The towel. Locked across the table; Ray drags himself in from the door to the couch, then the zoom.
+def sh080():  # The towel. Locked across the table; Ray drags himself in from the door to the couch.
     setup(47, {"SALON"}); env(0, "salon")
     cast(R)
     OB["porthole"].location = (2.25, -1.96, 1.75); OB["PORT_LIGHT"].location = (2.25, -2.6, 2.0)
@@ -702,9 +686,8 @@ def sh080():  # The towel. Locked across the table; Ray drags himself in from th
     P("sandwich0", 0, (0.95, -1.17, SAL + 0.78)); hold("sandwich0", R, 37, 47)
     c = camera("SH080_A", 0)
     M = (1.45, 0.8, 1.5)
-    C(c, 0, M, (1.5, -1.0, 1.15), 26)
-    C(c, 36, M, (1.3, -1.2, 1.2), 26)
-    C(c, 47, M, (1.15, -1.6, 1.55), 55)
+    C(c, 0, M, (1.3, -1.4, 1.45), 40)  # locked: he drags himself into the frame from the right; leaning in to eat brings his face to us
+    C(c, 47, M, (1.3, -1.4, 1.45), 40)
 
 
 @shot
@@ -726,10 +709,8 @@ def sh090():  # Eight rungs. A: low in the cockpit corner on the whole ladder. B
     A(R, 42.5, (lx + 0.05, ly, rung(3)), (-1, 0), "hang"); A(R, 43.5, (lx + 0.25, ly, rung(3) - 0.12), (-1, 0), "hang")
     A(R, 45, (lx + 0.25, ly, rung(3) - 0.12), (-1, 0), "hang")
     ca = camera("SH090_A", 0)
-    C(ca, 0, (3.15, -1.75, 0.95), (3.3, 1.38, 1.75), 24)
-    C(ca, 20, (3.15, -1.75, 0.95), (3.9, 1.4, 1.4), 24)
-    C(ca, 28, (3.15, -1.75, 0.95), (3.3, 1.38, 1.8), 24)
-    C(ca, 45, (3.15, -1.75, 0.95), (3.2, 1.38, 2.25), 24)
+    C(ca, 0, (3.15, -1.75, 0.95), (3.25, 1.38, 2.0), 22)  # locked: the whole ladder; he climbs through the frame
+    C(ca, 45, (3.15, -1.75, 0.95), (3.25, 1.38, 2.0), 22)
     # B: at the top of the ladder. Red light. Rungs five to seven come up to the lens; he rolls over onto the deck
     A(R, 47, (lx + 0.25, ly, rung(3) - 0.12), (-1, 0), "hang"); A(R, 49, (lx, ly, rung(4)), (-1, 0), "climb")
     A(R, 53, (lx, ly, rung(5)), (-1, 0), "climb2"); A(R, 57, (lx, ly, rung(6)), (-1, 0), "hang")
@@ -738,15 +719,12 @@ def sh090():  # Eight rungs. A: low in the cockpit corner on the whole ladder. B
     A(R, 70, (2.3, ly - 0.2, FB), (-1, -0.4), "supine"); A(R, 75, (2.3, ly - 0.2, FB), (-1, -0.4), "supine")
     cb = camera("SH090_B", 45)
     M = (1.55, -0.45, FB + 1.75)
-    C(cb, 45, M, (3.2, 1.4, 1.5), 28)
-    C(cb, 58, M, (3.15, 1.4, rung(6) + 1.3), 32)
-    C(cb, 64, M, (3.1, 1.4, rung(7) + 1.3), 30)
-    C(cb, 69, M, (2.5, 1.3, FB + 0.3), 26)
-    C(cb, 75, M, (2.3, 1.2, FB + 0.2), 30)
+    C(cb, 45, M, (3.1, 1.4, rung(6) + 0.9), 28)  # locked down the ladder: he climbs up into his close-up at rung six
+    C(cb, 75, M, (3.1, 1.4, rung(6) + 0.9), 28)
 
 
 @shot
-def sh100():  # Wires. Inside the wheelhouse, locked in the aft port corner. The zoom creeps in on him.
+def sh100():  # Wires. Inside the wheelhouse, locked in the aft port corner.
     setup(40, {"BOAT", "SEA"}); env(0, "dusk")
     cast(R)
     OB["panel_door"].rotation_euler = (0, rad(-70), 0)
@@ -762,13 +740,12 @@ def sh100():  # Wires. Inside the wheelhouse, locked in the aft port corner. The
         puff(pz, 16 + 1.2 * i, (4.8, -1.4, 2.4), (-2.2, -0.6, 0.6), grow=(0.5, 3.0), life=9)
     c = camera("SH100_A", 0)
     M = (-0.35, 1.3, FB + 1.35)
-    C(c, 0, M, (-0.45, -0.4, FB + 0.95), 24)
-    C(c, 20, M, (-0.5, -0.4, FB + 1.0), 28)
-    C(c, 40, M, (-0.3, -0.35, FB + 1.2), 40)
+    C(c, 0, M, (-0.45, -0.4, FB + 1.2), 30)  # locked; he leans in to the screen
+    C(c, 40, M, (-0.45, -0.4, FB + 1.2), 30)
 
 
 @shot
-def sh110():  # One. A: on the stern rail, pans from the wake to the wheelhouse. B: inside. C: the crane up.
+def sh110():  # One. A: locked over the wake on the lit flybridge. B: inside, locked on him. C: the crane up.
     setup(62, {"BOAT", "SEA", "FAR"}); env(0, "night")
     cast(R); props("wake", "bale0", "bale1", "bale2", "strobe", "pistol")
     P("wake", 0, (26.3, 0, 0.02))
@@ -805,15 +782,11 @@ def sh110():  # One. A: on the stern rail, pans from the wake to the wheelhouse.
     root.rotation_euler = (0, 0, 0); root.keyframe_insert("rotation_euler", frame=F(55))
     root.rotation_euler = (0, rad(3.5), 0); root.keyframe_insert("rotation_euler", frame=F(61))
     ca = camera("SH110_A", 0)
-    C(ca, 0, (6.0, -1.7, 1.25), (30, 0.5, -0.4), 30)
-    C(ca, 7, (6.0, -1.7, 1.25), (30, 0.5, -0.4), 30)
-    C(ca, 17, (6.0, -1.7, 1.25), (-0.3, -0.3, FB + 1.4), 35)
-    C(ca, 22, (6.0, -1.7, 1.25), (-0.3, -0.35, FB + 1.35), 45)
+    C(ca, 0, (9.6, -1.1, 2.3), (-0.3, -0.3, FB + 1.2), 30)  # locked on a boom over the wake: the wake below, the lit flybridge ahead
+    C(ca, 22, (9.6, -1.1, 2.3), (-0.3, -0.3, FB + 1.2), 30)
     cb = camera("SH110_B", 22)
-    C(cb, 22, (0.95, 1.15, FB + 1.5), (-0.3, -0.35, FB + 1.25), 30)
-    C(cb, 34, (0.95, 1.15, FB + 1.5), (-0.3, -0.4, FB + 1.25), 45)
-    C(cb, 40, (0.95, 1.15, FB + 1.5), (-1.7, -0.5, FB + 1.35), 32)
-    C(cb, 48, (0.95, 1.15, FB + 1.5), (-1.7, -0.5, FB + 1.35), 32)
+    C(cb, 22, (0.95, 1.15, FB + 1.5), (-0.3, -0.38, FB + 1.3), 38)  # locked on him, lit by the panel
+    C(cb, 48, (0.95, 1.15, FB + 1.5), (-0.3, -0.38, FB + 1.3), 38)
     cc = camera("SH110_C", 48)
     C(cc, 48, (2.2, -0.35, FB + 1.45), (-60, -0.5, 3.0), 32)
     C(cc, 52, (2.2, -0.35, FB + 1.45), (-60, -0.5, 3.0), 32)
@@ -844,7 +817,20 @@ OB["HELM_LAMP"].hide_render = SHOT not in ("SH100", "SH110")
 S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 864, 370, 100
 S.render.fps = FPS
 S.camera = SETUPS[0][1]
-if MODE == "stills":  # the frames at the given times, for a beginning / middle / end board
+if MODE == "where":  # where t: world positions of the cast's heads and roots
+    S.frame_set(F(float(ARGS[3])))
+    for o in OB:
+        if any(k in o.name.lower() for k in ("head", "root")) and o.type in ("MESH", "EMPTY"):
+            print("WHERE", o.name, tuple(round(c, 2) for c in o.matrix_world.translation))
+elif MODE == "probe":  # probe t u,v;u,v: name the object seen at frame-relative points (0..1 from bottom left)
+    t = float(ARGS[3]); f = F(t); S.frame_set(f); apply_env(S); cam = active_cam(f); dg = bpy.context.evaluated_depsgraph_get()
+    fr = [cam.matrix_world @ v for v in cam.data.view_frame(scene=S)]  # top right, bottom right, bottom left, top left
+    for uv in ARGS[4].split(";"):
+        u, v = map(float, uv.split(","))
+        pt = fr[2] + (fr[1] - fr[2]) * u + (fr[3] - fr[2]) * v
+        o = cam.matrix_world.translation; hit = S.ray_cast(dg, o, (pt - o).normalized())
+        print("PROBE", uv, hit[4].name if hit[0] else None, tuple(round(c, 2) for c in hit[1]) if hit[0] else "")
+elif MODE == "stills":  # the frames at the given times, for a beginning / middle / end board
     S.render.image_settings.file_format = "JPEG"
     for t in ARGS[3].split(","):
         f = F(float(t)); S.frame_set(f); apply_env(S); S.camera = active_cam(f)
