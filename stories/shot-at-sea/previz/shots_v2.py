@@ -6,7 +6,7 @@ it does not fly. The actors move to the lens. Hidden joins between setups only a
 Everything that floats, falls, rises or sinks follows a physical law, keyed frame by frame.
 Cast colors: RAY red (with a dark red cap), TEDDY yellow, BRANDT blue. Faces point the way the nose points."""
 import bpy, math, random, sys
-from mathutils import Vector, Euler, Matrix
+from mathutils import Vector, Euler, Matrix, Quaternion
 
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 SHOT, OUT = ARGS[0], ARGS[1]
@@ -88,6 +88,9 @@ POSES = {
     "hang": pose(sp=rad(18), nk=rad(-35), aL=rad(10), aR=rad(20), lL=rad(10)),
     "climb": pose(aL=rad(150), aR=rad(120), lL=rad(45)), "climb2": pose(aL=rad(120), aR=rad(150), lR=rad(45)),
     "hand_hip": pose(aL=rad(15), aLx=0.6, nk=rad(30)),
+    # a scuba flutter kick: body leaning into the climb, arms in, legs alternating from the hip
+    "fin_a": pose(hy=rad(-35), aL=rad(12), aR=rad(30), lL=rad(22), lR=rad(-18), nk=rad(30)),
+    "fin_b": pose(hy=rad(-35), aL=rad(12), aR=rad(30), lL=rad(-18), lR=rad(22), nk=rad(30)),
 }
 JOINTS = ("hip", "spine", "neck", "armL", "armR", "legL", "legR")
 
@@ -345,58 +348,104 @@ def shot(f):
 # =====================================================================================
 @shot
 def sh010():  # Shot 1 (Leonard, 2026-12-21). One camera on a tripod on the sand that never goes up. Beginning: extreme
-    # close-up on the beacon, then the knife sawing the lashing. Middle: a slow zoom out reveals the reef, the bales,
-    # the diver. End: the bales tear loose and rise toward the light, the diver kicks up after them; the camera tilts.
-    setup(22, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
+    # close-up on the beacon, then a slow pan to the knife sawing the lashing. Middle: a slow zoom out reveals the reef,
+    # the bales, the diver. End: the bales tear loose and rise toward the light, the diver kicks up after them; the
+    # camera tilts slowly up after them. Every move is slow and eased (Leonard: "slow smooth camera movements").
+    DUR, CUT = 32, 22.5
+    setup(DUR, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
     sx, sy, sz = 8.3, 2.6, -12.2
     cast(B); props("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2", "knife")
+    import bmesh
+    fm = D.materials.get("fin") or D.materials.new("fin"); fm.diffuse_color = (0.03, 0.03, 0.035, 1)
+    for side in "LR":  # scuba fins: a long flat blade past each foot
+        me = D.meshes.new(f"fin{side}"); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bm.to_mesh(me); bm.free()
+        o = OB.new(f"{B}_fin{side}", me); D.collections["CAST"].objects.link(o); o.data.materials.append(fm)
+        o.parent = OB[f"{B}_leg{side}"]; o.location = (0, 0, -LEG[B] - 0.27); o.scale = (0.03, 0.22, 0.6)
     for o in ("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2"):
         OB[o].parent = OB["SWELL"]
     P("cinder_block", 0, (sx, sy, sz + 0.1)); P("tracker", 0, (sx + 0.55, sy - 0.25, sz + 0.03))
     OB["strobe"].scale = (0.18, 0.18, 0.14)
     P("strobe", 0, (sx + 0.6, sy - 0.55, sz + 0.07)); V("strobe", 0, False)
-    t = 0.4
-    while t < 22: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
+    t = 0.8
+    while t < DUR: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
     stack = [(sx - 0.05, sy, sz + 0.45), (sx + 0.05, sy + 0.05, sz + 0.95), (sx, sy - 0.04, sz + 1.45)]
     for i, p in enumerate(stack): P(f"bale{i}", 0, p, (0, 0, 0.15 * i))
     # the diver saws the lashing beside the stack, then kicks up after the bales, trailing bubbles
     OB["knife"].parent = OB["SWELL"]
-    for k in range(45):  # the blade saws the lashing on the camera side of the stack until it parts
-        P("knife", 0.25 * k, (sx - 0.22 + 0.11 * (k % 2), sy - 0.47, sz + 0.72 + 0.01 * (k % 3)), (0, 0.15, 0.1 * (k % 2)))
-    hold("knife", B, 11.4, 22)
-    for k in range(24):  # kneeling on the sand, side-on to the camera, sawing
-        A(B, 0.5 * k, (sx - 0.35, sy - 0.85 + 0.04 * (k % 2), sz), (0.3 - 0.12 * (k % 2), 0.8), "kneel_reach" if k % 2 else "kneel")
-    up0, up1 = Vector((sx - 0.4, sy - 0.9, sz + 0.8)), Vector((sx - 0.2, sy - 0.6, sz + 7.0))
-    A(B, 12.6, up0, (0.3, -1), "reach_up")
-    for k, tt in enumerate(range(13, 23)):  # kicking up at about 0.6 m/s
-        q = (tt - 12.6) / 10; q = q * q * (3 - 2 * q)
-        A(B, tt, up0.lerp(up1, q), (-0.4, -1), "reach_up" if k % 2 else "tread")
+    SAW = 0.7  # one half-stroke: slow and heavy, pushing against the water
+    for k in range(int(CUT / SAW)):  # the blade saws the lashing on the camera side of the stack until it parts
+        P("knife", SAW * k, (sx - 0.22 + 0.11 * (k % 2), sy - 0.47, sz + 0.72 + 0.01 * (k % 3)), (0, 0.15, 0.1 * (k % 2)))
+    hold("knife", B, CUT - 0.4, DUR)
+    def sway(t, amp, per, ph):  # slow, non-repeating drift: the diver is weightless, never still
+        return amp * (0.7 * math.sin(2 * math.pi * t / per + ph) + 0.3 * math.sin(2 * math.pi * t / (per * 0.57) + 2 * ph))
+    for k in range(int(CUT / SAW)):  # kneeling on the sand, side-on to the camera, sawing; the body rocks with each
+        t = SAW * k                  # stroke and floats a little off the sand between strokes
+        A(B, t, (sx - 0.35 + sway(t, 0.03, 5.3, 0.4), sy - 0.85 + 0.04 * (k % 2) + sway(t, 0.03, 6.7, 1.1), sz + 0.04 + sway(t, 0.04, 3.9, 0.0)),
+          (0.3 - 0.12 * (k % 2) + sway(t, 0.06, 7.1, 2.0), 0.8), "kneel_reach" if k % 2 else "kneel")
+    up0, up1 = Vector((sx - 0.4, sy - 0.9, sz + 0.8)), Vector((sx - 0.2, sy - 0.6, sz + 6.5))
+    T0, T1 = CUT + 0.8, DUR
+    A(B, CUT + 0.2, (sx - 0.4, sy - 0.88, sz - 0.05), (0.3, -0.9), "kneel")  # crouches to push off the sand
+    A(B, T0, up0, (0.3, -1), "fin_a")
+    KICK = 0.65  # half a fin cycle: slow, long strokes from the hip; the body glides between them
+    k = 0; tt = T0 + KICK
+    while tt <= DUR + KICK:
+        q = min(1, (tt - T0) / (T1 - T0)); q = q * q * q * (q * (6 * q - 15) + 10)
+        p = up0.lerp(up1, q) + Vector((sway(tt, 0.12, 6.1, 0.7), sway(tt, 0.1, 7.9, 1.9), 0))
+        A(B, tt, p, (-0.4 + sway(tt, 0.15, 5.0, 0.3), -1), "fin_b" if k % 2 else "fin_a"); k += 1; tt += KICK
     for i in range(9):
-        tb = 13.0 + 1.0 * i; q = min(1, (tb - 12.6) / 10); q = q * q * (3 - 2 * q); pb = up0.lerp(up1, q) + Vector((0, 0, 1.7))
+        tb = T0 + 0.4 + 1.0 * i; q = min(1, (tb - T0) / (T1 - T0)); q = q * q * (3 - 2 * q); pb = up0.lerp(up1, q) + Vector((0, 0, 1.7))
         pz = new_puff(f"bub{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
         puff(pz, tb, tuple(pb), (0.05, 0.03, 1.2), grow=(0.12, 0.35), life=3.0)
-    for i in range(4):  # breath bubbles while he saws
+    for i in range(7):  # breath bubbles while he saws
         pz = new_puff(f"breath{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
         puff(pz, 1.0 + 3.0 * i, (sx - 0.35, sy - 0.7, sz + 1.3), (0.02, 0.02, 0.9), grow=(0.06, 0.2), life=2.5)
-    # the lashing parts at 11.8: buoyant bales rise at terminal speed, tumbling
-    rel = [(11.8, (-0.03, -0.02)), (12.3, (-0.05, -0.01)), (12.9, (-0.04, -0.03))]
+    # the lashing parts at CUT: buoyant bales rise at terminal speed, tumbling
+    rel = [(CUT, (-0.03, -0.02)), (CUT + 0.5, (-0.05, -0.01)), (CUT + 1.1, (-0.04, -0.03))]
     for i, (t0, dr) in enumerate(rel):
-        rise(OB[f"bale{i}"], t0, stack[i], -0.18, vt=0.95, drift=dr, spin=(0.5 + 0.2 * i, 0.3, 0.8 - 0.3 * i), until=22)
-    b1 = Vector(stack[1])
-    def bale1(t):
-        d = max(0, t - 12.3); return b1 + Vector((-0.05 * d, -0.01 * d, 0.95 * (d - 1.2 * (1 - math.exp(-d / 1.2)))))
-    # the camera, locked on the sand: extreme close-up of the strobe, across to the knife, a slow zoom out,
-    # then it tilts up to watch the bales and the diver go
-    c0 = (sx + 2.4, sy - 1.8, sz + 0.5)
-    beacon = (sx + 0.58, sy - 0.45, sz + 0.1); knife = (sx - 0.2, sy - 0.47, sz + 0.72)
-    ca = camera("SH010_A", 0, "SWELL")
-    C(ca, 0, c0, beacon, 120)
-    C(ca, 3.4, c0, beacon, 120)
-    C(ca, 4.8, c0, knife, 90)
-    C(ca, 7.2, c0, knife, 90)
-    C(ca, 11.8, c0, (sx - 0.1, sy - 0.3, sz + 0.9), 24)
-    for tt in (13, 15, 17, 19, 21, 22):
-        C(ca, tt, c0, tuple(bale1(tt).lerp(up0.lerp(up1, min(1, (tt - 12.6) / 10)), 0.5)), 24)
+        rise(OB[f"bale{i}"], t0, stack[i], -0.18, vt=0.95, drift=dr, spin=(0.5 + 0.2 * i, 0.3, 0.8 - 0.3 * i), until=DUR)
+    # the camera: a heavy underwater housing held off the sand. It never goes up. It floats: the operator's target
+    # (yaw, pitch, zoom) moves with slow eased curves, and the housing follows it like a mass on a soft spring, so a
+    # move starts late, carries its momentum and settles with a small overshoot. On top, slow drift and bob in
+    # position and a low sway in pan, tilt and roll. Keyed on every frame. (Leonard: "smooth movements. It's
+    # underwater, the camera has weight".)
+    c0 = Vector((sx + 2.4, sy - 1.8, sz + 0.5))
+    def ang(p):
+        d = Vector(p) - c0; return math.atan2(d.y, d.x), math.atan2(d.z, d.xy.length)
+    beacon = ang((sx + 0.58, sy - 0.45, sz + 0.1)); knife = ang((sx - 0.2, sy - 0.47, sz + 0.72))
+    wide = ang((sx - 0.15, sy - 0.35, sz + 1.0)); up = ang((sx - 0.3, sy - 0.5, sz + 6.0))
+    moves = [  # (start, end, from (yaw, pitch, lens), to)
+        (0.0, 5.0, beacon + (110,), beacon + (122,)),   # a creep in on the strobe
+        (4.5, 11.0, beacon + (122,), knife + (100,)),   # slow pan across to the knife
+        (13.5, 22.0, knife + (100,), wide + (24,)),     # slow zoom out: the reef, the stack, the diver
+        (22.8, 31.0, wide + (24,), up + (24,)),         # slow tilt up after the bales and the diver
+    ]
+    def target(t):
+        cur = moves[0][2]
+        for t0, t1, f0, f1 in moves:
+            if t >= t1: cur = f1
+            elif t > t0:
+                q = (t - t0) / (t1 - t0); q = q * q * q * (q * (6 * q - 15) + 10)
+                cur = (f0[0] + (f1[0] - f0[0]) * q, f0[1] + (f1[1] - f0[1]) * q, math.log(f0[2]) + (math.log(f1[2]) - math.log(f0[2])) * q)
+        return cur if len(cur) == 3 and cur[2] < 10 else (cur[0], cur[1], math.log(cur[2]))
+    def wob(t, amp, per):  # smooth, non-repeating sway: three sines at unrelated periods
+        return amp * (0.6 * math.sin(2 * math.pi * t / per + 1.3) + 0.3 * math.sin(2 * math.pi * t / (per * 0.613) + 0.4) + 0.1 * math.sin(2 * math.pi * t / (per * 0.377) + 2.2))
+    W, Z, SUB = 2.2, 0.62, 10  # spring: natural frequency (rad/s), damping ratio (under 1 = soft overshoot), substeps
+    x = list(target(0)); v = [0.0, 0.0, 0.0]; dt = 1 / (FPS * SUB)
+    ca = camera("SH010_A", 0, "SWELL"); ca.constraints.clear(); ca.rotation_mode = "XYZ"; prev = None
+    for f in range(0, int(DUR * FPS) + 1):
+        t = f / FPS
+        for k in range(SUB):
+            g = target(t + k * dt)
+            for i in range(3):
+                acc = W * W * (g[i] - x[i]) - 2 * Z * W * v[i]; v[i] += acc * dt; x[i] += v[i] * dt
+        yw = x[0] + math.radians(wob(t, 0.35, 9.1)); pt = x[1] + math.radians(wob(t + 3, 0.3, 7.3)); rl = math.radians(wob(t + 7, 0.9, 11.7))
+        d = Vector((math.cos(yw) * math.cos(pt), math.sin(yw) * math.cos(pt), math.sin(pt)))
+        q = d.to_track_quat("-Z", "Y"); q = q @ Quaternion((0, 0, 1), rl)
+        e = q.to_euler("XYZ", prev) if prev else q.to_euler("XYZ"); prev = e
+        pos = c0 + Vector((wob(t + 1, 0.04, 8.3), wob(t + 5, 0.04, 10.1), wob(t + 2, 0.03, 4.6)))
+        ca.location = pos; ca.keyframe_insert("location", frame=F(t))
+        ca.rotation_euler = e; ca.keyframe_insert("rotation_euler", frame=F(t))
+        ca.data.lens = math.exp(x[2]); ca.data.keyframe_insert("lens", frame=F(t))
 
 
 @shot
