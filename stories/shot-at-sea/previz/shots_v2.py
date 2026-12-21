@@ -344,65 +344,59 @@ def shot(f):
 
 # =====================================================================================
 @shot
-def sh010():  # The drop. One camera: a diver's camera on the sand that rises with the last bale, breaks the surface
-    # and locks off the stern. Beginning: the strobe by the bales. Middle: the cut, the bales climb, the diver goes up.
-    # End: on the surface, locked: the bales hauled aboard, the diver climbing the ladder.
-    setup(40, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
+def sh010():  # Shot 1 (Leonard, 2026-12-21). One camera on a tripod on the sand that never goes up. Beginning: extreme
+    # close-up on the beacon, then the knife sawing the lashing. Middle: a slow zoom out reveals the reef, the bales,
+    # the diver. End: the bales tear loose and rise toward the light, the diver kicks up after them; the camera tilts.
+    setup(22, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
     sx, sy, sz = 8.3, 2.6, -12.2
-    cast(R, T, B); props("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2", "knife")
+    cast(B); props("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2", "knife")
     for o in ("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2"):
         OB[o].parent = OB["SWELL"]
     P("cinder_block", 0, (sx, sy, sz + 0.1)); P("tracker", 0, (sx + 0.55, sy - 0.25, sz + 0.03))
     OB["strobe"].scale = (0.18, 0.18, 0.14)
     P("strobe", 0, (sx + 0.6, sy - 0.55, sz + 0.07)); V("strobe", 0, False)
-    t = 0.6
-    while t < 40: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
+    t = 0.4
+    while t < 22: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
     stack = [(sx - 0.05, sy, sz + 0.45), (sx + 0.05, sy + 0.05, sz + 0.95), (sx, sy - 0.04, sz + 1.45)]
     for i, p in enumerate(stack): P(f"bale{i}", 0, p, (0, 0, 0.15 * i))
-    # the diver comes in, cuts the lashing, and goes back up to the dive ladder, trailing bubbles
-    A(B, 0, (sx - 3.2, sy - 1.6, sz + 1.0), (0.9, 0.4), "swim"); A(B, 7, (sx - 0.8, sy - 0.7, sz + 0.5), (0.7, 0.6), "swim")
-    hold("knife", B, 7, 40)
-    for k, tt in enumerate((8, 9, 10, 11, 12)):
-        A(B, tt, (sx - 0.75, sy - 0.65, sz + 0.5 + 0.05 * (k % 2)), (0.7, 0.6 - 0.1 * (k % 2)), "swing" if k % 2 else "swim")
-    up0, up1 = Vector((sx - 1.2, sy - 0.9, sz + 1.0)), Vector((7.6, 1.42, -1.7))
-    A(B, 14, up0, (0.3, -1), "reach_up")
-    for k, tt in enumerate(range(15, 31)):  # ascent at about 0.7 m/s, kicking
-        q = (tt - 14) / 16; q = q * q * (3 - 2 * q)
+    # the diver saws the lashing beside the stack, then kicks up after the bales, trailing bubbles
+    OB["knife"].parent = OB["SWELL"]
+    for k in range(45):  # the blade saws the lashing on the camera side of the stack until it parts
+        P("knife", 0.25 * k, (sx - 0.22 + 0.11 * (k % 2), sy - 0.47, sz + 0.72 + 0.01 * (k % 3)), (0, 0.15, 0.1 * (k % 2)))
+    hold("knife", B, 11.4, 22)
+    for k in range(24):  # kneeling on the sand, side-on to the camera, sawing
+        A(B, 0.5 * k, (sx - 0.35, sy - 0.85 + 0.04 * (k % 2), sz), (0.3 - 0.12 * (k % 2), 0.8), "kneel_reach" if k % 2 else "kneel")
+    up0, up1 = Vector((sx - 0.4, sy - 0.9, sz + 0.8)), Vector((sx - 0.2, sy - 0.6, sz + 7.0))
+    A(B, 12.6, up0, (0.3, -1), "reach_up")
+    for k, tt in enumerate(range(13, 23)):  # kicking up at about 0.6 m/s
+        q = (tt - 12.6) / 10; q = q * q * (3 - 2 * q)
         A(B, tt, up0.lerp(up1, q), (-0.4, -1), "reach_up" if k % 2 else "tread")
-    A(B, 31.5, (7.6, 1.42, -1.3), (-1, 0), "cling"); A(B, 33, (7.55, 1.42, -0.6), (-1, 0), "climb")
-    A(B, 34.5, (7.5, 1.42, PL - 0.3), (-1, 0), "climb2"); A(B, 36, (6.85, 1.0, PL), (-1, -0.3)); A(B, 40, (6.8, 0.9, PL), (-0.4, 1))
-    for i in range(14):
-        tb = 14.5 + 1.15 * i
-        q = min(1, (tb - 14) / 16); q = q * q * (3 - 2 * q); pb = up0.lerp(up1, q) + Vector((0, 0, 1.7))
+    for i in range(9):
+        tb = 13.0 + 1.0 * i; q = min(1, (tb - 12.6) / 10); q = q * q * (3 - 2 * q); pb = up0.lerp(up1, q) + Vector((0, 0, 1.7))
         pz = new_puff(f"bub{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
         puff(pz, tb, tuple(pb), (0.05, 0.03, 1.2), grow=(0.12, 0.35), life=3.0)
-    # the bales rise (buoyant, terminal speed, tumbling), bob at the surface, then are hauled aboard one by one
-    hauls = [(30.0, (5.2, 1.2)), (32.5, (5.4, 0.4)), (35.0, (4.7, 0.9))]
-    rel = [(12.3, (-0.03, -0.02)), (12.8, (-0.05, -0.01)), (13.4, (-0.04, -0.03))]
-    for i, ((t0, dr), (tt, dst)) in enumerate(zip(rel, hauls)):
-        rise(OB[f"bale{i}"], t0, stack[i], -0.18, vt=0.95, drift=dr, spin=(0.5 + 0.2 * i, 0.3, 0.8 - 0.3 * i), until=tt - 3.0)
-    for i, (tt, dst) in enumerate(hauls):
-        o = OB[f"bale{i}"]; fc = [o.animation_data.action.fcurves.find("location", index=k) for k in range(3)]
-        here = Vector([c.evaluate(F(tt - 3.0)) for c in fc])
-        P(f"bale{i}", tt - 3.0, tuple(here)); P(f"bale{i}", tt - 0.9, (7.5, 1.95, -0.12), (0.1, 0.05, 1.0 + i))
-        P(f"bale{i}", tt - 0.2, (7.05, 1.85, 0.6), (0.2, 0.1, 1.6 + i)); P(f"bale{i}", tt + 0.6, (6.0, 1.6, 1.05))
-        P(f"bale{i}", tt + 1.2, (dst[0], dst[1], CK + 0.25), (0, 0, 2.2 + i)); P(f"bale{i}", 40, (dst[0], dst[1], CK + 0.25), (0, 0, 2.2 + i))
-        A(T, tt - 1.6, (6.95, 1.85, PL), (-0.6, -0.8), "kneel_reach"); A(T, tt - 0.9, (6.95, 1.85, PL), (-0.6, -0.8), "kneel_reach")
-        A(T, tt - 0.3, (6.9, 1.85, PL), (1, 0.3), "kneel"); A(T, tt + 0.6, (6.9, 1.85, PL), (1, 0.3), "kneel")
-        A(R, tt + 0.1, (5.9, 1.65, CK), (1, 0.3), "reach_down"); A(R, tt + 1.3, (5.5, 1.4, CK), (0.6, -0.8))
-    A(T, 0, (6.95, 1.85, PL), (-0.6, -0.8), "kneel"); A(R, 0, (5.6, 1.6, CK), (1, 0.2))
-    # the camera: locked on the sand, tilts up after the cut, then rises with the last bale and locks at the surface
-    b2 = Vector(stack[2]); c0 = Vector((sx + 2.4, sy - 1.8, sz + 0.5)); c1 = Vector((16.5, 7.4, 0.22))
-    def bale2(t):
-        d = max(0, t - 13.4); return b2 + Vector((-0.04 * d, -0.03 * d, 0.95 * (d - 1.2 * (1 - math.exp(-d / 1.2)))))
+    for i in range(4):  # breath bubbles while he saws
+        pz = new_puff(f"breath{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
+        puff(pz, 1.0 + 3.0 * i, (sx - 0.35, sy - 0.7, sz + 1.3), (0.02, 0.02, 0.9), grow=(0.06, 0.2), life=2.5)
+    # the lashing parts at 11.8: buoyant bales rise at terminal speed, tumbling
+    rel = [(11.8, (-0.03, -0.02)), (12.3, (-0.05, -0.01)), (12.9, (-0.04, -0.03))]
+    for i, (t0, dr) in enumerate(rel):
+        rise(OB[f"bale{i}"], t0, stack[i], -0.18, vt=0.95, drift=dr, spin=(0.5 + 0.2 * i, 0.3, 0.8 - 0.3 * i), until=22)
+    b1 = Vector(stack[1])
+    def bale1(t):
+        d = max(0, t - 12.3); return b1 + Vector((-0.05 * d, -0.01 * d, 0.95 * (d - 1.2 * (1 - math.exp(-d / 1.2)))))
+    # the camera, locked on the sand: extreme close-up of the strobe, across to the knife, a slow zoom out,
+    # then it tilts up to watch the bales and the diver go
+    c0 = (sx + 2.4, sy - 1.8, sz + 0.5)
+    beacon = (sx + 0.58, sy - 0.45, sz + 0.1); knife = (sx - 0.2, sy - 0.47, sz + 0.72)
     ca = camera("SH010_A", 0, "SWELL")
-    C(ca, 0, c0, (sx + 0.35, sy - 0.35, sz + 0.4), 28)
-    C(ca, 12, c0, (sx + 0.1, sy - 0.2, sz + 0.8), 28)
-    for tt in (14, 16, 18, 20, 22, 24, 26):
-        q = (tt - 14) / 13.5; q = q * q * (3 - 2 * q)
-        C(ca, tt, c0.lerp(c1 + Vector((0, 0, -0.6)), q), tuple(bale2(tt) + Vector((0, 0, 0.6))), 28 + 8 * q)
-    C(ca, 27.5, c1, (7.4, 1.9, 0.4), 32)
-    C(ca, 40, c1, (7.4, 1.9, 0.4), 32)
+    C(ca, 0, c0, beacon, 120)
+    C(ca, 3.4, c0, beacon, 120)
+    C(ca, 4.8, c0, knife, 90)
+    C(ca, 7.2, c0, knife, 90)
+    C(ca, 11.8, c0, (sx - 0.1, sy - 0.3, sz + 0.9), 24)
+    for tt in (13, 15, 17, 19, 21, 22):
+        C(ca, tt, c0, tuple(bale1(tt).lerp(up0.lerp(up1, min(1, (tt - 12.6) / 10)), 0.5)), 24)
 
 
 @shot
@@ -820,7 +814,7 @@ S.camera = SETUPS[0][1]
 if MODE == "where":  # where t: world positions of the cast's heads and roots
     S.frame_set(F(float(ARGS[3])))
     for o in OB:
-        if any(k in o.name.lower() for k in ("head", "root")) and o.type in ("MESH", "EMPTY"):
+        if any(k in o.name.lower() for k in ("head", "root", "_in_")) and o.type in ("MESH", "EMPTY"):
             print("WHERE", o.name, tuple(round(c, 2) for c in o.matrix_world.translation))
 elif MODE == "probe":  # probe t u,v;u,v: name the object seen at frame-relative points (0..1 from bottom left)
     t = float(ARGS[3]); f = F(t); S.frame_set(f); apply_env(S); cam = active_cam(f); dg = bpy.context.evaluated_depsgraph_get()
