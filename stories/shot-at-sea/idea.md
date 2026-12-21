@@ -189,3 +189,10 @@ Read as: the radio lie in the last scene did not land; open question for the rew
 yes I like to distinguish more good and bad
 ```
 Read as: decided. Ray is a hired boat who does not know the cargo; good and bad sharply separated.
+
+## Leonard, the flashback (2026-12-21), verbatim
+
+```
+I thought of adding an insert shot when he fainted, about when he was a kid with his dad, he got injured and his dad told him to get up and something strong to never give up and how it's a hard world but we need to fight to survive just like fishes do or something like that. Fisherman family, and he's been able to survive because of these cargo trips. He didn't like these guys from the start, but he's just doing his job
+```
+Read as: one short flashback during a faint: Ray as a boy, hurt on his father's fishing boat, the father makes him get up; the lesson is survival, tied to fish. Ray's backstory: a fishing family; the cargo runs keep him afloat; he disliked these two from the start and took the job anyway.
