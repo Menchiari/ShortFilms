@@ -196,3 +196,11 @@ Read as: decided. Ray is a hired boat who does not know the cargo; good and bad 
 I thought of adding an insert shot when he fainted, about when he was a kid with his dad, he got injured and his dad told him to get up and something strong to never give up and how it's a hard world but we need to fight to survive just like fishes do or something like that. Fisherman family, and he's been able to survive because of these cargo trips. He didn't like these guys from the start, but he's just doing his job
 ```
 Read as: one short flashback during a faint: Ray as a boy, hurt on his father's fishing boat, the father makes him get up; the lesson is survival, tied to fish. Ray's backstory: a fishing family; the cargo runs keep him afloat; he disliked these two from the start and took the job anyway.
+
+## Leonard, the ending (2026-12-21), verbatim
+
+```
+change it just a little bit so it's not exactly that, but don't you see how much better that sounds?
+When he faints again, time flies. As he's on the floor, opens his eyes barely moving his eyelids, that's when we hear the radio, beacon, or whatever. As the shot pans and cranes up, out of the ship, we reveal in the distance ships, not sure if they are pirates, fishermen, or coast guards. But someone finds him.
+```
+Read as: after the distress call he faints again; a time jump; on the floor he barely opens his eyes; we hear the radio; the shot cranes up out of the boat to boats in the distance, whose we can't tell; someone has found him. Kept apart from the source: no sandbar, no gulls, nobody climbs aboard.
