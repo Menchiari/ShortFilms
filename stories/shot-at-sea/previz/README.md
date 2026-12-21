@@ -1,3 +1,54 @@
+# Shot at Sea: previz v2
+
+Blender blocking of the 11 shots (11:02), redone from the notes on v1: legible staging, a heavy 35mm camera, the
+Midjourney frames as the setups, actors in clear colors, real physics.
+
+- `shot-at-sea_previz_review_v2.mp4`: the whole film with the beats as captions. For review.
+- `v2/clips/`: clean clips, no text, 864x370 (21:9), 24 fps, 30 s or less, each cut on a beat; `v2/clips.md` lists them.
+- `build_set_v2.py` turns `set.blend` into `set_v2.blend` (enclosed wheelhouse, mannequins, sunlight, underwater fog).
+  `shots_v2.py` stages and renders a shot (EEVEE): `blender -b set_v2.blend -P shots_v2.py -- SH040 <dir> [sheet|open]`.
+  `finish.py <render_dir> v2` cuts the clips and the review.
+
+## Who is who
+
+| Color | Who |
+|---|---|
+| Red, dark red cap | Ray |
+| Yellow | Teddy |
+| Blue | Brandt |
+
+The dark nose on each head shows where he looks.
+
+## Camera
+
+Every setup is a 35mm rig: bolted to the boat (the horizon rocks against it), on a tripod on the sand, or floating at
+the waterline. It pans, tilts and zooms on eased moves and never flies; the actors walk to the lens for the close-ups.
+A shot with two or three setups joins them at its listed seam (the water surface, a muzzle flash, a body crossing).
+
+## The setups
+
+| Shot | Setups |
+|---|---|
+| SH010 | tripod on the sand by the bales; at the surface, a floating camera far off the stern |
+| SH020 | bolted aft of the wheelhouse at upper-deck height: Ray at the rail at right, the cockpit below at left |
+| SH030 | the salon's aft corner: Brandt left at the table, Teddy right under the porthole |
+| SH040 | bolted on the bow tip looking aft; under the starboard side for the plunge |
+| SH050 | in the hand-high gap under the teak, at the waterline; under the stern for the struggle |
+| SH060 | floating at water level off the platform's port end, looking along the teak to the dive ladder |
+| SH070 | high on the upper deck, straight down into the cockpit |
+| SH080 | across the salon table from the galley |
+| SH090 | low in the cockpit, Ray on the ladder in profile; at the top of the ladder looking down |
+| SH100 | inside the wheelhouse from the starboard side, the port windows and the smoke behind him |
+| SH110 | stern rail on the wake; inside behind the helm; the crane up over the roof to the two lights |
+
+## Using it as a reference
+
+Use the clips for camera, framing, blocking and timing. The shapes, colors and light are placeholders: the look comes
+from the prompt and the style frames. If a reference video pulls the generation toward boxes, use the clip only to time
+and describe the move in the prompt, and do not attach it.
+
+---
+
 # Shot at Sea: previz v1
 
 Blender blocking of the 11 shots (11:02). Camera, staging and timing only.
