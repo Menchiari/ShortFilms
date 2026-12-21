@@ -185,3 +185,7 @@ Two follow-ups the same evening, verbatim:
 what if he didn't know they were drugs, he just needed to bring them there
 ```
 Read as: the radio lie in the last scene did not land; open question for the rewrite: Ray as a hired boat who doesn't know the cargo (costs: "Pirates" becomes half true, the theme of soft words weakens, the stain beat changes).
+```
+yes I like to distinguish more good and bad
+```
+Read as: decided. Ray is a hired boat who does not know the cargo; good and bad sharply separated.
