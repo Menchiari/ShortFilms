@@ -1,13 +1,16 @@
 """Shot at Sea previz, part 3: cut the clean shot renders into generation clips (30 s or less, cut on beat
-boundaries) and make a captioned review cut. Run: python3 finish.py <render_dir>
-Writes clips/<SHOT>_c<n>.mp4, clips.md and shot-at-sea_previz_review_v1.mp4 here. Never overwrites."""
+boundaries) and make a captioned review cut. Run: python3 finish.py <render_dir> [version]
+v1 writes clips/, clips.md and shot-at-sea_previz_review_v1.mp4 here; any later version writes <version>/clips/,
+<version>/clips.md and shot-at-sea_previz_review_<version>.mp4. Never overwrites."""
 import json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RENDER = sys.argv[1]
 SHOTS = json.load(open(os.path.join(HERE, "../lookbook/pitch_shots.json")))["shots"]
-CLIPS = os.path.join(HERE, "clips")
-REVIEW = os.path.join(HERE, "shot-at-sea_previz_review_v1.mp4")
+VER = sys.argv[2] if len(sys.argv) > 2 else "v1"
+OUT = HERE if VER == "v1" else os.path.join(HERE, VER)
+CLIPS = os.path.join(OUT, "clips")
+REVIEW = os.path.join(HERE, f"shot-at-sea_previz_review_{VER}.mp4")
 os.makedirs(CLIPS, exist_ok=True)
 
 
@@ -30,8 +33,10 @@ def ts(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
-rows = ["# Previz clips for generation", "",
-        "Clean renders, 1344x576 (21:9), 24 fps, no text. One clip per generation; each starts and ends on a beat.", "",
+SIZE = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=s=x:p=0",
+                      os.path.join(RENDER, f"{SHOTS[0]['id']}.mp4")], capture_output=True, text=True).stdout.strip()
+rows = [f"# Previz {VER} clips for generation", "",
+        f"Clean renders, {SIZE} (21:9), 24 fps, no text. One clip per generation; each starts and ends on a beat.", "",
         "| Clip | From | To | Length | Beats |", "|---|---|---|---|---|"]
 parts = []
 for s in SHOTS:
@@ -66,7 +71,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
          "-pix_fmt", "yuv420p", "-r", "24", part])
     parts.append(part)
 
-open(os.path.join(HERE, "clips.md"), "w").write("\n".join(rows) + "\n")
+open(os.path.join(OUT, "clips.md"), "w").write("\n".join(rows) + "\n")
 if not os.path.exists(REVIEW):
     lst = os.path.join(RENDER, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))

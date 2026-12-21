@@ -1,0 +1,833 @@
+"""Shot at Sea previz v2: the eleven shots, staged like a 35mm film of the late 1970s.
+Run: blender -b set_v2.blend -P shots_v2.py -- SH040 <out_dir> [sheet|open]
+Rules of this version: the camera is a heavy 35mm rig. It is bolted to the boat (the sea and horizon rock
+against it), on a tripod on the sea floor, or held still by a diver. It pans, tilts and zooms on eased moves;
+it does not fly. The actors move to the lens. Hidden joins between setups only at the listed seams.
+Everything that floats, falls, rises or sinks follows a physical law, keyed frame by frame.
+Cast colors: RAY red (with a dark red cap), TEDDY yellow, BRANDT blue. Faces point the way the nose points."""
+import bpy, math, random, sys
+from mathutils import Vector, Euler, Matrix
+
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+SHOT, OUT = ARGS[0], ARGS[1]
+MODE = ARGS[2] if len(ARGS) > 2 else "render"
+FPS = 24
+S = bpy.context.scene
+D = bpy.data
+OB = D.objects
+CK, FB, PL, SD, FD, SAL = 0.62, 2.75, 0.23, 1.25, 1.6, 0.55
+R, T, B = "RAY", "TEDDY", "BRANDT"
+HGT = {R: 1.78, T: 1.72, B: 1.86}
+LEG = {k: v * 0.52 for k, v in HGT.items()}
+rad = math.radians
+random.seed(11)
+
+
+def F(t):
+    return int(round(t * FPS)) + 1
+
+
+def frange(t0, t1, step=1 / FPS):
+    n = int(round((t1 - t0) / step))
+    return [t0 + i * step for i in range(n + 1)]
+
+
+# ---------- cameras: one object per setup, switched by timeline markers ----------
+SETUPS = []
+
+
+def camera(name, t_start, parent=None):
+    c = OB.new(name, D.cameras.new(name)); S.collection.objects.link(c)
+    c.data.sensor_fit = "HORIZONTAL"; c.data.sensor_width = 36; c.data.clip_start = 0.05; c.data.clip_end = 6000
+    a = OB.new(name + "_aim", None); S.collection.objects.link(a)
+    if parent:
+        c.parent = OB[parent]; a.parent = OB[parent]
+    tc = c.constraints.new("TRACK_TO"); tc.target = a; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
+    m = S.timeline_markers.new(name, frame=F(t_start)); m.camera = c
+    SETUPS.append((t_start, c))
+    return c
+
+
+def C(c, t, pos, aim, lens):
+    """Key a camera: mount position, the point it looks at (pan and tilt), and the focal length (zoom)."""
+    c.location = pos; c.keyframe_insert("location", frame=F(t))
+    a = OB[c.name + "_aim"]; a.location = aim; a.keyframe_insert("location", frame=F(t))
+    c.data.lens = lens; c.data.keyframe_insert("lens", frame=F(t))
+
+
+# ---------- the cast: poses on a simple joint rig ----------
+P_ = dict(hz=0, hx=0, hy=0, sp=0, spx=0, nk=0, aL=0.07, aR=0.07, aLx=0.08, aRx=-0.08, lL=0, lR=0, yo=0)
+
+
+def pose(**k):
+    p = dict(P_); p.update(k); return p
+
+
+POSES = {
+    "stand": pose(), "count": pose(sp=rad(-10), nk=rad(-20), aL=rad(55), aR=rad(65), aLx=-0.15, aRx=0.15),
+    "aim": pose(aR=rad(88), aRx=0.25), "swing": pose(sp=rad(-12), aR=rad(130), aRx=-0.6),
+    "reach_up": pose(aR=rad(165)), "reach_down": pose(sp=rad(-45), aR=rad(60), aL=rad(60)),
+    "mic": pose(aR=rad(95), aRx=0.5, nk=rad(-5)), "look_down": pose(nk=rad(-30)), "look_up": pose(nk=rad(35), aL=rad(20), aLx=0.6),
+    "sit": pose(hz=-1, lL=rad(80), lR=rad(80)), "slump": pose(hz=-1, lL=rad(75), lR=rad(70), sp=rad(-30), nk=rad(-25), aL=0.2, aR=0.2),
+    "eat": pose(hz=-1, lL=rad(80), lR=rad(80), sp=rad(-12), aR=rad(150), aRx=0.55, aL=rad(50)),
+    "crouch": pose(hz=-0.45, sp=rad(-35), lL=rad(55), lR=rad(55), aL=rad(40), aR=rad(40)),
+    "kneel": pose(hz=-2, lL=rad(-90), lR=rad(-90), sp=rad(-10)),
+    "kneel_reach": pose(hz=-2, lL=rad(-90), lR=rad(-90), sp=rad(-40), aR=rad(70), aL=rad(20)),
+    "prone": pose(hz=-3, hy=rad(-90), aL=rad(150), aR=rad(150), nk=rad(40)),
+    "crawl": pose(hz=-4, hy=rad(-90), aL=rad(95), aR=rad(115), lL=rad(-20), nk=rad(45)),
+    "prone_aim": pose(hz=-3, hy=rad(-90), aL=rad(95), aR=rad(170), nk=rad(50)),
+    "prone_reach": pose(hz=-3, hy=rad(-90), aL=rad(100), aR=rad(95), nk=rad(20)),
+    "supine": pose(hz=-3, hy=rad(90), yo=math.pi, aL=rad(10), aR=rad(25)),
+    "supine_laugh": pose(hz=-3, hy=rad(90), yo=math.pi, aL=rad(40), aR=rad(70), aRx=0.4, sp=rad(10), nk=rad(15)),
+    "tread": pose(aL=rad(70), aR=rad(70), aLx=1.1, aRx=-1.1, lL=rad(15), lR=rad(-10)),
+    "cling": pose(aR=rad(125), aL=rad(60), lL=rad(20), nk=rad(25)),
+    "swim": pose(hz=-3, hy=rad(-80), aL=rad(165), aR=rad(165), nk=rad(30)),
+    "drown": pose(hz=-3, hy=rad(70), yo=math.pi, aL=rad(110), aR=rad(110), aLx=1.2, aRx=-1.2, lL=rad(20)),
+    "fall": pose(hy=rad(55), yo=math.pi, aL=rad(150), aR=rad(130), lL=rad(30)),
+    "hit": pose(sp=rad(-20), aL=rad(40), aR=rad(110), lR=rad(25)),
+    "hang": pose(sp=rad(18), nk=rad(-35), aL=rad(10), aR=rad(20), lL=rad(10)),
+    "climb": pose(aL=rad(150), aR=rad(120), lL=rad(45)), "climb2": pose(aL=rad(120), aR=rad(150), lR=rad(45)),
+    "hand_hip": pose(aL=rad(15), aLx=0.6, nk=rad(30)),
+}
+JOINTS = ("hip", "spine", "neck", "armL", "armR", "legL", "legR")
+
+
+def yaw(f):
+    return math.atan2(-f[1], -f[0])
+
+
+def A(n, t, pos, f=(-1, 0), p="stand", ease=True):
+    """Actor n at time t: feet at pos, facing direction f, in pose p."""
+    q = POSES[p]; o = OB[n]; leg = LEG[n]
+    hz = q["hz"]
+    if hz == -1: hz = 0.5 - leg            # sitting: hips at seat height
+    elif hz == -2: hz = 0.5 - leg          # kneeling
+    elif hz == -3: hz = 0.13 - leg         # lying
+    elif hz == -4: hz = 0.42 - leg         # crawling
+    o.location = pos; o.rotation_euler = (0, 0, yaw(f) + q["yo"])
+    o.keyframe_insert("location", frame=F(t)); o.keyframe_insert("rotation_euler", frame=F(t))
+    hip = OB[n + "_hip"]; hip.location = (0, 0, leg + hz); hip.rotation_euler = (q["hx"], q["hy"], 0)
+    sp = OB[n + "_spine"]; sp.rotation_euler = (q["spx"], q["sp"], 0)
+    nk = OB[n + "_neck"]; nk.rotation_euler = (0, q["nk"], 0)
+    OB[n + "_armL"].rotation_euler = (q["aLx"], q["aL"], 0); OB[n + "_armR"].rotation_euler = (q["aRx"], q["aR"], 0)
+    OB[n + "_legL"].rotation_euler = (0, q["lL"], 0); OB[n + "_legR"].rotation_euler = (0, q["lR"], 0)
+    hip.keyframe_insert("location", frame=F(t))
+    for j in JOINTS:
+        OB[f"{n}_{j}"].keyframe_insert("rotation_euler", frame=F(t))
+
+
+def walk(n, t0, t1, step=0.55, arms=True):
+    """Leg and arm swing between two actor keys (the keys at t0 and t1 set where he starts and stops)."""
+    k = 0; t = t0 + step / 2
+    while t < t1 - step / 3:
+        s = 1 if k % 2 else -1
+        OB[n + "_legL"].rotation_euler = (0, s * rad(24), 0); OB[n + "_legR"].rotation_euler = (0, -s * rad(24), 0)
+        OB[n + "_legL"].keyframe_insert("rotation_euler", frame=F(t)); OB[n + "_legR"].keyframe_insert("rotation_euler", frame=F(t))
+        if arms:
+            OB[n + "_armL"].rotation_euler = (0.08, -s * rad(18), 0); OB[n + "_armR"].rotation_euler = (-0.08, s * rad(18), 0)
+            OB[n + "_armL"].keyframe_insert("rotation_euler", frame=F(t)); OB[n + "_armR"].keyframe_insert("rotation_euler", frame=F(t))
+        t += step; k += 1
+
+
+def path_actor(n, t0, t1, fn, f_fn, p):
+    """Actor carried along a physical path: fn(dt) gives the feet position, f_fn(dt) the facing."""
+    for t in frange(t0, t1, 2 / FPS):
+        A(n, t, fn(t - t0), f_fn(t - t0), p)
+
+
+# ---------- props, visibility, holding ----------
+def P(name, t, pos, rot=None):
+    o = OB[name]; o.location = pos; o.keyframe_insert("location", frame=F(t))
+    if rot is not None:
+        o.rotation_euler = rot; o.keyframe_insert("rotation_euler", frame=F(t))
+
+
+def V(name, t, on):
+    o = OB[name]
+    for x in [o] + list(o.children_recursive):
+        x.hide_render = not on; x.keyframe_insert("hide_render", frame=F(t))
+
+
+def hold(prop, n, t0, t1, side="R"):
+    """A copy of the prop rides in the actor's hand from t0 to t1; the free prop is hidden meanwhile."""
+    src = OB[prop]; c = src.copy(); c.data = src.data; c.animation_data_clear(); S.collection.objects.link(c)
+    c.name = f"{prop}_in_{n}"; c.parent = OB[f"{n}_arm{side}"]; c.location = (0, 0, -HGT[n] * 0.4); c.rotation_euler = (0, 0, 0)
+    V(c.name, 0, False); V(c.name, t0, True); V(c.name, t1, False)
+    V(prop, t0, False); V(prop, t1, True)
+
+
+def flash(t, pos, size=0.18):
+    o = OB["muzzle"]; o.scale = (size, size, size); P("muzzle", t - 0.05, pos); V("muzzle", t - 0.05, False); V("muzzle", t, True); V("muzzle", t + 2 / FPS, False)
+
+
+# ---------- physics ----------
+G = 9.81
+
+
+def rise(o, t0, p0, ztop, vt=0.9, tau=1.2, drift=(0, 0), spin=(0.6, 0.4, 1.2), until=None):
+    """Something buoyant let go under water: it accelerates to a terminal speed, tumbling, and stops at the surface,
+    where it bobs with a decaying oscillation. Keyed every frame."""
+    p0 = Vector(p0); t_end = until or t0 + 60; reached = None
+    for t in frange(t0, t_end):
+        dt = t - t0
+        if reached is None:
+            z = p0.z + vt * (dt - tau * (1 - math.exp(-dt / tau)))
+            if z >= ztop: reached = dt; z = ztop
+            x = p0.x + drift[0] * dt; y = p0.y + drift[1] * dt
+            rot = (spin[0] * dt * 0.3, spin[1] * dt * 0.3, spin[2] * dt * 0.3)
+            last = (x, y, rot)
+        else:
+            ds = dt - reached; x, y, rot = last
+            z = ztop + 0.12 * math.exp(-ds / 1.6) * math.sin(2 * math.pi * ds / 1.5) + 0.03 * math.sin(2 * math.pi * ds / 4.1)
+        o.location = (x, y, z); o.keyframe_insert("location", frame=F(t))
+        o.rotation_euler = rot; o.keyframe_insert("rotation_euler", frame=F(t))
+        if until is None and reached is not None and dt - reached > 8: break
+    return t0 + (reached or 0)
+
+
+def float_at(o, t0, t1, p, amp=0.04, period=3.7, drift=(0, 0)):
+    for t in frange(t0, t1, 2 / FPS):
+        dt = t - t0
+        o.location = (p[0] + drift[0] * dt, p[1] + drift[1] * dt, p[2] + amp * math.sin(2 * math.pi * dt / period))
+        o.keyframe_insert("location", frame=F(t))
+
+
+def ballistic(o, t0, p0, v0, z_water=0.0, sink=0.9, tau=0.35, spin=(0, 0, 0), t_max=4, rest=None):
+    """A thrown or falling body: a parabola in air; in the water it brakes hard and settles at a depth."""
+    p0, v0 = Vector(p0), Vector(v0); hit = None
+    for t in frange(t0, t0 + t_max):
+        dt = t - t0
+        if hit is None:
+            p = p0 + v0 * dt + Vector((0, 0, -0.5 * G * dt * dt))
+            if p.z <= z_water: hit = (dt, p.copy(), v0 + Vector((0, 0, -G * dt)))
+        if hit is not None:
+            ds = dt - hit[0]; hp, hv = hit[1], hit[2]
+            k = 1 - math.exp(-ds / tau)
+            settle = rest if rest is not None else z_water - sink
+            p = Vector((hp.x + hv.x * tau * k, hp.y + hv.y * tau * k, hp.z + (settle - hp.z) * k))
+        o.location = p; o.keyframe_insert("location", frame=F(t))
+        o.rotation_euler = (spin[0] * dt, spin[1] * dt, spin[2] * dt); o.keyframe_insert("rotation_euler", frame=F(t))
+    return hit[0] + t0 if hit else None
+
+
+def flutter(o, t0, p0, v0, z_water=0.012, t_max=12, seed=0):
+    """A bill in the air: drag brings it to a slow terminal fall; it sways and turns, lands and floats."""
+    rnd = random.Random(seed); ph = rnd.uniform(0, 6); p = Vector(p0); v = Vector(v0); landed = None
+    for t in frange(t0, t0 + t_max):
+        dt = t - t0
+        if landed is None:
+            v.x *= math.exp(-1 / FPS / 0.5); v.y *= math.exp(-1 / FPS / 0.5)
+            v.z += (-0.7 - v.z) * (1 - math.exp(-1 / FPS / 0.25))
+            p += v / FPS + Vector((0.35 * math.cos(3 * dt + ph), 0.35 * math.sin(2.3 * dt + ph), 0)) / FPS
+            if p.z <= z_water: landed = dt; p.z = z_water
+            rot = (0.9 * math.sin(4 * dt + ph), 0.7 * math.cos(3.3 * dt + ph), dt * 2 + ph)
+        else:
+            ds = dt - landed; p.z = z_water + 0.02 * math.sin(2 * math.pi * ds / 3.7); rot = (0, 0, rot[2])
+        o.location = p; o.keyframe_insert("location", frame=F(t)); o.rotation_euler = rot; o.keyframe_insert("rotation_euler", frame=F(t))
+
+
+def puff(o, t0, p0, vel, grow=(0.2, 1.6), life=3.0, col=None):
+    """Smoke or sand: drifts and spreads, slows, and thins out (object alpha), then disappears."""
+    V(o.name, 0, False); V(o.name, t0, True); V(o.name, t0 + life, False)
+    if col: o.color = (*col, 1)
+    for t in frange(t0, t0 + life, 2 / FPS):
+        dt = t - t0; k = 1 - math.exp(-dt / (life * 0.35))
+        o.location = Vector(p0) + Vector(vel) * life * 0.35 * k
+        s = grow[0] + (grow[1] - grow[0]) * k; o.scale = (s, s, s * 0.8)
+        o.color[3] = max(0.0, 0.85 * (1 - dt / life)); o.keyframe_insert("color", frame=F(t))
+        o.keyframe_insert("location", frame=F(t)); o.keyframe_insert("scale", frame=F(t))
+
+
+def new_puff(name, rgb):
+    import bmesh
+    me = D.meshes.new(name); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.5); bm.to_mesh(me); bm.free()
+    o = OB.new(name, me); D.collections["PROPS"].objects.link(o)
+    m = D.materials.get("puff_" + name[:4])
+    if m is None:
+        m = D.materials.new("puff_" + name[:4]); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial"); oi = nt.nodes.new("ShaderNodeObjectInfo")
+        bs = nt.nodes.new("ShaderNodeBsdfPrincipled"); bs.inputs["Base Color"].default_value = (*rgb, 1); bs.inputs["Roughness"].default_value = 1
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(oi.outputs["Alpha"], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(bs.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs[0]); m.surface_render_method = "BLENDED"
+    o.data.materials.append(m); return o
+
+
+# ---------- light and water by time of day; fog when the active camera is under water ----------
+ENV = {  # sun energy, sun color, sun elevation, sun azimuth, world color, world strength, fog color, helm lamp
+    "day": (3.4, (1, 0.97, 0.9), 62, -30, (0.45, 0.62, 0.85), 0.55, (0.06, 0.34, 0.36), 0),
+    "afternoon": (3.0, (1, 0.88, 0.7), 38, -60, (0.55, 0.6, 0.7), 0.5, (0.05, 0.3, 0.32), 0),
+    "red": (2.2, (1, 0.5, 0.3), 9, -95, (0.7, 0.42, 0.32), 0.4, (0.02, 0.1, 0.12), 0),
+    "dusk": (0.6, (1, 0.45, 0.3), 2, -100, (0.22, 0.24, 0.38), 0.35, (0.01, 0.05, 0.07), 6),
+    "night": (0.9, (0.6, 0.7, 1), 30, 60, (0.03, 0.045, 0.09), 1.0, (0.0, 0.01, 0.015), 14),
+    "salon": (1.2, (1, 0.9, 0.75), 40, -40, (0.55, 0.5, 0.45), 0.9, (0.06, 0.34, 0.36), 0),
+}
+ENVKEYS = []
+
+
+def env(t, name):
+    ENVKEYS.append((t, name))
+
+
+def lerp(a, b, k):
+    if isinstance(a, (int, float)): return a + (b - a) * k
+    return tuple(x + (y - x) * k for x, y in zip(a, b))
+
+
+def active_cam(frame):
+    c = SETUPS[0][1]
+    for t, cc in SETUPS:
+        if F(t) <= frame: c = cc
+    return c
+
+
+def apply_env(scene, *_):
+    fr = scene.frame_current; t = (fr - 1) / FPS
+    ks = sorted(ENVKEYS); a = [k for k in ks if k[0] <= t] or ks[:1]; b = [k for k in ks if k[0] > t] or ks[-1:]
+    a, b = a[-1], b[0]; k = 0 if b[0] == a[0] else (t - a[0]) / (b[0] - a[0])
+    e = [lerp(x, y, k) for x, y in zip(ENV[a[1]], ENV[b[1]])]
+    sun = OB["SUN"]; sun.data.energy = e[0]; sun.data.color = e[1]
+    sun.rotation_euler = (rad(90 - e[2]), 0, rad(e[3]))
+    bg = scene.world.node_tree.nodes["Background"]; bg.inputs[0].default_value = (*e[4], 1); bg.inputs[1].default_value = e[5]
+    OB["HELM_LAMP"].data.energy = e[7]
+    c = active_cam(fr)
+    acts = c.animation_data.action.fcurves
+    pos = Vector([acts.find("location", index=i).evaluate(fr) for i in range(3)])
+    if c.parent is None:  # boat-mounted: bring the mount into the frame of the rocking sea
+        sf = OB["SWELL"].animation_data.action.fcurves
+        sl = Vector([sf.find("location", index=i).evaluate(fr) for i in range(3)])
+        sr = Euler([sf.find("rotation_euler", index=i).evaluate(fr) for i in range(3)])
+        pos = (Matrix.Translation(sl) @ sr.to_matrix().to_4x4()).inverted() @ pos
+    z = pos.z
+    g = D.node_groups["UWFOG"].nodes
+    g["under"].outputs[0].default_value = 1.0 if z < -0.04 else 0.0
+    g["fogcolor"].outputs[0].default_value = (*e[6], 1)
+
+
+def swell(dur, roll=1.1, pitch=0.45, heave=0.035):
+    sw = OB["SWELL"]
+    for t in frange(0, dur, 0.25):
+        sw.rotation_euler = (rad(roll) * math.sin(2 * math.pi * t / 6.4) + rad(0.3) * math.sin(2 * math.pi * t / 2.9 + 1),
+                             rad(pitch) * math.sin(2 * math.pi * t / 4.7 + 0.7), 0)
+        sw.location = (0, 0, heave * math.sin(2 * math.pi * t / 5.3 + 2.1))
+        sw.keyframe_insert("rotation_euler", frame=F(t)); sw.keyframe_insert("location", frame=F(t))
+
+
+def setup(dur, sets):
+    S.frame_start, S.frame_end = 1, int(dur * FPS)
+    for n in ("BOAT", "SEA", "UNDERWATER", "SALON", "FAR"):
+        D.collections[n].hide_render = n not in sets
+    for o in D.collections["PROPS"].objects:
+        V(o.name, 0, False)
+    for n in (R, T, B):
+        V(n, 0, False)
+    for n in ("sea", "under_volume"):  # the water surface must not shade everything below it
+        OB[n].visible_shadow = False
+    g = D.node_groups["UWFOG"].nodes; g["vis"].outputs[0].default_value = 16.0
+    swell(dur)
+
+
+def cast(*names):
+    for n in names: V(n, 0, True)
+
+
+def props(*names):
+    for n in names: V(n, 0, True)
+
+
+SHOTS = {}
+
+
+def shot(f):
+    SHOTS[f.__name__.upper()] = f; return f
+
+
+# =====================================================================================
+@shot
+def sh010():  # The drop. A: tripod on the sand. B: water-level camera far off the stern.
+    setup(40, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
+    sx, sy, sz = 8.5, 5.0, -12.2
+    cast(R, T, B); props("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2", "knife")
+    for o in ("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2"):
+        OB[o].parent = OB["SWELL"]
+    P("cinder_block", 0, (sx, sy, sz + 0.1)); P("tracker", 0, (sx + 0.55, sy - 0.25, sz + 0.03))
+    P("strobe", 0, (sx + 0.45, sy - 0.5, sz + 0.04)); V("strobe", 0, False)
+    t = 0.6
+    while t < 40: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
+    stack = [(sx - 0.05, sy, sz + 0.45), (sx + 0.05, sy + 0.05, sz + 0.95), (sx, sy - 0.04, sz + 1.45)]
+    for i, p in enumerate(stack): P(f"bale{i}", 0, p, (0, 0, 0.15 * i))
+    # the diver cuts the lashing; the bales tear loose and climb
+    A(B, 0, (sx - 2.6, sy - 2.4, sz + 1.2), (0.6, 0.8), "swim"); A(B, 6, (sx - 0.75, sy - 0.85, sz + 0.5), (0.6, 0.8), "swim")
+    hold("knife", B, 6, 40)
+    for k, tt in enumerate((7, 8, 9, 10, 11, 12)):
+        A(B, tt, (sx - 0.75, sy - 0.85, sz + 0.5 + 0.05 * (k % 2)), (0.6, 0.8 - 0.1 * (k % 2)), "swim")
+    A(B, 14, (sx - 1.6, sy - 1.4, sz + 0.8), (-0.6, -0.8), "swim"); A(B, 40, (sx - 3.5, sy - 3.0, sz + 4.0), (-0.6, -0.8), "swim")
+    tops = []
+    for i, (t0, dr) in enumerate([(12.3, (-0.04, -0.06)), (12.8, (-0.07, -0.03)), (13.4, (-0.05, -0.05))]):
+        tops.append(rise(OB[f"bale{i}"], t0, stack[i], -0.18, vt=0.95, drift=dr, spin=(0.5 + 0.2 * i, 0.3, 0.8 - 0.3 * i), until=40))
+    for i in range(6):
+        pz = new_puff(f"sand{i}", (0.75, 0.72, 0.6)); pz.parent = OB["SWELL"]
+        puff(pz, 12.2 + 0.25 * i, (sx + random.uniform(-0.5, 0.5), sy + random.uniform(-0.5, 0.5), sz + 0.2),
+             (random.uniform(-0.6, 0.6), random.uniform(-0.6, 0.6), 0.25), grow=(0.3, 2.2), life=5)
+    ca = camera("SH010_A", 0, "SWELL")
+    C(ca, 0, (sx + 4.8, sy - 3.6, sz + 0.7), (sx + 0.2, sy - 0.2, sz + 0.5), 32)
+    C(ca, 12, (sx + 4.8, sy - 3.6, sz + 0.7), (sx, sy, sz + 1.0), 32)
+    C(ca, 26, (sx + 4.8, sy - 3.6, sz + 0.7), (sx - 0.4, sy - 0.6, sz + 9.0), 28)
+    C(ca, 28, (sx + 4.8, sy - 3.6, sz + 0.7), (sx - 0.4, sy - 0.6, sz + 9.6), 28)
+    # B: from the surface, far off the stern quarter, low on the water; the men haul the bales aboard
+    A(T, 0, (6.9, 1.7, PL), (-0.2, -1), "kneel"); A(R, 0, (5.6, 1.6, CK), (1, 0.2))
+    for i, (tt, dst) in enumerate([(30.0, (5.2, 1.2)), (32.5, (5.4, 0.4)), (35.0, (4.7, 0.9))]):
+        o = OB[f"bale{i}"]; ts = tt - 1.6
+        A(T, ts, (6.9, 1.7, PL), (0.6, 0.6), "kneel_reach"); A(T, tt - 0.4, (6.85, 1.75, PL), (0.6, 0.6), "kneel")
+        P(f"bale{i}", tt - 0.9, (7.7, 2.4 - 0.4 * i, -0.15)); P(f"bale{i}", tt - 0.2, (7.0, 1.8, 0.55), (0.2, 0.1, 2.0))
+        P(f"bale{i}", tt + 0.6, (6.0, 1.6, 1.05)); P(f"bale{i}", tt + 1.2, (dst[0], dst[1], CK + 0.25), (0, 0, 2.2 + i))
+        A(R, tt + 0.1, (5.9, 1.65, CK), (1, 0.3), "reach_down"); A(R, tt + 1.3, (5.5, 1.4, CK), (0.6, -0.8))
+    cb = camera("SH010_B", 28, "SWELL")
+    C(cb, 28, (24, 11.5, 0.22), (6.8, 2.0, 0.9), 42)
+    C(cb, 33, (24, 11.5, 0.22), (6.8, 2.0, 0.9), 42)
+    C(cb, 40, (24, 11.5, 0.22), (3.0, 0.5, 1.6), 30)
+
+
+@shot
+def sh020():  # Wreck divers. Bolted to the wheelhouse's starboard flank at upper-deck height: Ray at the aft rail at right,
+    # the cockpit below at left (the radio frame). Starts on his face, drifts past his shoulder down to the deck, comes back closer.
+    setup(37, {"BOAT", "SEA"}); env(0, "day")
+    cast(R, T, B); props("bale0", "stain")
+    rp = (2.45, -1.75, FB)
+    A(R, 0, rp, (0.2, 1), "mic"); A(R, 10, rp, (0.1, 1), "mic"); A(R, 14, rp, (0.35, 1), "mic"); A(R, 19, rp, (0.2, 1), "mic")
+    A(R, 22, rp, (1, 0.8), "look_down"); A(R, 30, rp, (1, 0.85), "look_down")
+    A(R, 31.5, rp, (-0.5, 1)); A(R, 35, (1.6, 0.9, FB), (-0.6, 0.8)); walk(R, 31.5, 35)
+    A(R, 36, (1.6, 0.95, FB), (-1, 0.1), "reach_up"); A(R, 37, (1.6, 0.95, FB), (-1, 0.1), "reach_up")
+    # Brandt on the platform hands the bales up; Teddy hauls one over the transom and drops it; it splits
+    A(B, 0, (6.8, -0.6, PL), (-1, 0)); A(B, 15, (6.8, -0.6, PL), (-1, 0.3), "reach_down"); A(B, 18, (6.8, -0.6, PL), (-1, 0)); A(B, 37, (6.8, -0.6, PL), (-1, 0.2))
+    A(T, 0, (5.0, -0.2, CK), (1, 0)); A(T, 15, (5.0, -0.2, CK), (1, 0)); A(T, 17, (5.85, -0.4, CK), (1, 0), "reach_down"); walk(T, 15, 16.6)
+    hold("bale0", T, 17, 20.4)
+    A(T, 19, (5.6, -0.2, CK), (-1, 0.5)); A(T, 20.4, (5.45, 0.1, CK), (-1, 0.5), "reach_down")
+    A(T, 24, (5.7, -0.5, CK), (-0.6, 0.6), "look_up"); A(T, 30, (5.7, -0.5, CK), (-0.6, 0.6), "look_up"); A(T, 33, (5.9, -0.5, CK), (1, 0)); A(T, 37, (5.9, -0.5, CK), (1, 0), "reach_down")
+    P("bale0", 0, (6.6, -0.5, -0.1))
+    ballistic(OB["bale0"], 20.4, (5.0, 0.35, CK + 0.7), (-0.3, 0.1, 0), z_water=CK + 0.25, sink=0, tau=0.06, rest=CK + 0.25, t_max=1.5)
+    P("stain", 0, (4.95, 0.4, CK + 0.01)); OB["stain"].scale = (0.05, 0.05, 1); OB["stain"].keyframe_insert("scale", frame=F(20.6))
+    for tt, sc in ((22, 0.5), (25, 0.8), (30, 0.95), (37, 1.0)):
+        OB["stain"].scale = (1.8 * sc, 1.4 * sc, 1); OB["stain"].keyframe_insert("scale", frame=F(tt))
+    V("stain", 0, False); V("stain", 20.6, True)
+    c = camera("SH020_A", 0)
+    M = (1.5, 1.95, FB + 1.75)
+    C(c, 0, M, (2.45, -1.75, FB + 1.55), 45)
+    C(c, 14, M, (2.45, -1.75, FB + 1.5), 45)
+    C(c, 19, M, (5.0, 0.1, 1.3), 30)
+    C(c, 29, M, (5.0, 0.2, 1.2), 30)
+    C(c, 33, M, (2.2, -0.6, FB + 1.5), 34)
+    C(c, 37, M, (1.6, 0.95, FB + 1.55), 34)
+
+
+@shot
+def sh030():
+    OB["SALON_LAMP"].data.energy = 55  # The plan. Locked in the salon's aft corner by the door: Brandt left at the table, Teddy right under the porthole
+    # (the cabin frame). Tilts down from the ceiling; Teddy comes to the lens and calls up.
+    setup(62, {"SALON"}); env(0, "salon")
+    cast(T, B); props("pistol", "envelope", "towel")
+    A(B, 0, (0.45, -1.05, SAL), (0.75, 0.65)); A(B, 30, (0.45, -1.05, SAL), (0.75, 0.6)); A(B, 34, (0.45, -1.05, SAL), (0.8, 0.5), "aim")
+    A(B, 36, (0.45, -1.05, SAL), (0.75, 0.65)); A(B, 50, (0.45, -1.05, SAL), (0.75, 0.65)); A(B, 52, (0.45, -1.05, SAL), (0.6, 0.6), "look_up")
+    A(B, 62, (0.45, -1.05, SAL), (0.6, 0.6), "look_up")
+    hold("pistol", B, 0, 62); hold("towel", B, 0, 30, "L")
+    P("towel", 0, (1.15, -0.8, 1.31)); P("envelope", 0, (1.35, -0.95, 1.31))
+    A(T, 0, (0.6, 1.55, SAL), (0.2, 1), "look_up"); A(T, 8, (0.6, 1.55, SAL), (0.5, 0.6), "hand_hip"); A(T, 20, (0.6, 1.55, SAL), (0.3, -1), "hand_hip")
+    A(T, 22, (0.5, 1.4, SAL), (-0.3, -1)); A(T, 26, (0.15, -0.35, SAL), (0.6, -0.4)); walk(T, 22, 26)
+    A(T, 36, (0.15, -0.35, SAL), (0.7, -0.5), "look_down"); A(T, 44, (0.15, -0.35, SAL), (0.8, -0.4), "look_down")
+    A(T, 48, (0.15, -0.35, SAL), (1, -0.3)); A(T, 51, (0.15, -0.35, SAL), (1, -0.2), "look_up")
+    A(T, 54, (0.2, -0.3, SAL), (1, -0.1)); A(T, 58, (2.0, -0.3, SAL), (0.6, -0.6)); walk(T, 54, 58)
+    A(T, 60, (2.0, -0.3, SAL), (0.6, -0.5), "look_up"); A(T, 62, (2.0, -0.3, SAL), (0.6, -0.45), "look_up")
+    c = camera("SH030_A", 0)
+    M = (2.45, -0.6, 1.65)
+    C(c, 0, M, (-0.4, 0.35, 2.45), 26)
+    C(c, 4, M, (-0.4, 0.35, 2.45), 26)
+    C(c, 12, M, (-0.4, 0.35, 1.5), 26)
+    C(c, 50, M, (-0.2, 0.2, 1.5), 26)
+    C(c, 55, M, (0.8, 0.0, 1.7), 28)
+    C(c, 62, M, (2.0, -0.3, 2.15), 32)
+
+
+@shot
+def sh040():  # The count. A: bolted on the bow, looking aft. B: a diver's camera under the starboard side.
+    setup(92, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
+    cast(R, T, B); props("keys_float", "envelope", "pistol")
+    # Ray at the helm behind the front windows, keys into the pocket; out the back door, down the ladder, along the
+    # starboard side deck to the bow (frame left), into the count
+    A(R, 0, (-0.6, -0.35, FB), (-1, 0)); A(R, 4, (-0.6, -0.35, FB), (-1, 0), "reach_down"); A(R, 6.5, (-0.6, -0.35, FB), (-1, 0.2))
+    hold("keys_float", R, 0, 7); V("keys_float", 7, False)
+    A(R, 8, (-0.5, -0.2, FB), (1, 0.5)); A(R, 11, (1.1, 1.05, FB), (1, 0)); walk(R, 8, 11)
+    A(R, 12, (2.45, 1.38, FB), (1, 0)); A(R, 13, (3.1, 1.38, FB - 0.3), (-1, 0), "climb")
+    A(R, 15, (3.15, 1.38, 1.4), (-1, 0), "climb2"); A(R, 16.5, (3.15, 1.38, CK), (-1, 0), "climb")
+    A(R, 17.5, (3.2, 1.95, CK + 0.3), (-1, 0.2)); A(R, 18.5, (2.4, 2.15, SD - 0.12), (-1, 0))
+    A(R, 23, (-2.6, 2.1, SD + 0.05), (-1, -0.1)); walk(R, 18.5, 23)
+    A(R, 25, (-4.35, 1.05, FD), (-1, -0.9)); walk(R, 23, 25)
+    A(R, 26, (-4.35, 1.05, FD), (-1, -1.1)); hold("envelope", R, 26, 66.2)
+    A(R, 27, (-4.35, 1.05, FD), (-1, -1.1), "count")
+    for k, tt in enumerate(range(28, 56, 2)):
+        A(R, tt, (-4.35, 1.05, FD), (-1, -1.1 + 0.08 * (k % 2)), "count")
+    A(R, 57, (-4.35, 1.05, FD), (-1, -0.8), "count"); A(R, 59, (-4.35, 1.05, FD), (-1, -0.3), "count")
+    A(R, 60.3, (-4.3, 1.1, FD), (1, 0.4), "swing"); A(R, 61, (-4.25, 1.15, FD), (1, 0.6), "hit")
+    A(R, 63.5, (-4.1, 1.7, FD - 0.1), (0.5, 1), "hit"); A(R, 65.2, (-4.0, 2.1, FD - 0.2), (0.2, 1), "fall")
+    # over the rail: a fall, then the water brakes him
+    path_actor(R, 65.3, 67.0, lambda d: Vector((-4.0, 2.1 + 1.4 * d, FD - 0.2 + 1.2 * d - 0.5 * G * d * d)) if FD - 0.2 + 1.2 * d - 0.5 * G * d * d > -0.6
+               else Vector((-4.0, 2.1 + 1.4 * d, -0.6)), lambda d: (0.2, 1), "fall")
+    # Teddy waits at the bow on the port side (frame right), steps out of the line at the count's end
+    A(T, 0, (-5.2, -1.15, FD), (1, 0.5)); A(T, 20, (-5.2, -1.15, FD), (1, 0.6)); A(T, 24, (-5.0, -0.7, FD), (0.5, 1)); walk(T, 21, 24); A(T, 26, (-5.0, -0.7, FD), (0.6, 1.2))
+    A(T, 55, (-5.0, -0.7, FD), (0.6, 1.2)); A(T, 57.5, (-5.6, -1.2, FD - 0.2), (1, 1)); walk(T, 55.3, 57.5)
+    A(T, 66, (-5.6, -1.2, FD - 0.2), (0.6, 1.4)); A(T, 92, (-5.5, -1.1, FD - 0.2), (0.4, 1.5))
+    # Brandt: out of the wheelhouse door, down the ladder unseen, along the starboard side deck behind Ray
+    A(B, 0, (-0.3, 0.5, FB), (1, 0)); A(B, 28, (-0.3, 0.5, FB), (1, 0)); hold("pistol", B, 30, 92)
+    A(B, 33, (-1.0, 2.15, SD + 0.02), (-1, 0)); A(B, 46, (-2.2, 2.1, SD + 0.05), (-1, -0.1)); walk(B, 33, 46, 0.7)
+    A(B, 54, (-3.3, 1.75, SD + 0.15), (-1, -0.4)); walk(B, 46, 54, 0.7)
+    A(B, 59, (-3.35, 1.7, SD + 0.15), (-1, -0.5)); A(B, 60.6, (-3.4, 1.6, SD + 0.15), (-1, -0.5), "aim")
+    A(B, 63, (-3.5, 1.7, SD + 0.15), (-0.6, 0.6), "aim"); A(B, 66, (-3.9, 2.0, SD + 0.15), (0, 1), "aim")
+    A(B, 70, (-3.95, 2.1, SD + 0.2), (0, 1), "aim"); A(B, 92, (-3.9, 2.0, SD + 0.2), (0.4, 1), "aim")
+    flash(61.0, (-3.75, 1.2, FD + 1.2)); flash(75.0, (-3.95, 2.8, SD + 1.35))
+    for i in range(12):
+        n = f"bill{i}"; V(n, 0, False); V(n, 65.4, True)
+        flutter(OB[n], 65.4, (-4.0, 2.4, FD + 1.0), (random.uniform(-1.2, 1.2), random.uniform(0.6, 2.2), random.uniform(0.6, 2.0)), t_max=26.6, seed=i)
+    ca = camera("SH040_A", 0)
+    BOW = (-7.45, 0.0, 2.45)
+    C(ca, 0, BOW, (-0.9, -0.2, 4.1), 55)
+    C(ca, 7, BOW, (-0.9, -0.2, 4.1), 55)
+    C(ca, 12, BOW, (-1.5, 0.9, 3.4), 30)
+    C(ca, 24, BOW, (-3.2, 0.6, 3.0), 28)
+    C(ca, 40, BOW, (-4.2, 0.4, 2.9), 28)
+    C(ca, 56, BOW, (-4.3, 0.9, 3.15), 45)
+    C(ca, 60, BOW, (-4.2, 1.0, 3.15), 45)
+    C(ca, 62.5, BOW, (-3.9, 1.5, 2.7), 26)
+    C(ca, 67, BOW, (-3.9, 2.4, 1.7), 26)
+    # B: under the starboard side; he plunges in, the bills float above, Brandt at the rail, the second shot, the keel
+    rd = Vector((-4.0, 3.5, -0.6))
+    path_actor(R, 67.0, 70.0, lambda d: rd + Vector((0, 0.1 * d, -0.9 * (1 - math.exp(-d / 0.6)))), lambda d: (0.2, 1), "drown")
+    A(R, 74, (-4.0, 3.65, -1.7), (0.1, 1), "drown"); A(R, 76, (-4.05, 3.6, -1.75), (0.1, 1), "drown")
+    A(R, 80, (-4.0, 3.4, -1.9), (0.3, -1), "swim"); A(R, 86, (-3.6, 2.2, -2.0), (0.3, -1), "swim"); A(R, 92, (-3.2, 0.9, -1.6), (0.3, -1), "swim")
+    V("bullet_trail", 0, False)
+    for tt, dz in [(75.0, 0.0), (75.2, -0.7), (75.5, -0.95), (76.0, -1.02)]:
+        P("bullet_trail", tt, (-3.98, 3.6, dz - 0.05))
+    V("bullet_trail", 75.0, True); V("bullet_trail", 77.0, False); OB["bullet_trail"].scale = (1, 1, 0.12)
+    for i in range(5):
+        pz = new_puff(f"bub{i}", (0.85, 0.95, 1.0))
+        puff(pz, 67.0 + 0.15 * i, (-4.0, 3.5 + 0.1 * i, -0.5), (0.05, 0.05, 0.6), grow=(0.15, 0.6), life=2.5)
+    cb = camera("SH040_B", 67, "SWELL")
+    C(cb, 67, (-4.6, 6.2, -2.9), (-4.0, 3.3, -0.3), 24)
+    C(cb, 72, (-4.6, 6.2, -2.9), (-4.0, 3.2, -0.6), 24)
+    C(cb, 82, (-4.6, 6.2, -2.9), (-3.8, 2.6, -1.2), 24)
+    C(cb, 92, (-4.6, 6.2, -2.9), (-3.3, 1.2, -1.2), 24)
+
+
+@shot
+def sh050():  # The keys came up. A: at the waterline off the starboard quarter. B: under the stern, the ladder.
+    setup(112, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
+    cast(R, T, B); props("keys_float", "pistol", "store_tag")
+    swell(112, roll=0.4, pitch=0.15, heave=0.012)  # a calm hour; the gap is a hand high
+    rp = (6.8, 0.42, -1.68)
+    for tt in range(0, 61, 4):
+        A(R, tt, (rp[0], rp[1], rp[2] + 0.015 * math.sin(tt)), (-0.5, -0.85), "cling")
+    A(R, 46, rp, (-0.5, -0.85), "cling"); A(R, 49.5, rp, (-0.3, -0.9), "cling")
+    OB["keys_float"].scale = (0.3, 0.1, 0.15)
+    P("keys_float", 0, (6.95, 0.5, -0.45)); P("keys_float", 3, (6.97, 0.52, -0.3)); P("keys_float", 4.2, (6.95, 0.5, -0.45))
+    P("keys_float", 50, (6.95, 0.5, -0.45))
+    rise(OB["keys_float"], 50.3, (6.95, 0.5, -0.45), 0.0, vt=0.5, tau=0.3, drift=(0.05, 0.0), spin=(0, 0, 0.5), until=51.6)
+    for t in frange(51.6, 112, 2 / FPS):
+        d = t - 51.6; OB["keys_float"].location = (7.0 + 0.7 * (1 - math.exp(-d / 2.5)), 0.5 + 0.3 * (1 - math.exp(-d / 2.5)), 0.02 * math.sin(2 * math.pi * d / 3.7))
+        OB["keys_float"].keyframe_insert("location", frame=F(t))
+    # Brandt: on the upper deck, then down to the platform, into the water; his bubbles go away and come back
+    A(B, 0, (2.1, -0.6, FB), (1, 0)); A(B, 12, (2.1, -0.6, FB), (1, 0.3)); A(B, 20, (2.4, -1.2, FB), (1, 0.6))
+    A(B, 26, (4.8, -1.1, CK), (1, 0)); A(B, 32, (6.7, -1.2, PL), (1, 0)); walk(B, 26, 32)
+    A(B, 33.5, (7.2, -1.3, PL), (1, 0), "crouch")
+    path_actor(B, 34.0, 36.0, lambda d: Vector((7.4 + 1.2 * d, -1.3, PL + 1.0 * d - 0.5 * G * d * d)) if PL + 1.0 * d - 0.5 * G * d * d > -1.5 else Vector((7.4 + 1.2 * d, -1.3, -1.5)), lambda d: (-1, 0), "swim")
+    route = [(36, (8.6, -1.4)), (40, (6.0, -4.5)), (44, (2.5, -6.0)), (48, (4.5, -4.0)), (52, (7.2, -2.0)), (56, (8.0, -0.5)), (62, (9.0, 1.5))]
+    for tt, (x, y) in route:
+        A(B, tt, (x, y, -3.0), (-1, 0), "swim")
+    for i in range(10):
+        pz = new_puff(f"boil{i}", (0.92, 0.96, 1.0)); pz.parent = OB["SWELL"]
+        tt = 37 + 2.5 * i; seg = [r for r in route if r[0] <= tt][-1][1]
+        puff(pz, tt, (seg[0], seg[1], 0.0), (0, 0, 0), grow=(0.25, 0.9), life=3.5)
+    # Teddy kneels on the platform with the pistol, hand locked on the dive ladder; the reach; the pull
+    A(T, 0, (4.8, 0.6, CK), (1, 0)); A(T, 24, (5.2, 0.6, CK), (1, 0)); A(T, 27, (6.8, 0.95, PL), (1, -0.4)); walk(T, 24, 27)
+    A(T, 28, (6.8, 0.95, PL), (1, -0.4), "kneel"); hold("pistol", T, 0, 52.5)
+    for k, tt in enumerate(range(30, 52, 3)):
+        A(T, tt, (6.8, 0.95, PL), (1, -0.6 + 0.2 * (k % 2)), "kneel_reach")
+    P("pistol", 52.5, (7.0, -1.15, PL + 0.03))
+    A(T, 53, (6.8, 0.9, PL), (1, -0.3), "kneel"); A(T, 55.5, (6.75, 1.15, PL + 0.02), (1, -0.5), "prone_reach")
+    A(T, 61.5, (6.75, 1.15, PL + 0.02), (1, -0.5), "prone_reach"); A(T, 62.3, (6.85, 1.1, PL + 0.02), (1, -0.5), "prone_reach")
+    path_actor(T, 62.6, 64.0, lambda d: Vector((7.3 + 0.4 * d, 0.9, PL - 0.5 * G * d * d)) if PL - 0.5 * G * d * d > -1.4 else Vector((7.3 + 0.4 * d, 0.9, -1.4)), lambda d: (-1, 0), "drown")
+    A(R, 61.8, rp, (-0.3, -0.9), "cling"); A(R, 62.4, (7.0, 0.6, -1.6), (1, 0.4), "reach_up")
+
+    ca = camera("SH050_A", 0, "SWELL")
+    M = (6.35, -0.35, 0.075)
+    C(ca, 0, M, (6.8, 0.42, 0.0), 24)
+    C(ca, 12, M, (6.85, 0.45, 0.02), 24)
+    C(ca, 30, M, (7.6, 0.2, 0.05), 24)
+    C(ca, 44, M, (7.6, 0.2, 0.05), 24)
+    C(ca, 48, M, (6.82, 0.42, 0.0), 35)
+    C(ca, 51, M, (7.3, 0.5, 0.02), 28)
+    C(ca, 56, M, (7.3, 0.7, 0.04), 28)
+    C(ca, 64, M, (7.3, 0.8, 0.0), 28)
+    # B: under water, the struggle; Ray hooks the ladder and pulls them down; face to face; Teddy sinks
+    A(R, 64, (7.4, 0.55, -1.55), (1, 0.2), "tread"); A(T, 64.1, (7.75, 0.6, -1.5), (-1, -0.2), "drown")
+    for k, tt in enumerate(range(65, 76)):
+        A(T, tt, (7.75 + 0.06 * (k % 2), 0.62, -1.45 - 0.05 * (k % 3)), (-1, -0.2 + 0.15 * (k % 2)), "drown" if k % 2 else "tread")
+        A(R, tt + 0.5, (7.42, 0.55 + 0.04 * (k % 2), -1.6), (1, 0.2), "tread")
+    A(R, 77, (7.42, 1.2, -1.8), (1, 0.4), "cling"); A(T, 77, (7.72, 1.0, -1.7), (-1, -0.2), "drown")
+    A(R, 82, (7.45, 1.15, -2.9), (1, 0.2), "cling"); A(T, 82, (7.75, 1.0, -2.8), (-1, -0.2), "drown")
+    for k, tt in enumerate(range(84, 101, 2)):
+        A(T, tt, (7.76, 1.0, -2.8 + 0.03 * (k % 2)), (-1, -0.2), "drown" if k < 6 else "tread")
+        A(R, tt, (7.44, 1.15, -2.9), (1, 0.2), "cling")
+    for t in frange(101, 112, 2 / FPS):
+        d = t - 101; z = -2.8 - 0.55 * (d - 2.0 * (1 - math.exp(-d / 2.0)))
+        A(T, t, (7.76 + 0.08 * d, 1.0 + 0.05 * d, z), (-1, -0.2), "drown")
+    A(R, 104, (7.44, 1.15, -2.6), (1, 0.2), "cling"); A(R, 112, (7.4, 1.1, -1.6), (1, 0.2), "tread")
+    rise(OB["store_tag"], 88.0, (7.6, 1.05, -1.95), -0.02, vt=0.12, tau=0.8, drift=(0, 0.01), spin=(1.5, 0.8, 2.5), until=112)
+    V("store_tag", 0, False); V("store_tag", 88, True)
+    A(B, 100, (8.5, 2.5, -11.9), (-1, -0.5), "swim"); A(B, 108, (8.4, 2.4, -11.8), (-1, -0.5), "swim")
+    A(B, 112, (8.3, 2.3, -10.4), (-0.3, -1), "tread")
+    cb = camera("SH050_B", 64, "SWELL")
+    C(cb, 64, (9.6, 3.4, -2.2), (7.5, 0.8, -1.1), 28)
+    C(cb, 76, (9.6, 3.4, -2.2), (7.5, 0.9, -1.4), 28)
+    C(cb, 84, (9.6, 3.4, -2.2), (7.6, 1.05, -2.5), 34)
+    C(cb, 100, (9.6, 3.4, -2.2), (7.6, 1.05, -2.6), 40)
+    C(cb, 106, (9.6, 3.4, -2.2), (8.0, 1.4, -6.0), 26)
+    C(cb, 112, (9.6, 3.4, -2.2), (8.2, 1.8, -9.0), 24)
+
+
+@shot
+def sh060():  # Two shots. A floating camera at water level off the platform's port end, looking along the teak to the dive ladder.
+    # It never leaves his level; after the second shot it zooms until it holds only his face.
+    setup(60, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
+    cast(R, B); props("pistol", "knife", "keys_float", "hundred")
+    A(R, 0, (7.0, -2.85, -1.45), (0, 1), "tread"); A(R, 2.5, (7.0, -2.5, -1.05), (0, 1), "tread")
+    A(R, 5, (7.0, -2.55, PL - 0.06), (0, 1), "prone_reach"); A(R, 7, (7.0, -2.35, PL), (0, 1), "prone_reach")
+    P("pistol", 0, (7.0, -1.15, PL + 0.03)); hold("pistol", R, 7.2, 60)
+    A(R, 8, (7.0, -2.35, PL), (0.1, 1), "prone_aim"); A(R, 16, (7.0, -2.35, PL), (0.1, 1), "prone_aim")
+    A(R, 18, (7.0, -2.35, PL), (0, 1), "crawl"); A(R, 25, (7.0, -0.7, PL), (0.1, 1), "crawl")
+    A(R, 26.6, (7.0, -0.7, PL), (0.15, 1), "prone_aim"); A(R, 28, (7.0, -0.7, PL), (0.15, 1), "prone_aim")
+    A(R, 30, (7.0, -0.05, PL), (0.15, 1), "prone_reach"); A(R, 36, (7.0, -0.05, PL), (0.15, 1), "prone_reach")
+    A(R, 38, (7.0, -0.4, PL), (-0.5, 0.8), "prone_reach"); A(R, 40, (7.3, -0.75, PL), (-1, 0), "supine"); A(R, 41, (7.3, -0.75, PL), (-1, 0), "supine")
+    for k, tt in enumerate([42, 43, 44, 45, 46, 47, 48, 49, 50]):
+        A(R, tt, (7.3, -0.75, PL + 0.02 * (k % 2)), (-1, 0), "supine_laugh" if k % 2 else "supine")
+    A(R, 52, (7.3, -0.75, PL), (-1, 0), "supine"); A(R, 54, (7.3, -0.75, PL), (-1, 0), "supine_laugh")
+    A(R, 56, (7.3, -0.75, PL), (-1, 0), "supine"); A(R, 58, (7.3, -0.75, PL), (-1, 0), "supine_laugh"); A(R, 60, (7.3, -0.75, PL), (-1, 0), "supine")
+    P("hundred", 0, (6.6, -0.35, PL + 0.01)); V("hundred", 0, True); V("hundred", 54, False)
+    OB["keys_float"].scale = (0.3, 0.1, 0.15)
+    float_at(OB["keys_float"], 0, 56, (7.7, -1.6, 0.02), drift=(0.004, -0.004)); V("keys_float", 57.5, False)
+    A(B, 0, (7.55, 1.42, -3.2), (-1, 0), "swim"); A(B, 7.0, (7.55, 1.42, -2.2), (-1, 0), "cling")
+    A(B, 8.5, (7.55, 1.42, -1.1), (-1, -0.3), "cling"); hold("knife", B, 0, 10.4); A(B, 9.8, (7.55, 1.42, -0.95), (-1, -0.5), "swing")
+    A(B, 10.6, (7.6, 1.45, -1.05), (-1, -0.3), "hang")
+    ballistic(OB["knife"], 10.4, (7.3, 1.2, 0.9), (0.4, -0.2, 0.5), z_water=0.0, sink=3.0, tau=1.5, spin=(4, 2, 1), t_max=5)
+    V("knife", 15, False)
+    A(B, 26, (7.6, 1.45, -1.15), (-1, -0.3), "hang"); A(B, 27.3, (7.6, 1.5, -1.25), (-1, -0.1), "hang")
+    A(B, 35, (7.62, 1.5, -1.3), (-1, -0.1), "hang")
+    path_actor(B, 35.5, 42, lambda d: Vector((7.62 + 0.15 * d, 1.5 + 0.1 * d, -1.3 - 0.45 * (d - 1.2 * (1 - math.exp(-d / 1.2))))), lambda d: (-1, 0), "drown")
+    flash(10.5, (7.05, -1.05, 0.45)); flash(27.0, (7.1, 0.55, 0.45))
+    for i in range(5):
+        pz = new_puff(f"boil{i}", (0.92, 0.96, 1.0)); pz.parent = OB["SWELL"]
+        puff(pz, 5.5 + 0.4 * i, (7.6 + 0.1 * i, 1.4, 0.0), (0, 0, 0), grow=(0.2, 0.8), life=3)
+    c = camera("SH060_A", 0, "SWELL")
+    M = (6.7, -4.7, 0.3)
+    C(c, 0, M, (7.0, -2.7, 0.15), 24)
+    C(c, 6, M, (7.1, -0.6, 0.35), 24)
+    C(c, 28, M, (7.15, 0.2, 0.4), 28)
+    C(c, 38, M, (6.9, -0.6, 0.35), 32)
+    C(c, 46, M, (6.7, -0.7, 0.4), 50)
+    C(c, 60, M, (6.6, -0.75, 0.42), 85)
+
+
+@shot
+def sh070():  # The shadow. High on the upper deck, looking down into the cockpit. The sun moves; the lens holds.
+    setup(35, {"BOAT", "SEA"}); env(0, "day"); env(10, "day"); env(22, "afternoon"); env(35, "afternoon")
+    cast(R)
+    OB["transom_door"].rotation_euler = (0, 0, 0); OB["transom_door"].keyframe_insert("rotation_euler", frame=F(0))
+    OB["transom_door"].rotation_euler = (0, 0, rad(80)); OB["transom_door"].keyframe_insert("rotation_euler", frame=F(1.5))
+    A(R, 0, (7.3, -0.85, PL), (-1, 0), "crawl"); A(R, 4, (5.7, -0.75, CK), (-1, 0.2), "crawl")
+    A(R, 5.5, (5.0, -0.2, CK), (-1, 0.4), "crouch"); A(R, 7, (4.95, -0.1, CK), (-1, 0.5), "reach_up")
+    A(R, 8.2, (4.95, -0.1, CK), (-1, 0.5), "stand")
+    path_actor(R, 8.5, 9.6, lambda d: Vector((4.95 + 0.4 * d, -0.1, CK)), lambda d: (-1, 0.5), "fall")
+    A(R, 9.8, (5.6, 0.1, CK), (-1, 0.5), "supine")
+    for tt in (12, 16, 20, 24, 28):
+        A(R, tt, (5.6, 0.1, CK), (-1, 0.5), "supine")
+    A(R, 29, (5.6, 0.1, CK), (-1, 0.5), "supine_laugh"); A(R, 30, (5.6, 0.1, CK), (-1, 0.5), "supine")
+    A(R, 31.5, (5.6, 0.1, CK), (-1, 0.5), "supine_laugh"); A(R, 33, (5.6, 0.1, CK), (-1, 0.4), "slump"); A(R, 35, (5.6, 0.1, CK), (-1, 0.4), "slump")
+    c = camera("SH070_A", 0)
+    C(c, 0, (2.55, -1.55, FB + 1.5), (5.3, 0.0, CK), 28)
+    C(c, 22, (2.55, -1.55, FB + 1.5), (5.3, 0.0, CK), 28)
+    C(c, 35, (2.55, -1.55, FB + 1.5), (5.5, 0.05, CK + 0.3), 50)
+
+
+@shot
+def sh080():  # The towel. Locked across the table; Ray drags himself in from the door to the couch, then the zoom.
+    setup(47, {"SALON"}); env(0, "salon")
+    cast(R)
+    OB["porthole"].location = (2.25, -1.96, 1.75); OB["PORT_LIGHT"].location = (2.25, -2.6, 2.0)
+    OB["PORT_LIGHT"].rotation_euler = (rad(-70), 0, 0)
+    OB["fridge"].location = (-0.3, -1.65, SAL + 0.7)
+    props("towel", "sandwich0"); V("salon_door", 0, False)
+    A(R, 0, (3.4, -0.85, SAL), (-1, 0), "crawl"); A(R, 5, (0.4, -1.1, SAL), (-1, -0.2), "crawl")
+    A(R, 6.5, (0.25, -1.25, SAL), (-1, -0.4), "crouch"); A(R, 10, (0.25, -1.25, SAL), (-0.3, -1), "crouch")
+    A(R, 12, (1.15, -1.6, SAL), (0, 1), "sit"); A(R, 16, (1.15, -1.6, SAL), (0, 1), "slump")
+    A(R, 19, (1.15, -1.6, SAL), (0, 1), "slump"); A(R, 21, (1.1, -1.65, SAL), (0.3, 1), "slump")
+    A(R, 25, (1.15, -1.6, SAL), (0, 1), "sit"); A(R, 34, (1.15, -1.6, SAL), (0, 1), "slump")
+    A(R, 36, (1.15, -1.6, SAL), (0, 1), "sit"); A(R, 37.5, (1.15, -1.6, SAL), (0, 1), "eat")
+    for k, tt in enumerate(range(39, 48, 2)):
+        A(R, tt, (1.15, -1.6, SAL), (0, 1), "eat" if k % 2 else "sit")
+    P("towel", 0, (1.0, -0.85, SAL + 0.77)); hold("towel", R, 13, 22, "L")
+    P("sandwich0", 0, (0.95, -1.17, SAL + 0.78)); hold("sandwich0", R, 37, 47)
+    c = camera("SH080_A", 0)
+    M = (1.45, 0.8, 1.5)
+    C(c, 0, M, (1.5, -1.0, 1.15), 26)
+    C(c, 36, M, (1.3, -1.2, 1.2), 26)
+    C(c, 47, M, (1.15, -1.6, 1.55), 55)
+
+
+@shot
+def sh090():  # Eight rungs. A: low in the cockpit corner on the whole ladder. B: at the top, looking down the ladder.
+    setup(75, {"BOAT", "SEA"}); env(0, "afternoon"); env(42, "afternoon"); env(46, "red"); env(75, "red")
+    cast(R); props("rope_coil")
+    lx, ly = 3.15, 1.38
+    rung = lambda k: CK + k * (FB - CK) / 8.6
+    A(R, 0, (lx + 0.25, ly, CK), (1, 0), "hang"); A(R, 4, (lx + 0.25, ly, CK), (1, 0.2), "hang")
+    A(R, 6, (lx, ly, CK), (-1, 0), "climb"); A(R, 8, (lx, ly, rung(1)), (-1, 0), "climb2"); A(R, 10, (lx, ly, rung(2)), (-1, 0), "climb")
+    path_actor(R, 10.5, 11.3, lambda d: Vector((lx + 0.2 * d, ly, rung(2) - 0.5 * G * d * d if rung(2) - 0.5 * G * d * d > CK else CK)), lambda d: (-1, 0), "climb")
+    A(R, 12, (lx + 0.3, ly, CK), (1, 0), "slump"); A(R, 16, (lx + 0.3, ly, CK), (1, 0.4), "slump")
+    A(R, 18, (lx + 0.5, ly, CK), (1, 0.2), "crawl"); A(R, 21, (5.3, 1.7, CK), (1, 0.2), "crawl")
+    A(R, 22, (5.3, 1.7, CK), (-1, -0.2), "crouch"); A(R, 26, (lx + 0.4, ly + 0.1, CK), (-1, 0), "crouch")
+    P("rope_coil", 0, (5.85, 1.8, CK + 0.06)); P("rope_coil", 21.8, (5.85, 1.8, CK + 0.06)); P("rope_coil", 26, (lx + 0.6, ly + 0.25, CK + 0.06))
+    A(R, 29, (lx + 0.3, ly, CK), (-1, 0), "stand"); A(R, 31, (lx, ly, CK), (-1, 0), "climb")
+    for k, tt in enumerate((34, 38, 41)):
+        A(R, tt - 1.5, (lx, ly, rung(k)), (-1, 0), "reach_up"); A(R, tt, (lx, ly, rung(k + 1)), (-1, 0), "climb" if k % 2 else "climb2")
+    A(R, 42.5, (lx + 0.05, ly, rung(3)), (-1, 0), "hang"); A(R, 43.5, (lx + 0.25, ly, rung(3) - 0.12), (-1, 0), "hang")
+    A(R, 45, (lx + 0.25, ly, rung(3) - 0.12), (-1, 0), "hang")
+    ca = camera("SH090_A", 0)
+    C(ca, 0, (3.15, -1.75, 0.95), (3.3, 1.38, 1.75), 24)
+    C(ca, 20, (3.15, -1.75, 0.95), (3.9, 1.4, 1.4), 24)
+    C(ca, 28, (3.15, -1.75, 0.95), (3.3, 1.38, 1.8), 24)
+    C(ca, 45, (3.15, -1.75, 0.95), (3.2, 1.38, 2.25), 24)
+    # B: at the top of the ladder. Red light. Rungs five to seven come up to the lens; he rolls over onto the deck
+    A(R, 47, (lx + 0.25, ly, rung(3) - 0.12), (-1, 0), "hang"); A(R, 49, (lx, ly, rung(4)), (-1, 0), "climb")
+    A(R, 53, (lx, ly, rung(5)), (-1, 0), "climb2"); A(R, 57, (lx, ly, rung(6)), (-1, 0), "hang")
+    A(R, 60, (lx, ly, rung(6)), (-1, 0), "climb"); A(R, 64, (lx, ly, rung(7)), (-1, 0), "climb2")
+    A(R, 66.5, (lx - 0.1, ly, rung(8)), (-1, 0), "prone_reach"); A(R, 68.5, (2.5, ly, FB), (-1, 0), "crawl")
+    A(R, 70, (2.3, ly - 0.2, FB), (-1, -0.4), "supine"); A(R, 75, (2.3, ly - 0.2, FB), (-1, -0.4), "supine")
+    cb = camera("SH090_B", 45)
+    M = (1.55, -0.45, FB + 1.75)
+    C(cb, 45, M, (3.2, 1.4, 1.5), 28)
+    C(cb, 58, M, (3.15, 1.4, rung(6) + 1.3), 32)
+    C(cb, 64, M, (3.1, 1.4, rung(7) + 1.3), 30)
+    C(cb, 69, M, (2.5, 1.3, FB + 0.3), 26)
+    C(cb, 75, M, (2.3, 1.2, FB + 0.2), 30)
+
+
+@shot
+def sh100():  # Wires. Inside the wheelhouse, locked in the aft port corner. The zoom creeps in on him.
+    setup(40, {"BOAT", "SEA"}); env(0, "dusk")
+    cast(R)
+    OB["panel_door"].rotation_euler = (0, rad(-70), 0)
+    A(R, 0, (-0.25, -0.35, FB), (-1, 0), "sit"); A(R, 4, (-0.25, -0.35, FB), (-1, 0), "reach_down")
+    A(R, 7, (-0.25, -0.35, FB), (-1, 0), "sit"); A(R, 9, (-0.7, -0.35, FB), (-1, 0), "crouch")
+    for k, tt in enumerate(range(10, 18)):
+        A(R, tt, (-0.7, -0.35, FB), (-1, 0.1 * (k % 2)), "crouch")
+    A(R, 19, (-0.25, -0.35, FB), (-1, 0), "slump"); A(R, 21, (-0.25, -0.35, FB), (-1, -0.5), "sit")
+    A(R, 24, (-0.25, -0.35, FB), (-1, -0.7), "reach_up"); A(R, 27, (-0.25, -0.35, FB), (-1, 0.3), "sit")
+    A(R, 32, (-0.25, -0.35, FB), (-1, 0.3), "sit"); A(R, 35, (-0.25, -0.35, FB), (-1, 0), "slump"); A(R, 40, (-0.25, -0.35, FB), (-1, 0), "slump")
+    for i in range(10):
+        pz = new_puff(f"smoke{i}", (0.05, 0.05, 0.05))
+        puff(pz, 16 + 1.2 * i, (4.8, -1.4, 2.4), (-2.2, -0.6, 0.6), grow=(0.5, 3.0), life=9)
+    c = camera("SH100_A", 0)
+    M = (-0.35, 1.3, FB + 1.35)
+    C(c, 0, M, (-0.45, -0.4, FB + 0.95), 24)
+    C(c, 20, M, (-0.5, -0.4, FB + 1.0), 28)
+    C(c, 40, M, (-0.3, -0.35, FB + 1.2), 40)
+
+
+@shot
+def sh110():  # One. A: on the stern rail, pans from the wake to the wheelhouse. B: inside. C: the crane up.
+    setup(62, {"BOAT", "SEA", "FAR"}); env(0, "night")
+    cast(R); props("wake", "bale0", "bale1", "bale2", "strobe", "pistol")
+    P("wake", 0, (26.3, 0, 0.02))
+    for nd in D.materials["wake"].node_tree.nodes:
+        if nd.type == "EMISSION": nd.inputs["Strength"].default_value = 0.35
+    for i, p in enumerate([(4.4, 0.5), (4.4, -0.4), (5.2, 0.05)]):
+        P(f"bale{i}", 0, (p[0], p[1], CK + 0.25), (0, 0, 0.3 * i))
+    P("strobe", 0, (4.4, 0.5, CK + 0.55)); V("strobe", 0, False)
+    t = 0.3
+    while t < 62: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
+    for nm in ("roof_nav_red", "roof_nav_green"):
+        OB[nm].hide_render = True; OB[nm].keyframe_insert("hide_render", frame=1)
+        OB[nm].hide_render = False; OB[nm].keyframe_insert("hide_render", frame=F(35))
+    A(R, 0, (-0.25, -0.35, FB), (-1, 0), "slump"); A(R, 10, (-0.25, -0.35, FB), (-1, 0), "slump"); A(R, 12, (-0.25, -0.35, FB), (-1, 0), "sit")
+    A(R, 15, (-0.25, -0.35, FB), (1, 0.6), "sit"); A(R, 20, (-0.25, -0.35, FB), (-1, 0), "sit")
+    A(R, 25, (-0.25, -0.35, FB), (1, -0.1), "sit"); A(R, 33, (-0.25, -0.35, FB), (1, -0.15), "sit"); A(R, 35, (-0.25, -0.35, FB), (-1, 0), "sit")
+    A(R, 49, (-0.25, -0.35, FB), (-1, 0), "sit"); A(R, 51, (-0.25, -0.35, FB), (-1, 0.3), "reach_down")
+    A(R, 53, (-0.25, -0.35, FB), (-1, 0), "sit"); A(R, 55, (-0.4, -0.35, FB), (-1, 0), "aim"); A(R, 62, (-0.4, -0.35, FB), (-1, 0), "aim")
+    hold("pistol", R, 0, 51); P("pistol", 0, (-0.25, 0.0, FB + 0.62))
+    for i, y in enumerate((-10, 8)):
+        for t, x in ((0, -620), (62, -470)):
+            P(f"far_hull{i}", t, (x - 15 * i, y, 0)); P(f"far_light{i}", t, (x - 15 * i, y, 4.2))
+        OB[f"far_light{i}"].scale = (1.6, 1.6, 1.6)
+    # the water runs past: the sea texture slides aft
+    sea = D.materials["sea"]; nt = sea.node_tree
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"]); nz = next(n for n in nt.nodes if n.type == "TEX_NOISE")
+    nt.links.new(mp.outputs[0], nz.inputs["Vector"])
+    mp.inputs["Location"].default_value = (0, 0, 0); mp.inputs["Location"].keyframe_insert("default_value", frame=1)
+    mp.inputs["Location"].default_value = (-62 * 5.0, 0, 0); mp.inputs["Location"].keyframe_insert("default_value", frame=F(62))
+    for fc in nt.animation_data.action.fcurves:
+        for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+    root = OB["BOAT_ROOT"]
+    root.rotation_euler = (0, 0, 0); root.keyframe_insert("rotation_euler", frame=F(55))
+    root.rotation_euler = (0, rad(3.5), 0); root.keyframe_insert("rotation_euler", frame=F(61))
+    ca = camera("SH110_A", 0)
+    C(ca, 0, (6.0, -1.7, 1.25), (30, 0.5, -0.4), 30)
+    C(ca, 7, (6.0, -1.7, 1.25), (30, 0.5, -0.4), 30)
+    C(ca, 17, (6.0, -1.7, 1.25), (-0.3, -0.3, FB + 1.4), 35)
+    C(ca, 22, (6.0, -1.7, 1.25), (-0.3, -0.35, FB + 1.35), 45)
+    cb = camera("SH110_B", 22)
+    C(cb, 22, (0.95, 1.15, FB + 1.5), (-0.3, -0.35, FB + 1.25), 30)
+    C(cb, 34, (0.95, 1.15, FB + 1.5), (-0.3, -0.4, FB + 1.25), 45)
+    C(cb, 40, (0.95, 1.15, FB + 1.5), (-1.7, -0.5, FB + 1.35), 32)
+    C(cb, 48, (0.95, 1.15, FB + 1.5), (-1.7, -0.5, FB + 1.35), 32)
+    cc = camera("SH110_C", 48)
+    C(cc, 48, (2.2, -0.35, FB + 1.45), (-60, -0.5, 3.0), 32)
+    C(cc, 52, (2.2, -0.35, FB + 1.45), (-60, -0.5, 3.0), 32)
+    C(cc, 58, (2.6, -0.3, FB + 4.5), (-150, -0.5, -2.0), 30)
+    C(cc, 62, (4.5, -0.2, FB + 7.5), (-150, -0.5, -6.0), 28)
+
+
+# ---------- run ----------
+SHOTS[SHOT]()
+for o in list(OB):
+    if o.animation_data and o.animation_data.action:
+        for fc in o.animation_data.action.fcurves:
+            dense = len(fc.keyframe_points) > 3 and (fc.keyframe_points[-1].co.x - fc.keyframe_points[0].co.x) / len(fc.keyframe_points) < 3
+            for kp in fc.keyframe_points:
+                if fc.data_path == "hide_render":
+                    kp.interpolation = "CONSTANT"
+                elif dense and not o.name.endswith("_aim") and o.type != "CAMERA":
+                    kp.interpolation = "LINEAR"
+                else:
+                    kp.interpolation = "BEZIER"; kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
+bpy.app.handlers.frame_change_pre.append(apply_env)
+# render cost: coarse sun shadow maps (no visible change at this size), no shadows from the reef and the sea volume
+OB["SUN"].data.shadow_maximum_resolution = 0.02
+for o in OB:
+    if o.type == "MESH" and (o.name.startswith("coral") or o.name in ("seabed", "under_volume")):
+        o.visible_shadow = False
+OB["HELM_LAMP"].hide_render = SHOT not in ("SH100", "SH110")
+S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 864, 370, 100
+S.render.fps = FPS
+S.camera = SETUPS[0][1]
+if MODE == "open":
+    S.frame_set(1)
+elif MODE == "sheet":
+    S.render.image_settings.file_format = "JPEG"
+    n = 8
+    for i in range(n):
+        f = 1 + int((S.frame_end - 1) * i / (n - 1)); S.frame_set(f); apply_env(S)
+        S.camera = active_cam(f)
+        S.render.filepath = f"{OUT}/{SHOT}_sheet_{i}.jpg"; bpy.ops.render.render(write_still=True)
+else:
+    S.render.image_settings.file_format = "FFMPEG"
+    S.render.ffmpeg.format = "MPEG4"; S.render.ffmpeg.codec = "H264"; S.render.ffmpeg.constant_rate_factor = "HIGH"
+    S.render.filepath = f"{OUT}/{SHOT}.mp4"
+    bpy.ops.render.render(animation=True)
