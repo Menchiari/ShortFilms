@@ -817,7 +817,12 @@ OB["HELM_LAMP"].hide_render = SHOT not in ("SH100", "SH110")
 S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 864, 370, 100
 S.render.fps = FPS
 S.camera = SETUPS[0][1]
-if MODE == "open":
+if MODE == "frames":  # a chunk as JPEG stills in a fresh process (Blender leaks memory over long animation renders)
+    S.frame_start, S.frame_end = int(ARGS[3]), min(int(ARGS[4]), S.frame_end)
+    S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 93
+    S.render.filepath = f"{OUT}/{SHOT}/f_#####"
+    bpy.ops.render.render(animation=True)
+elif MODE == "open":
     S.frame_set(1)
 elif MODE == "sheet":
     S.render.image_settings.file_format = "JPEG"
