@@ -147,3 +147,41 @@ About the script:
 
 Read as: show the two men planning the killing before it happens (Hitchcock's bomb), with a motive that holds; make both kills brutal and specific; a theme about how ordinary people come to kill (research: Bandura's moral disengagement, Sykes and Matza's neutralization, Grossman on the aftermath of killing, Everglades City 1983); end with the boat running toward unknown lights; keep the notes; review through the lenses of the directors and writers he listed until they all approve.
 Research (2026-12-19): Bandura, mechanisms of moral disengagement (Wikipedia; SFU PDF); Grossman, On Killing, stages after a kill: concern, the kill, exhilaration, remorse, rationalization; Sykes and Matza 1957, techniques of neutralization; Operation Everglades, July 1983: much of Everglades City's male population arrested for marijuana smuggling after fishing declined.
+
+## Leonard on draft 13 and the previz MJ frames, verbatim (2026-12-21)
+
+```
+Story:
+
+* I like Teddy being much more of an asshole and Brandt being a bit more hesitant (scene not numbered, page 2)
+* "EXT. MISS ALMA - FLYBRIDGE - CONTINUOUS
+Ray shuts down both engines. He pulls the two ignition
+keys, clipped to an orange foam float, and pushes them
+deep into his shorts pocket." can be an insert shot
+* "Ray counts, licking his thumb, lips moving." should be a bit annoyed, so he should be counting just to show him he's doing it to make him happy
+
+
+SCENE REPORT BASED ON STORYBOARDS:
+1 - start with an extreme close up on the beacon, then close up of the knife, until it slowly reveals that it's underwater and then it slowly reveals that it goes up to shore. Camera does not need to go up
+2 (cut) - have the shot of the stuff coming up and the snorkler also coming up on the boat from afar
+3 - have the camera angle up above, close up of Ray fixing the boat steer or whatever he's doing up there, while below the two finish the work. We get a close-up of him on one side, and the two in the distance. This shows he's in charge, and that the two below are very distant but allies.
+4 - static shot, all acting needs that 70s film vibe
+5 - same idea, static shot, Ray goes from getting off the stairs to walking into the foreground where he is now so that we as audience see everything.
+6 - this is the epic long shot, all underwater, that starts when he falls in the water, and all, barracuda, etc including the drowning of the asshole Teddy.
+7 - this camera angle is perfect. Keep it here, like as if the camera is on a different floater right next to the boat, so it floats a bit differently, but still there.
+8 - you can have him lie down and then wake up again.
+
+How many hours can he be there before dying? Can a whole night go by as he wakes and sleeps, so we see the time passing by? I like the part where he needs to survive. Let's have him faint right after he kills Brendt (shot 8), not make him reach the cockpit since that's the final goal. That part needs re-writing.
+That whole part of him on the boat, what happens exactly in the wilbur smith novel? So we understand more
+```
+Key: the numbers are the 14 frames of previz/v2/mj_shots.jpg (1-2 SH010, 3 SH020, 4 SH030, 5 SH040, 6 SH050, 7 SH060, 8 SH070); 9-14 not yet discussed.
+Read as: draft 14 swaps the two killers' temperaments (Teddy the contemptuous one who drives the plan, Brandt the reluctant shooter); the keys become an insert; Ray counts annoyed, only to humor Teddy. Then the survival part is rewritten: Ray faints right after he kills Brandt, and passes a whole night waking and passing out; the helm is the final goal. [ASSUMPTION] "cockpit" here means the helm on the flybridge (his word for the wheelhouse in the earlier ending note), not the open aft deck. [ASSUMPTION] "goes up to shore" in frame 1 means the bales rise toward the surface while the camera stays on the bottom.
+
+Two follow-ups the same evening, verbatim:
+```
+"I'm shot. Pirates." what??
+```
+```
+what if he didn't know they were drugs, he just needed to bring them there
+```
+Read as: the radio lie in the last scene did not land; open question for the rewrite: Ray as a hired boat who doesn't know the cargo (costs: "Pirates" becomes half true, the theme of soft words weakens, the stain beat changes).
