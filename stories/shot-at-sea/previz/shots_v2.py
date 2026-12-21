@@ -344,80 +344,107 @@ def shot(f):
 
 # =====================================================================================
 @shot
-def sh010():  # The drop. A: tripod on the sand. B: water-level camera far off the stern.
+def sh010():  # The drop. One camera: a diver's camera on the sand that rises with the last bale, breaks the surface
+    # and locks off the stern. Beginning: the strobe by the bales. Middle: the cut, the bales climb, the diver goes up.
+    # End: on the surface, locked: the bales hauled aboard, the diver climbing the ladder.
     setup(40, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
-    sx, sy, sz = 8.5, 5.0, -12.2
+    sx, sy, sz = 8.3, 2.6, -12.2
     cast(R, T, B); props("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2", "knife")
     for o in ("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2"):
         OB[o].parent = OB["SWELL"]
     P("cinder_block", 0, (sx, sy, sz + 0.1)); P("tracker", 0, (sx + 0.55, sy - 0.25, sz + 0.03))
-    P("strobe", 0, (sx + 0.45, sy - 0.5, sz + 0.04)); V("strobe", 0, False)
+    OB["strobe"].scale = (0.18, 0.18, 0.14)
+    P("strobe", 0, (sx + 0.6, sy - 0.55, sz + 0.07)); V("strobe", 0, False)
     t = 0.6
     while t < 40: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
     stack = [(sx - 0.05, sy, sz + 0.45), (sx + 0.05, sy + 0.05, sz + 0.95), (sx, sy - 0.04, sz + 1.45)]
     for i, p in enumerate(stack): P(f"bale{i}", 0, p, (0, 0, 0.15 * i))
-    # the diver cuts the lashing; the bales tear loose and climb
-    A(B, 0, (sx - 2.6, sy - 2.4, sz + 1.2), (0.6, 0.8), "swim"); A(B, 6, (sx - 0.75, sy - 0.85, sz + 0.5), (0.6, 0.8), "swim")
-    hold("knife", B, 6, 40)
-    for k, tt in enumerate((7, 8, 9, 10, 11, 12)):
-        A(B, tt, (sx - 0.75, sy - 0.85, sz + 0.5 + 0.05 * (k % 2)), (0.6, 0.8 - 0.1 * (k % 2)), "swim")
-    A(B, 14, (sx - 1.6, sy - 1.4, sz + 0.8), (-0.6, -0.8), "swim"); A(B, 40, (sx - 3.5, sy - 3.0, sz + 4.0), (-0.6, -0.8), "swim")
-    tops = []
-    for i, (t0, dr) in enumerate([(12.3, (-0.04, -0.06)), (12.8, (-0.07, -0.03)), (13.4, (-0.05, -0.05))]):
-        tops.append(rise(OB[f"bale{i}"], t0, stack[i], -0.18, vt=0.95, drift=dr, spin=(0.5 + 0.2 * i, 0.3, 0.8 - 0.3 * i), until=40))
-    for i in range(6):
-        pz = new_puff(f"sand{i}", (0.75, 0.72, 0.6)); pz.parent = OB["SWELL"]
-        puff(pz, 12.2 + 0.25 * i, (sx + random.uniform(-0.5, 0.5), sy + random.uniform(-0.5, 0.5), sz + 0.2),
-             (random.uniform(-0.6, 0.6), random.uniform(-0.6, 0.6), 0.25), grow=(0.3, 2.2), life=5)
-    ca = camera("SH010_A", 0, "SWELL")
-    C(ca, 0, (sx + 4.8, sy - 3.6, sz + 0.7), (sx + 0.2, sy - 0.2, sz + 0.5), 32)
-    C(ca, 12, (sx + 4.8, sy - 3.6, sz + 0.7), (sx, sy, sz + 1.0), 32)
-    C(ca, 26, (sx + 4.8, sy - 3.6, sz + 0.7), (sx - 0.4, sy - 0.6, sz + 9.0), 28)
-    C(ca, 28, (sx + 4.8, sy - 3.6, sz + 0.7), (sx - 0.4, sy - 0.6, sz + 9.6), 28)
-    # B: from the surface, far off the stern quarter, low on the water; the men haul the bales aboard
-    A(T, 0, (6.9, 1.7, PL), (-0.2, -1), "kneel"); A(R, 0, (5.6, 1.6, CK), (1, 0.2))
-    for i, (tt, dst) in enumerate([(30.0, (5.2, 1.2)), (32.5, (5.4, 0.4)), (35.0, (4.7, 0.9))]):
-        o = OB[f"bale{i}"]; ts = tt - 1.6
-        A(T, ts, (6.9, 1.7, PL), (0.6, 0.6), "kneel_reach"); A(T, tt - 0.4, (6.85, 1.75, PL), (0.6, 0.6), "kneel")
-        P(f"bale{i}", tt - 0.9, (7.7, 2.4 - 0.4 * i, -0.15)); P(f"bale{i}", tt - 0.2, (7.0, 1.8, 0.55), (0.2, 0.1, 2.0))
-        P(f"bale{i}", tt + 0.6, (6.0, 1.6, 1.05)); P(f"bale{i}", tt + 1.2, (dst[0], dst[1], CK + 0.25), (0, 0, 2.2 + i))
+    # the diver comes in, cuts the lashing, and goes back up to the dive ladder, trailing bubbles
+    A(B, 0, (sx - 3.2, sy - 1.6, sz + 1.0), (0.9, 0.4), "swim"); A(B, 7, (sx - 0.8, sy - 0.7, sz + 0.5), (0.7, 0.6), "swim")
+    hold("knife", B, 7, 40)
+    for k, tt in enumerate((8, 9, 10, 11, 12)):
+        A(B, tt, (sx - 0.75, sy - 0.65, sz + 0.5 + 0.05 * (k % 2)), (0.7, 0.6 - 0.1 * (k % 2)), "swing" if k % 2 else "swim")
+    up0, up1 = Vector((sx - 1.2, sy - 0.9, sz + 1.0)), Vector((7.6, 1.42, -1.7))
+    A(B, 14, up0, (0.3, -1), "reach_up")
+    for k, tt in enumerate(range(15, 31)):  # ascent at about 0.7 m/s, kicking
+        q = (tt - 14) / 16; q = q * q * (3 - 2 * q)
+        A(B, tt, up0.lerp(up1, q), (-0.4, -1), "reach_up" if k % 2 else "tread")
+    A(B, 31.5, (7.6, 1.42, -1.3), (-1, 0), "cling"); A(B, 33, (7.55, 1.42, -0.6), (-1, 0), "climb")
+    A(B, 34.5, (7.5, 1.42, PL - 0.3), (-1, 0), "climb2"); A(B, 36, (6.85, 1.0, PL), (-1, -0.3)); A(B, 40, (6.8, 0.9, PL), (-0.4, 1))
+    for i in range(14):
+        tb = 14.5 + 1.15 * i
+        q = min(1, (tb - 14) / 16); q = q * q * (3 - 2 * q); pb = up0.lerp(up1, q) + Vector((0, 0, 1.7))
+        pz = new_puff(f"bub{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
+        puff(pz, tb, tuple(pb), (0.05, 0.03, 1.2), grow=(0.12, 0.35), life=3.0)
+    # the bales rise (buoyant, terminal speed, tumbling), bob at the surface, then are hauled aboard one by one
+    hauls = [(30.0, (5.2, 1.2)), (32.5, (5.4, 0.4)), (35.0, (4.7, 0.9))]
+    rel = [(12.3, (-0.03, -0.02)), (12.8, (-0.05, -0.01)), (13.4, (-0.04, -0.03))]
+    for i, ((t0, dr), (tt, dst)) in enumerate(zip(rel, hauls)):
+        rise(OB[f"bale{i}"], t0, stack[i], -0.18, vt=0.95, drift=dr, spin=(0.5 + 0.2 * i, 0.3, 0.8 - 0.3 * i), until=tt - 3.0)
+    for i, (tt, dst) in enumerate(hauls):
+        o = OB[f"bale{i}"]; fc = [o.animation_data.action.fcurves.find("location", index=k) for k in range(3)]
+        here = Vector([c.evaluate(F(tt - 3.0)) for c in fc])
+        P(f"bale{i}", tt - 3.0, tuple(here)); P(f"bale{i}", tt - 0.9, (7.5, 1.95, -0.12), (0.1, 0.05, 1.0 + i))
+        P(f"bale{i}", tt - 0.2, (7.05, 1.85, 0.6), (0.2, 0.1, 1.6 + i)); P(f"bale{i}", tt + 0.6, (6.0, 1.6, 1.05))
+        P(f"bale{i}", tt + 1.2, (dst[0], dst[1], CK + 0.25), (0, 0, 2.2 + i)); P(f"bale{i}", 40, (dst[0], dst[1], CK + 0.25), (0, 0, 2.2 + i))
+        A(T, tt - 1.6, (6.95, 1.85, PL), (-0.6, -0.8), "kneel_reach"); A(T, tt - 0.9, (6.95, 1.85, PL), (-0.6, -0.8), "kneel_reach")
+        A(T, tt - 0.3, (6.9, 1.85, PL), (1, 0.3), "kneel"); A(T, tt + 0.6, (6.9, 1.85, PL), (1, 0.3), "kneel")
         A(R, tt + 0.1, (5.9, 1.65, CK), (1, 0.3), "reach_down"); A(R, tt + 1.3, (5.5, 1.4, CK), (0.6, -0.8))
-    cb = camera("SH010_B", 28, "SWELL")
-    C(cb, 28, (24, 11.5, 0.22), (6.8, 2.0, 0.9), 42)
-    C(cb, 33, (24, 11.5, 0.22), (6.8, 2.0, 0.9), 42)
-    C(cb, 40, (24, 11.5, 0.22), (3.0, 0.5, 1.6), 30)
+    A(T, 0, (6.95, 1.85, PL), (-0.6, -0.8), "kneel"); A(R, 0, (5.6, 1.6, CK), (1, 0.2))
+    # the camera: locked on the sand, tilts up after the cut, then rises with the last bale and locks at the surface
+    b2 = Vector(stack[2]); c0 = Vector((sx + 2.4, sy - 1.8, sz + 0.5)); c1 = Vector((16.5, 7.4, 0.22))
+    def bale2(t):
+        d = max(0, t - 13.4); return b2 + Vector((-0.04 * d, -0.03 * d, 0.95 * (d - 1.2 * (1 - math.exp(-d / 1.2)))))
+    ca = camera("SH010_A", 0, "SWELL")
+    C(ca, 0, c0, (sx + 0.35, sy - 0.35, sz + 0.4), 28)
+    C(ca, 12, c0, (sx + 0.1, sy - 0.2, sz + 0.8), 28)
+    for tt in (14, 16, 18, 20, 22, 24, 26):
+        q = (tt - 14) / 13.5; q = q * q * (3 - 2 * q)
+        C(ca, tt, c0.lerp(c1 + Vector((0, 0, -0.6)), q), tuple(bale2(tt) + Vector((0, 0, 0.6))), 28 + 8 * q)
+    C(ca, 27.5, c1, (7.4, 1.9, 0.4), 32)
+    C(ca, 40, c1, (7.4, 1.9, 0.4), 32)
 
 
 @shot
-def sh020():  # Wreck divers. Bolted to the wheelhouse's starboard flank at upper-deck height: Ray at the aft rail at right,
-    # the cockpit below at left (the radio frame). Starts on his face, drifts past his shoulder down to the deck, comes back closer.
+def sh020():  # Wreck divers. Locked, bolted aft of the wheelhouse (the radio frame): Ray at the rail at right, the cockpit
+    # below at left. Beginning: Ray easy at the rail, the mic. Middle: below him the bale lands, the stain spreads.
+    # End: he steps to the radio, close to the lens, and turns it down to nothing.
     setup(37, {"BOAT", "SEA"}); env(0, "day")
     cast(R, T, B); props("bale0", "stain")
-    rp = (2.45, -1.75, FB)
-    A(R, 0, rp, (0.2, 1), "mic"); A(R, 10, rp, (0.1, 1), "mic"); A(R, 14, rp, (0.35, 1), "mic"); A(R, 19, rp, (0.2, 1), "mic")
-    A(R, 22, rp, (1, 0.8), "look_down"); A(R, 30, rp, (1, 0.85), "look_down")
-    A(R, 31.5, rp, (-0.5, 1)); A(R, 35, (1.6, 0.9, FB), (-0.6, 0.8)); walk(R, 31.5, 35)
-    A(R, 36, (1.6, 0.95, FB), (-1, 0.1), "reach_up"); A(R, 37, (1.6, 0.95, FB), (-1, 0.1), "reach_up")
-    # Brandt on the platform hands the bales up; Teddy hauls one over the transom and drops it; it splits
-    A(B, 0, (6.8, -0.6, PL), (-1, 0)); A(B, 15, (6.8, -0.6, PL), (-1, 0.3), "reach_down"); A(B, 18, (6.8, -0.6, PL), (-1, 0)); A(B, 37, (6.8, -0.6, PL), (-1, 0.2))
-    A(T, 0, (5.0, -0.2, CK), (1, 0)); A(T, 15, (5.0, -0.2, CK), (1, 0)); A(T, 17, (5.85, -0.4, CK), (1, 0), "reach_down"); walk(T, 15, 16.6)
-    hold("bale0", T, 17, 20.4)
-    A(T, 19, (5.6, -0.2, CK), (-1, 0.5)); A(T, 20.4, (5.45, 0.1, CK), (-1, 0.5), "reach_down")
-    A(T, 24, (5.7, -0.5, CK), (-0.6, 0.6), "look_up"); A(T, 30, (5.7, -0.5, CK), (-0.6, 0.6), "look_up"); A(T, 33, (5.9, -0.5, CK), (1, 0)); A(T, 37, (5.9, -0.5, CK), (1, 0), "reach_down")
+    import bmesh
+    def gadget(name, size, rgb, glow=0):
+        me = D.meshes.new(name); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bm.to_mesh(me); bm.free()
+        o = OB.new(name, me); D.collections["PROPS"].objects.link(o); o.scale = size
+        m = D.materials.new(name); m.use_nodes = True; nt = m.node_tree
+        bs = nt.nodes["Principled BSDF"]; bs.inputs["Base Color"].default_value = (*rgb, 1)
+        if glow: bs.inputs["Emission Color"].default_value = (*rgb, 1); bs.inputs["Emission Strength"].default_value = glow
+        o.data.materials.append(m); return o
+    gadget("radio_box", (0.12, 0.3, 0.16), (0.05, 0.05, 0.05)).location = (2.66, 0.75, FB + 1.02)
+    lamp = gadget("radio_lamp", (0.02, 0.05, 0.04), (1, 0.1, 0.05), glow=8); lamp.location = (2.59, 0.7, FB + 1.06)
+    V("radio_lamp", 0, True); V("radio_lamp", 34.8, False)
+    gadget("mic", (0.05, 0.05, 0.12), (0.03, 0.03, 0.03)).location = (0, 0, 0); V("mic", 0, False)
+    hold("mic", R, 0, 31)
+    rp = (2.35, 0.3, FB)
+    A(R, 0, rp, (-0.4, 1), "mic"); A(R, 9, rp, (-0.3, 1), "mic"); A(R, 13, rp, (-0.5, 1), "mic"); A(R, 19, rp, (-0.4, 1), "mic")
+    A(R, 21, rp, (1, 0.05), "look_down"); A(R, 31, rp, (1, 0.1), "look_down")
+    A(R, 33, rp, (0.6, 0.8)); A(R, 34.2, rp, (0.6, 0.8), "reach_down"); A(R, 35.2, rp, (0.6, 0.8), "reach_down")
+    A(R, 36, rp, (0.7, 0.6), "look_down"); A(R, 37, rp, (0.75, 0.55), "look_down")
+    # Brandt on the platform hands the bale up; Teddy carries it forward into the light and drops it; it splits
+    A(B, 0, (6.8, -0.6, PL), (-1, 0)); A(B, 13, (6.8, -0.6, PL), (-1, 0.3), "reach_down"); A(B, 16, (6.8, -0.6, PL), (-1, 0)); A(B, 37, (6.8, -0.6, PL), (-1, 0.2))
+    A(T, 0, (6.0, -0.6, CK), (1, 0)); A(T, 13, (6.0, -0.6, CK), (1, 0)); A(T, 15, (6.1, -0.5, CK), (1, 0), "reach_down")
+    hold("bale0", T, 15, 20.4)
+    A(T, 16.5, (6.1, -0.5, CK), (-1, 0.4)); A(T, 20.2, (6.0, 0.15, CK), (-1, 0.4), "reach_down"); walk(T, 16.5, 20, 0.7)
+    A(T, 22, (5.95, -0.1, CK), (-0.7, 0.6), "look_up"); A(T, 30, (5.95, -0.1, CK), (-0.7, 0.6), "look_up"); A(T, 33, (6.1, -0.4, CK), (1, 0)); A(T, 37, (6.1, -0.4, CK), (1, 0), "reach_down")
     P("bale0", 0, (6.6, -0.5, -0.1))
-    ballistic(OB["bale0"], 20.4, (5.0, 0.35, CK + 0.7), (-0.3, 0.1, 0), z_water=CK + 0.25, sink=0, tau=0.06, rest=CK + 0.25, t_max=1.5)
-    P("stain", 0, (4.95, 0.4, CK + 0.01)); OB["stain"].scale = (0.05, 0.05, 1); OB["stain"].keyframe_insert("scale", frame=F(20.6))
+    ballistic(OB["bale0"], 20.4, (5.6, 0.3, CK + 0.7), (-0.3, 0.1, 0), z_water=CK + 0.25, sink=0, tau=0.06, rest=CK + 0.25, t_max=1.5)
+    P("bale0", 37, (5.5, 0.33, CK + 0.25))
+    P("stain", 0, (5.45, 0.35, CK + 0.01)); OB["stain"].scale = (0.05, 0.05, 1); OB["stain"].keyframe_insert("scale", frame=F(20.6))
     for tt, sc in ((22, 0.5), (25, 0.8), (30, 0.95), (37, 1.0)):
         OB["stain"].scale = (1.8 * sc, 1.4 * sc, 1); OB["stain"].keyframe_insert("scale", frame=F(tt))
     V("stain", 0, False); V("stain", 20.6, True)
     c = camera("SH020_A", 0)
-    M = (1.5, 1.95, FB + 1.75)
-    C(c, 0, M, (2.45, -1.75, FB + 1.55), 45)
-    C(c, 14, M, (2.45, -1.75, FB + 1.5), 45)
-    C(c, 19, M, (5.0, 0.1, 1.3), 30)
-    C(c, 29, M, (5.0, 0.2, 1.2), 30)
-    C(c, 33, M, (2.2, -0.6, FB + 1.5), 34)
-    C(c, 37, M, (1.6, 0.95, FB + 1.55), 34)
+    C(c, 0, (1.35, 2.05, FB + 1.9), (4.42, -0.78, 3.0), 18)
+    C(c, 37, (1.35, 2.05, FB + 1.9), (4.42, -0.78, 3.0), 18)
 
 
 @shot
@@ -817,7 +844,12 @@ OB["HELM_LAMP"].hide_render = SHOT not in ("SH100", "SH110")
 S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 864, 370, 100
 S.render.fps = FPS
 S.camera = SETUPS[0][1]
-if MODE == "frames":  # a chunk as JPEG stills in a fresh process (Blender leaks memory over long animation renders)
+if MODE == "stills":  # the frames at the given times, for a beginning / middle / end board
+    S.render.image_settings.file_format = "JPEG"
+    for t in ARGS[3].split(","):
+        f = F(float(t)); S.frame_set(f); apply_env(S); S.camera = active_cam(f)
+        S.render.filepath = f"{OUT}/{SHOT}_t{float(t):05.1f}.jpg"; bpy.ops.render.render(write_still=True)
+elif MODE == "frames":  # a chunk as JPEG stills in a fresh process (Blender leaks memory over long animation renders)
     S.frame_start, S.frame_end = int(ARGS[3]), min(int(ARGS[4]), S.frame_end)
     S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 93
     S.render.filepath = f"{OUT}/{SHOT}/f_#####"; S.render.use_overwrite = False  # resume: skip frames on disk
