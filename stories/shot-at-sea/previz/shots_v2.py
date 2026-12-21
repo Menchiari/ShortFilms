@@ -820,7 +820,7 @@ S.camera = SETUPS[0][1]
 if MODE == "frames":  # a chunk as JPEG stills in a fresh process (Blender leaks memory over long animation renders)
     S.frame_start, S.frame_end = int(ARGS[3]), min(int(ARGS[4]), S.frame_end)
     S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 93
-    S.render.filepath = f"{OUT}/{SHOT}/f_#####"
+    S.render.filepath = f"{OUT}/{SHOT}/f_#####"; S.render.use_overwrite = False  # resume: skip frames on disk
     bpy.ops.render.render(animation=True)
 elif MODE == "open":
     S.frame_set(1)
