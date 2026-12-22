@@ -92,8 +92,8 @@ POSES = {
     "fin_a": pose(hy=rad(-45), aL=rad(15), aR=rad(25), lL=rad(2), lR=rad(-24), nk=rad(35)),
     "fin_b": pose(hy=rad(-45), aL=rad(15), aR=rad(25), lL=rad(-24), lR=rad(2), nk=rad(35)),
     # hovering flat beside the work: the left hand holds the line, only the right forearm saws
-    "cut_a": pose(hz=-3, hy=rad(-78), nk=rad(40), aL=rad(140), aLx=0.12, aR=rad(112), aRx=-0.08, lL=rad(3), lR=rad(-3)),
-    "cut_b": pose(hz=-3, hy=rad(-78), nk=rad(40), aL=rad(140), aLx=0.12, aR=rad(122), aRx=-0.08, lL=rad(3), lR=rad(-3)),
+    "cut_a": pose(hz=-3, hy=rad(-78), nk=rad(40), aL=rad(122), aLx=-0.02, aR=rad(115), aRx=-0.08, lL=rad(3), lR=rad(-3)),
+    "cut_b": pose(hz=-3, hy=rad(-78), nk=rad(40), aL=rad(122), aLx=-0.02, aR=rad(119), aRx=-0.08, lL=rad(3), lR=rad(-3)),
 }
 JOINTS = ("hip", "spine", "neck", "armL", "armR", "legL", "legR")
 
@@ -420,11 +420,11 @@ def sh010():  # Shot 1 (Leonard, 2026-12-21). One camera low on the sand that ne
     f = Vector((0.6, 0.8)); head = Vector((rx + 0.1, ry - 0.42))
     root = head - 0.72 * f
     hold("knife", B, 0, DUR)
-    SAW = 0.42  # short strokes
+    SAW = 0.35  # short strokes: the body braced, the hand moves a few centimetres
     k = 0; t = 0.0
     while t < CUT:
-        A(B, t, (root.x + sway(t, 0.03, 6.3, 0.2), root.y + sway(t, 0.03, 7.7, 1.0), sz + 1.04 + sway(t, 0.025, 4.1, 0.0)),
-          (f.x + sway(t, 0.04, 8.9, 2.0), f.y), "cut_b" if k % 2 else "cut_a")
+        A(B, t, (root.x + sway(t, 0.01, 6.3, 0.2), root.y + sway(t, 0.01, 7.7, 1.0), sz + 1.04 + sway(t, 0.01, 4.1, 0.0)),
+          (f.x, f.y), "cut_b" if k % 2 else "cut_a")
         if k % 6 == 0: knees(t, 25 + 8 * math.sin(t), 30 - 8 * math.sin(t))
         k += 1; t += SAW
     # after the cut he stays facing the stack (no spin), and over three seconds tips from flat to head-up while
