@@ -543,6 +543,67 @@ def sh010():  # Shot 1 (Leonard, 2026-12-22): "beacon first, knife reveal later,
         ca.data.dof.focus_distance = focus_at(t, pos); ca.data.dof.keyframe_insert("focus_distance", frame=F(t))
 
 @shot
+def sh015():  # Shot 2 (Leonard's frame 2, "the stuff coming up and the snorkler also coming up on the boat from afar").
+    # A floating camera at the waterline, about 42 m off the starboard side: the boat small and broadside, bow at right.
+    # Beginning: the empty calm, Ray on the flybridge, Teddy at the stern. Middle: the three bales burst up beside the
+    # stern. End: Brandt's head breaks the surface, he swims to the dive ladder and climbs onto the platform.
+    DUR = 24
+    setup(DUR, {"BOAT", "SEA"}); env(0, "day")
+    cast(R, T, B); props("bale0", "bale1", "bale2", "strobe")
+    import bmesh
+    for o in ("bale0", "bale1", "bale2"): OB[o].parent = OB["SWELL"]
+    # the bales come up from the drop one after another, top bale first, and bob in a loose group off the stern
+    starts = [(3.2, (8.7, 2.9), (0.05, 0.04)), (3.6, (8.3, 3.5), (-0.03, 0.06)), (4.2, (9.1, 3.3), (0.06, 0.02))]
+    rnd = random.Random(5)
+    for i, (t0, xy, dr) in enumerate(starts):
+        tt = rise(OB[f"bale{i}"], t0, (xy[0], xy[1], -3.2), -0.06, vt=1.6, tau=0.7, drift=dr, spin=(0.3, 0.2, 0.5), until=DUR)
+        for k in range(3):  # the splash where it breaks the surface
+            pz = new_puff(f"spl{i}{k}", (0.95, 0.97, 1.0)); pz.parent = OB["SWELL"]
+            puff(pz, tt + 0.05 * k, (xy[0] + dr[0] * (tt - t0) + rnd.uniform(-0.3, 0.3), xy[1] + dr[1] * (tt - t0) + rnd.uniform(-0.3, 0.3), 0.1),
+                 (0, 0, 0.6), grow=(0.3, 1.1), life=1.4)
+    OB["strobe"].parent = OB["bale1"]; OB["strobe"].location = (0, 0, 0.3); OB["strobe"].scale = (0.07, 0.07, 0.05); V("strobe", 0, False)
+    t = 0.8
+    while t < DUR: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
+    # Ray at the helm on the flybridge, still. Teddy at the stern rail, watching, then reaching down to the ladder.
+    rp = (2.35, 0.3, FB)
+    A(R, 0, rp, (0.5, 1)); A(R, 4.5, rp, (0.5, 1)); A(R, 6, rp, (1, 0.6), "look_down"); A(R, DUR, rp, (1, 0.6), "look_down")
+    tp = (6.05, 1.1, CK)
+    A(T, 0, tp, (1, 0.3)); A(T, 4.0, tp, (1, 0.3)); A(T, 5.0, tp, (1, 0.6), "look_down"); A(T, 16.5, tp, (1, 0.4), "look_down")
+    A(T, 18.0, tp, (1, 0.3), "reach_down"); A(T, 21.0, tp, (1, 0.3), "reach_down"); A(T, 22.5, (5.9, 1.0, CK), (0.8, 0.6)); A(T, DUR, (5.9, 1.0, CK), (0.8, 0.6))
+    # Brandt: hidden until his head breaks the surface beside the bales; a few strokes to the ladder; four rungs up
+    lx, ly = 7.6, 1.42; hd = HGT[B]
+    sw = Vector((lx + 0.2, ly + 0.05)) - Vector((8.6, 2.7)); fsw = (sw.x, sw.y)
+    A(B, 0, (8.6, 2.7, -3.0), fsw, "hang"); A(B, 9.5, (8.6, 2.7, -2.6), fsw, "hang")
+    A(B, 11.0, (8.6, 2.7, 0.12 - hd), fsw, "hang"); A(B, 12.2, (8.6, 2.7, 0.12 - hd), fsw, "hang")
+    A(B, 13.2, (8.45, 2.5, -0.2), fsw, "swim"); A(B, 15.6, (lx + 0.35, ly + 0.1, -0.2), fsw, "swim")
+    rung = lambda k: -1.2 + 0.4 * k
+    A(B, 16.6, (lx, ly, rung(0)), (-1, 0), "hang"); A(B, 17.6, (lx, ly, rung(1)), (-1, 0), "climb")
+    A(B, 18.9, (lx - 0.02, ly, rung(2)), (-1, 0), "climb2"); A(B, 20.2, (lx - 0.05, ly, rung(3)), (-1, 0), "climb")
+    A(B, 21.6, (6.95, ly, PL), (-1, 0)); A(B, 23.0, (6.95, ly, PL), (1, 0.6)); A(B, DUR, (6.95, ly, PL), (1, 0.6))
+    for i in range(4):  # the air he dumps on the way up, then the bubbles off the ladder
+        pz = new_puff(f"bb{i}", (0.95, 0.97, 1.0)); pz.parent = OB["SWELL"]
+        puff(pz, 10.6 + 0.12 * i, (8.6 + rnd.uniform(-0.2, 0.2), 2.7 + rnd.uniform(-0.2, 0.2), 0.08), (0, 0, 0.4), grow=(0.2, 0.7), life=1.2)
+    # a band of small waves in front of the lens, so the camera sits in the sea, not on a mirror
+    me = D.meshes.new("near_sea"); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=240, y_segments=240, size=30); bm.to_mesh(me); bm.free()
+    ns = OB.new("near_sea", me); D.collections["PROPS"].objects.link(ns); ns.parent = OB["SWELL"]; ns.location = (2.0, 32.0, 0.02)
+    me.materials.append(D.materials["sea"])
+    for poly in me.polygons: poly.use_smooth = True
+    tex = D.textures.new("near_sea_tex", "CLOUDS"); tex.noise_scale = 1.4
+    mv = OB.new("near_sea_flow", None); D.collections["PROPS"].objects.link(mv)
+    mv.location = (0, 0, 0); mv.keyframe_insert("location", frame=F(0)); mv.location = (3.0, -5.0, 0.6); mv.keyframe_insert("location", frame=F(DUR))
+    for fc in mv.animation_data.action.fcurves:
+        for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+    dm = ns.modifiers.new("waves", "DISPLACE"); dm.texture = tex; dm.texture_coords = "OBJECT"; dm.texture_coords_object = mv; dm.strength = 0.22
+    # the camera: a float at the waterline, bobbing with the sea; a near-imperceptible push in over the whole shot
+    fl = OB.new("FLOAT", None); S.collection.objects.link(fl); fl.parent = OB["SWELL"]  # rides the sea plane (it tilts with SWELL)
+    c = camera("SH015_A", 0, "FLOAT")
+    for t in frange(0, DUR, 2 / FPS):
+        k = t / DUR; k = k * k * (3 - 2 * k)
+        bob = 0.08 * math.sin(2 * math.pi * t / 3.3) + 0.035 * math.sin(2 * math.pi * t / 1.9 + 1.1)
+        sway = 0.25 * math.sin(2 * math.pi * t / 5.1 + 0.4)
+        C(c, t, (3.0 + 0.3 * math.sin(2 * math.pi * t / 7.3), 42.0, 0.3 + bob), (2.0, 0.0, 3.9 + sway), 36 + 8 * k)
+
+@shot
 def sh020():  # Wreck divers. Locked, bolted aft of the wheelhouse (the radio frame): Ray at the rail at right, the cockpit
     # below at left. Beginning: Ray easy at the rail, the mic. Middle: below him the bale lands, the stain spreads.
     # End: he steps to the radio, close to the lens, and turns it down to nothing.
