@@ -555,8 +555,16 @@ def sh015():  # Shot 2 (Leonard's frame 2, "the stuff coming up and the snorkler
     # the bales come up from the drop one after another, top bale first, and bob in a loose group off the stern
     starts = [(3.2, (8.7, 2.9), (0.05, 0.04)), (3.6, (8.3, 3.5), (-0.03, 0.06)), (4.2, (9.1, 3.3), (0.06, 0.02))]
     rnd = random.Random(5)
+    # Teddy hooks them in one by one with a boathook and drags them to the platform (Leonard, 2026-12-22)
+    pulls = [(9.0, 11.6, (7.75, 0.95)), (13.0, 15.6, (7.8, 0.3)), (17.4, 20.0, (7.85, -0.35))]
     for i, (t0, xy, dr) in enumerate(starts):
-        tt = rise(OB[f"bale{i}"], t0, (xy[0], xy[1], -3.2), -0.06, vt=1.6, tau=0.7, drift=dr, spin=(0.3, 0.2, 0.5), until=DUR)
+        o = OB[f"bale{i}"]; th, tl, dest = pulls[i]
+        tt = rise(o, t0, (xy[0], xy[1], -3.2), -0.06, vt=1.6, tau=0.7, drift=dr, spin=(0.3, 0.2, 0.5), until=th)
+        S.frame_set(F(th)); p0 = o.location.copy(); p1 = Vector((dest[0], dest[1], -0.06))
+        for t in frange(th, tl, 2 / FPS):
+            k = (t - th) / (tl - th); k = k * k * (3 - 2 * k)
+            o.location = p0.lerp(p1, k) + Vector((0, 0, 0.03 * math.sin(2 * math.pi * (t - th) / 1.3))); o.keyframe_insert("location", frame=F(t))
+        float_at(o, tl, DUR, tuple(p1), amp=0.03, period=3.1)
         for k in range(3):  # the splash where it breaks the surface
             pz = new_puff(f"spl{i}{k}", (0.95, 0.97, 1.0)); pz.parent = OB["SWELL"]
             puff(pz, tt + 0.05 * k, (xy[0] + dr[0] * (tt - t0) + rnd.uniform(-0.3, 0.3), xy[1] + dr[1] * (tt - t0) + rnd.uniform(-0.3, 0.3), 0.1),
@@ -564,12 +572,25 @@ def sh015():  # Shot 2 (Leonard's frame 2, "the stuff coming up and the snorkler
     OB["strobe"].parent = OB["bale1"]; OB["strobe"].location = (0, 0, 0.3); OB["strobe"].scale = (0.07, 0.07, 0.05); V("strobe", 0, False)
     t = 0.8
     while t < DUR: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
-    # Ray at the helm on the flybridge, still. Teddy at the stern rail, watching, then reaching down to the ladder.
+    # Ray at the helm on the flybridge, still. Teddy grabs the boathook, steps down onto the swim platform and hooks the
+    # bales in. Brandt needs no help: he climbs out on his own.
     rp = (2.35, 0.3, FB)
     A(R, 0, rp, (0.5, 1)); A(R, 4.5, rp, (0.5, 1)); A(R, 6, rp, (1, 0.6), "look_down"); A(R, DUR, rp, (1, 0.6), "look_down")
     tp = (6.05, 1.1, CK)
-    A(T, 0, tp, (1, 0.3)); A(T, 4.0, tp, (1, 0.3)); A(T, 5.0, tp, (1, 0.6), "look_down"); A(T, 16.5, tp, (1, 0.4), "look_down")
-    A(T, 18.0, tp, (1, 0.3), "reach_down"); A(T, 21.0, tp, (1, 0.3), "reach_down"); A(T, 22.5, (5.9, 1.0, CK), (0.8, 0.6)); A(T, DUR, (5.9, 1.0, CK), (0.8, 0.6))
+    pp = (6.95, 0.5, PL)
+    A(T, 0, tp, (1, 0.3)); A(T, 4.0, tp, (1, 0.3)); A(T, 5.0, tp, (1, 0.6), "look_down"); A(T, 5.8, tp, (1, 0.6))
+    A(T, 7.4, pp, (1, 0.8)); walk(T, 5.8, 7.4, 0.5)
+    for th, tl, _ in pulls:  # reach out with the hook, catch, then pull it in hand over hand
+        A(T, th - 0.8, pp, (1, 0.8)); A(T, th, pp, (1, 0.9), "reach_down"); A(T, tl - 0.4, pp, (1, 0.5)); A(T, tl, pp, (1, 0.4), "reach_down")
+    A(T, 21.0, pp, (1, 0.4)); A(T, DUR, pp, (0.6, 0.9))
+    import bmesh as _bm
+    me = D.meshes.new("boathook"); bm = _bm.new(); _bm.ops.create_cube(bm, size=1)
+    for v in bm.verts: v.co.z -= 0.5
+    bm.to_mesh(me); bm.free()
+    hk = OB.new("boathook", me); D.collections["PROPS"].objects.link(hk); hk.parent = OB[f"{T}_armR"]
+    hk.location = (0, 0, -HGT[T] * 0.4 + 0.25); hk.scale = (0.06, 0.06, 2.3)  # a real pole is thinner; at 42 m it would vanish
+    mh = D.materials.new("m_boathook"); mh.diffuse_color = (0.85, 0.85, 0.8, 1); me.materials.append(mh)
+    V("boathook", 0, False); V("boathook", 5.8, True)
     # Brandt: hidden until his head breaks the surface beside the bales; a few strokes to the ladder; four rungs up
     lx, ly = 7.6, 1.42; hd = HGT[B]
     sw = Vector((lx + 0.2, ly + 0.05)) - Vector((8.6, 2.7)); fsw = (sw.x, sw.y)
@@ -604,7 +625,62 @@ def sh015():  # Shot 2 (Leonard's frame 2, "the stuff coming up and the snorkler
         C(c, t, (3.0 + 0.3 * math.sin(2 * math.pi * t / 7.3), 42.0, 0.3 + bob), (2.0, 0.0, 3.9 + sway), 36 + 8 * k)
 
 @shot
-def sh020():  # Wreck divers. Locked, bolted aft of the wheelhouse (the radio frame): Ray at the rail at right, the cockpit
+def sh020():  # Shot 3, Wreck divers (Leonard's frame 3 note: "camera angle up above, close up of Ray ... while below the
+    # two finish the work. A close-up of him on one side, and the two in the distance. He's in charge; the two below are
+    # very distant but allies."). High on the flybridge: Ray close at frame right at the aft rail by the radio, the cockpit
+    # below and behind him at left. Locked, a slow focus pull between him and them.
+    # Beginning: Ray at the rail, the radio, "Tell him Monday." Middle: below, Brandt hands the bales up over the transom
+    # and Teddy drops them on the deck; brown water spreads; the cigarette. End: Ray looks at it; Teddy looks up at him;
+    # Ray picks up the mic, hangs it back up, and turns back to the lens.
+    DUR = 35
+    setup(DUR, {"BOAT", "SEA"}); env(0, "day")
+    cast(R, T, B); props("bale0", "bale1", "bale2", "stain")
+    import bmesh
+    def gadget(name, size, rgb, glow=0):
+        me = D.meshes.new(name); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); bm.to_mesh(me); bm.free()
+        o = OB.new(name, me); D.collections["PROPS"].objects.link(o); o.scale = size
+        m = D.materials.new(name); m.use_nodes = True; nt = m.node_tree
+        bs = nt.nodes["Principled BSDF"]; bs.inputs["Base Color"].default_value = (*rgb, 1)
+        if glow: bs.inputs["Emission Color"].default_value = (*rgb, 1); bs.inputs["Emission Strength"].default_value = glow
+        o.data.materials.append(m); return o
+    gadget("radio_box", (0.12, 0.3, 0.16), (0.05, 0.05, 0.05)).location = (2.66, 0.75, FB + 1.02)
+    lamp = gadget("radio_lamp", (0.02, 0.05, 0.04), (1, 0.1, 0.05), glow=8); lamp.location = (2.59, 0.7, FB + 1.06)
+    gadget("mic", (0.05, 0.05, 0.12), (0.03, 0.03, 0.03)).location = (2.6, 0.95, FB + 0.98)
+    hold("mic", R, 3.0, 12.0); hold("mic", R, 28.0, 31.0)
+    rp = (2.3, 0.55, FB); fwd = (-1, 0.15); aft = (1, -0.35)
+    A(R, 0, rp, fwd); A(R, 3.0, rp, (0.3, 1), "mic"); A(R, 8, rp, (-0.6, 0.6), "mic"); A(R, 11, rp, (-0.6, 0.6), "mic")
+    A(R, 12.5, rp, fwd); A(R, 15.5, rp, fwd); A(R, 17, rp, aft, "look_down"); A(R, 27, rp, aft, "look_down")
+    A(R, 28.0, rp, (-0.6, 0.6), "mic"); A(R, 30.0, rp, (-0.6, 0.6), "mic"); A(R, 31.2, rp, (-0.3, 0.9)); A(R, 33, rp, fwd); A(R, DUR, rp, fwd)
+    # below: Brandt on the swim platform lifts each bale out of the sea and hands it over the transom; Teddy takes it,
+    # turns and drops it on the white deck by the fighting chair
+    bp, tp = (6.95, 0.4, PL), (5.95, 0.3, CK)
+    A(B, 0, bp, (1, 0)); A(T, 0, tp, (1, 0))
+    land = [(5.35, 0.55), (5.3, 0.0), (5.6, 0.3)]
+    for i, t0 in enumerate((5.0, 13.0, 21.0)):
+        o = OB[f"bale{i}"]; P(f"bale{i}", 0, (7.8, 0.6 - 0.5 * i, -0.06))
+        A(B, t0, bp, (1, 0), "reach_down"); A(B, t0 + 1.2, bp, (-1, 0), "reach_up"); hold(f"bale{i}", B, t0 + 0.8, t0 + 2.2)
+        A(T, t0 + 1.0, tp, (1, 0)); A(T, t0 + 2.0, tp, (1, 0), "reach_up"); hold(f"bale{i}", T, t0 + 2.2, t0 + 3.6)
+        A(T, t0 + 3.2, tp, (-1, 0.3)); A(T, t0 + 3.6, tp, (-1, 0.3), "reach_down")
+        P(f"bale{i}", t0 + 3.6, (land[i][0], land[i][1], CK + 0.25 + 0.35 * (i == 2)))
+        A(B, t0 + 2.6, bp, (1, 0)); A(T, t0 + 4.6, tp, (1, 0))
+    V("stain", 0, False); V("stain", 8.7, True)
+    P("stain", 0, (5.35, 0.35, CK + 0.01)); OB["stain"].scale = (0.05, 0.05, 1); OB["stain"].keyframe_insert("scale", frame=F(8.7))
+    for tt, sc in ((11, 0.45), (17, 0.75), (25, 0.95), (DUR, 1.0)):
+        OB["stain"].scale = (1.8 * sc, 1.4 * sc, 1); OB["stain"].keyframe_insert("scale", frame=F(tt))
+    A(T, 22.5, tp, (-1, 0.2), "hand_hip"); A(T, 24.5, tp, (-1, 0.2), "hand_hip")   # the cigarette goes on the teak
+    A(T, 26.0, tp, (-0.9, 0.3), "look_up"); A(T, DUR, tp, (-0.9, 0.3), "look_up")   # and he looks up at Ray
+    A(B, 27, bp, (1, 0)); A(B, DUR, bp, (0.6, -0.8))
+    c = camera("SH020_A", 0)
+    c.data.dof.use_dof = True; c.data.dof.aperture_fstop = 2.8
+    M, AIM = (1.55, 1.85, FB + 2.3), (4.8, -0.5, 2.4)  # above and beside him: Ray close at frame right, the cockpit at left
+    C(c, 0, M, AIM, 20); C(c, DUR, M, AIM, 20)
+    fr_, fc_ = (Vector(rp) + Vector((0, 0, 1.6)) - Vector(M)).length, (Vector((5.6, 0.3, CK + 1.2)) - Vector(M)).length
+    for t, fd in ((0, fr_), (12.5, fr_), (14.5, fc_), (26.5, fc_), (28.0, fr_), (DUR, fr_)):
+        c.data.dof.focus_distance = fd; c.data.dof.keyframe_insert("focus_distance", frame=F(t))
+
+
+@shot
+def sh020_v1():  # (first staging, kept) Wreck divers. Locked, bolted aft of the wheelhouse (the radio frame): Ray at the rail at right, the cockpit
     # below at left. Beginning: Ray easy at the rail, the mic. Middle: below him the bale lands, the stain spreads.
     # End: he steps to the radio, close to the lens, and turns it down to nothing.
     setup(37, {"BOAT", "SEA"}); env(0, "day")
