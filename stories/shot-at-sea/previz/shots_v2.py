@@ -753,7 +753,71 @@ def sh030():
 
 
 @shot
-def sh040():  # The count. A: bolted on the bow, looking aft. B: a diver's camera under the starboard side.
+def sh040():  # Shot 5, the count and the shot (Leonard's frame 5 note: "static shot, Ray goes from getting off the stairs to
+    # walking into the foreground where he is now so that we as audience see everything"; draft 16: the count is in the
+    # cockpit). Locked, eye height in the aft port corner of the cockpit, looking forward. Ray foreground left, Teddy
+    # foreground right, the salon door deep between them: Brandt comes out of it behind Ray.
+    # Beginning: Ray climbs down from the flybridge and walks into the foreground; Teddy hands him the envelope.
+    # Middle: he counts; Brandt comes out barefoot, pistol behind his back; "Twenty. We said twenty-five." He counts again.
+    # End: Teddy steps out of the way; Ray sees it, turns, swings the envelope; the shot; he goes over the port gunwale;
+    # the bills; Brandt at the rail fires down into the water.
+    DUR = 46
+    setup(DUR, {"BOAT", "SEA"}); env(0, "day")
+    cast(R, T, B); props("envelope", "pistol", "bale0", "bale1", "bale2", "stain")
+    for i, xy in enumerate([(5.35, 0.55), (5.3, 0.0), (5.6, 0.3)]): P(f"bale{i}", 0, (xy[0], xy[1], CK + 0.25 + 0.35 * (i == 2)))  # as SH020 left them
+    P("stain", 0, (5.35, 0.35, CK + 0.01)); OB["stain"].scale = (1.8, 1.4, 1)
+    rc, tc = (5.0, -0.75, CK), (5.85, 1.05, CK)
+    toT, toB = (0.45, 1.0), (-1.0, 0.45)
+    # Ray down the flybridge ladder (starboard, forward), then into the foreground
+    lx, ly = 3.15, 1.38
+    A(R, 0, (lx - 0.05, ly, FB - 0.3), (-1, 0), "climb"); A(R, 1.6, (lx, ly, 1.9), (-1, 0), "climb2")
+    A(R, 3.2, (lx, ly, 1.2), (-1, 0), "climb"); A(R, 4.6, (lx + 0.1, ly, CK), (-1, 0))
+    A(R, 5.4, (lx + 0.3, ly - 0.1, CK), (1, -0.6)); A(R, 9.4, rc, toT); walk(R, 5.4, 9.4)
+    # Teddy waits by the bales, takes the envelope out, hands it over
+    td = (4.3, -1.4, CK)  # by the salon, watching Ray come down; then to the bales
+    A(T, 0, td, (-0.3, 1)); A(T, 4.8, td, (-0.3, 1)); A(T, 5.4, td, (1, 0.8)); A(T, 8.6, tc, (-0.45, -1.0)); walk(T, 5.4, 8.6, 0.5)
+    hold("envelope", T, 0, 10.6); A(T, 10.0, tc, (-0.45, -1.0), "count"); A(T, 10.8, tc, (-0.45, -1.0))
+    hold("envelope", R, 10.6, 39.6)
+    A(R, 10.6, rc, toT, "count"); A(R, 12.0, rc, toT); A(R, 15.8, rc, toT)       # "Count it." "I trust you." "Just count it, Ray."
+    for k, tt in enumerate([x * 0.5 for x in range(33, 57)]):                     # counting, 16.5 to 28
+        A(R, tt, rc, (0.75 + 0.05 * (k % 2), 1.0), "count")
+    A(R, 28.6, rc, toT); A(R, 31.0, rc, toT)                                     # "Twenty. We said twenty-five." "Count it again."
+    for k, tt in enumerate([x * 0.5 for x in range(63, 74)]):                     # again, 31.5 to 36.5
+        A(R, tt, rc, (0.75 + 0.05 * (k % 2), 1.0), "count")
+    A(T, 30.6, tc, (-0.45, -1.0), "hand_hip"); A(T, 31.4, tc, (-0.45, -1.0))
+    # Teddy steps out of the line of fire; Ray sees him do it
+    A(T, 36.0, tc, (-0.45, -1.0)); A(T, 37.0, (6.35, 1.7, CK), (-0.9, -0.8)); walk(T, 36.0, 37.0, 0.45)
+    A(R, 37.2, rc, toT, "count"); A(R, 37.6, rc, (0.7, 1.0))
+    A(R, 38.3, rc, toB); A(R, 38.7, rc, toB, "swing"); A(R, 39.0, rc, toB, "hit")
+    # the leg folds; he goes into the port gunwale and over it
+    A(R, 39.5, (5.1, -1.7, CK - 0.15), (-0.4, 1), "fall")
+    z0 = CK - 0.15
+    path_actor(R, 39.6, 40.9, lambda d: Vector((5.1, -1.85 - 0.9 * d, max(z0 + 1.0 * d - 0.5 * G * d * d, -0.7))), lambda d: (-0.2, 1), "fall")
+    V(R, 41.2, False)
+    for k in range(4):
+        pz = new_puff(f"spl{k}", (0.95, 0.97, 1.0)); pz.parent = OB["SWELL"]
+        puff(pz, 40.5 + 0.05 * k, (5.1 + 0.2 * (k - 1.5), -2.75, 0.1), (0, -0.2, 1.0), grow=(0.3, 1.2), life=1.4)
+    for i in range(12):
+        n = f"bill{i}"; V(n, 0, False); V(n, 39.6, True)
+        flutter(OB[n], 39.6, (5.1, -1.9, CK + 1.2), (random.uniform(-1.0, 1.0), random.uniform(-2.2, -0.6), random.uniform(0.6, 2.0)), t_max=DUR - 39.6, seed=i)
+    # Brandt: out of the salon door at 21, barefoot, the pistol behind his back; to Ray's back; the shot; to the rail
+    bd, be = (3.3, -0.2, CK), (4.25, -0.15, CK)
+    A(B, 0, bd, (1, -0.3)); V(B, 0, False); V(B, 21.0, True)
+    A(B, 22.0, bd, (1, -0.3)); A(B, 33.0, be, (1, -0.3)); walk(B, 22.0, 33.0, 0.8)
+    hold("pistol", B, 21.0, DUR, "L")
+    A(B, 37.8, be, (1, -0.3)); A(B, 38.4, be, (1, -0.75), "aim"); A(B, 39.2, be, (1, -0.75), "aim")
+    flash(38.8, (4.75, -0.65, CK + 1.3))
+    A(B, 40.0, be, (0.5, -1)); A(B, 41.4, (4.85, -1.7, CK), (0.1, -1)); walk(B, 40.0, 41.4, 0.5)
+    A(B, 42.2, (4.85, -1.7, CK), (0.1, -1), "aim"); A(B, DUR, (4.85, -1.7, CK), (0.1, -1), "aim")
+    flash(43.6, (4.9, -2.3, CK + 1.1))
+    A(T, 40.0, (6.35, 1.7, CK), (-0.6, -1)); A(T, 41.0, (6.35, 1.7, CK), (-0.6, -1), "look_down"); A(T, DUR, (6.35, 1.7, CK), (-0.6, -1), "look_down")
+    c = camera("SH040_A", 0)
+    M, AIM = (7.2, -0.45, 2.35), (3.4, 0.1, 1.4)  # on the swim platform, over the transom, looking forward
+    C(c, 0, M, AIM, 18); C(c, DUR, M, AIM, 18)
+
+
+@shot
+def sh040_v1():  # (first staging, kept) The count. A: bolted on the bow, looking aft. B: a diver's camera under the starboard side.
     setup(92, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
     cast(R, T, B); props("keys_float", "envelope", "pistol")
     # Ray at the helm behind the front windows, keys into the pocket; out the back door, down the ladder, along the
