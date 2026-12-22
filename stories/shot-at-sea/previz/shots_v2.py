@@ -370,7 +370,7 @@ def sh010():  # Shot 1 (Leonard, 2026-12-21). One camera low on the sand that ne
         OB[o].parent = OB["SWELL"]
     P("cinder_block", 0, (sx, sy, sz + 0.1)); P("tracker", 0, (sx + 0.14, sy - 0.3, sz + 1.06))
     # the beacon: an orange housing, always there; only its dome flashes
-    BX, BY, BZ = sx + 0.32, sy - 0.27, sz + 0.98  # strapped to the near face of the middle bale
+    BX, BY, BZ = sx + 0.32, sy - 0.27, sz + 0.86  # strapped to the near face of the middle bale
     blk("strobe_body", (0.95, 0.42, 0.05), (BX, BY, BZ), (0.08, 0.08, 0.16))
     OB["strobe"].scale = (0.07, 0.07, 0.05); OB["strobe"].location = (BX, BY, BZ + 0.105); V("strobe", 0, False)
     t = 0.8
@@ -469,12 +469,30 @@ def sh010():  # Shot 1 (Leonard, 2026-12-21). One camera low on the sand that ne
     A1 = Vector((rx + 0.15, ry, zc + 0.1)); A2 = Vector((sx, sy - 0.2, sz + 1.0)); A3 = Vector((sx - 0.2, sy - 0.5, sz + 3.4))
     def sm(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
     def pos_at(t): return P0.lerp(P1, sm(t / DUR))
-    def aim_at(t):  # two overlapping soft ramps blend into one move: across to the stack, then up after the cut
-        return A0 + (A2 - A0) * sm(t / 24.0) + (A3 - A2) * sm((t - 19.0) / 13.0)
-    def ang2(c, p):
-        d = p - c; return math.atan2(d.y, d.x), math.atan2(d.z, d.xy.length)
+    # framing: every phase has a subject and a place for it in the frame; the camera solves pan and tilt so the
+    # subject sits there, and the phases hand over with long eases (u, v: 0..1 from the left and bottom of frame)
+    def lens_at(t): return math.exp(math.log(85) + (math.log(32) - math.log(85)) * sm(t / 22.0) + (math.log(30) - math.log(32)) * sm((t - 22.0) / 10.0))
+    def frame_on(c, X, u, v, L):
+        d = X - c; yw = math.atan2(d.y, d.x); pt = math.atan2(d.z, d.xy.length)
+        ax = math.atan((u - 0.5) * 36 / L); ay = math.atan((v - 0.5) * 36 * (370 / 864) / L)
+        return yw + ax, pt - ay
+    def group(t):  # the diver (head to fins) and the stack, framed as one
+        hd = hipw(t) + Vector((0.55 * f.x, 0.55 * f.y, 0.1)); ft = hipw(t) - Vector((1.0 * f.x, 1.0 * f.y, 0.1))
+        return (hd + ft + Vector((sx, sy, sz + 0.9)) * 2) / 4
+    phases = [  # (blend in from, blend in to, subject, u, v)
+        (0.0, 0.0, lambda t: Bp + Vector((0, 0, 0.02)), 0.6, 0.5),        # the beacon, whole, right of centre
+        (5.5, 9.5, lambda t: (Rp + Bp + Vector((0, 0, 0.1))) / 2, 0.5, 0.5),  # hand and knife low left, beacon high right
+        (11.0, 19.0, group, 0.5, 0.48),                                    # the diver beside the stack
+        (22.0, 25.5, lambda t: hipw(t) + Vector((0, 0, 0.25)), 0.5, 0.42), # the diver climbing, room above him
+    ]
     def target(t):
-        yw, pt = ang2(pos_at(t), aim_at(t)); return (yw, pt, math.log(85) + (math.log(30) - math.log(85)) * sm(t / DUR))
+        c = pos_at(t); L = lens_at(t); cur = None
+        for t0, t1, subj, u, v in phases:
+            g = frame_on(c, subj(t), u, v, L)
+            if cur is None: cur = g; continue
+            w = sm((t - t0) / (t1 - t0))
+            cur = (cur[0] + (g[0] - cur[0]) * w, cur[1] + (g[1] - cur[1]) * w)
+        return (cur[0], cur[1], math.log(L))
     def wob(t, amp, per):
         return amp * (0.6 * math.sin(2 * math.pi * t / per + 1.3) + 0.3 * math.sin(2 * math.pi * t / (per * 0.613) + 0.4) + 0.1 * math.sin(2 * math.pi * t / (per * 0.377) + 2.2))
     def focus_at(t, c):  # beacon, then a slow pull to the hand and knife, then the diver as he leaves
