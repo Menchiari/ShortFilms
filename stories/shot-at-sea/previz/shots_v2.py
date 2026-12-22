@@ -553,10 +553,11 @@ def sh015():  # Shot 2 (Leonard's frame 2, "the stuff coming up and the snorkler
     import bmesh
     for o in ("bale0", "bale1", "bale2"): OB[o].parent = OB["SWELL"]
     # the bales come up from the drop one after another, top bale first, and bob in a loose group off the stern
-    starts = [(3.2, (8.7, 2.9), (0.05, 0.04)), (3.6, (8.3, 3.5), (-0.03, 0.06)), (4.2, (9.1, 3.3), (0.06, 0.02))]
+    starts = [(3.2, (5.4, 4.6), (0.05, 0.04)), (3.6, (4.7, 5.2), (-0.03, 0.06)), (4.2, (6.0, 5.0), (0.06, 0.02))]
     rnd = random.Random(5)
-    # Teddy hooks them in one by one with a boathook and drags them to the platform (Leonard, 2026-12-22)
-    pulls = [(9.0, 11.6, (7.75, 0.95)), (13.0, 15.6, (7.8, 0.3)), (17.4, 20.0, (7.85, -0.35))]
+    # Teddy kneels at the cockpit side and hooks them in to the hull one by one, then lifts each aboard (Leonard, 2026-12-22)
+    pulls = [(9.0, 11.6, (5.2, 2.45)), (13.0, 15.6, (5.0, 2.45)), (17.4, 20.0, (5.3, 2.45))]
+    deck = [(5.4, 0.9), (4.9, 0.6), (5.6, 0.3)]
     for i, (t0, xy, dr) in enumerate(starts):
         o = OB[f"bale{i}"]; th, tl, dest = pulls[i]
         tt = rise(o, t0, (xy[0], xy[1], -3.2), -0.06, vt=1.6, tau=0.7, drift=dr, spin=(0.3, 0.2, 0.5), until=th)
@@ -564,7 +565,9 @@ def sh015():  # Shot 2 (Leonard's frame 2, "the stuff coming up and the snorkler
         for t in frange(th, tl, 2 / FPS):
             k = (t - th) / (tl - th); k = k * k * (3 - 2 * k)
             o.location = p0.lerp(p1, k) + Vector((0, 0, 0.03 * math.sin(2 * math.pi * (t - th) / 1.3))); o.keyframe_insert("location", frame=F(t))
-        float_at(o, tl, DUR, tuple(p1), amp=0.03, period=3.1)
+        float_at(o, tl, tl + 0.6, tuple(p1), amp=0.03, period=3.1)
+        hold(f"bale{i}", T, tl + 0.6, tl + 1.6)
+        P(f"bale{i}", tl + 1.6, (deck[i][0], deck[i][1], CK + 0.25))
         for k in range(3):  # the splash where it breaks the surface
             pz = new_puff(f"spl{i}{k}", (0.95, 0.97, 1.0)); pz.parent = OB["SWELL"]
             puff(pz, tt + 0.05 * k, (xy[0] + dr[0] * (tt - t0) + rnd.uniform(-0.3, 0.3), xy[1] + dr[1] * (tt - t0) + rnd.uniform(-0.3, 0.3), 0.1),
@@ -572,25 +575,28 @@ def sh015():  # Shot 2 (Leonard's frame 2, "the stuff coming up and the snorkler
     OB["strobe"].parent = OB["bale1"]; OB["strobe"].location = (0, 0, 0.3); OB["strobe"].scale = (0.07, 0.07, 0.05); V("strobe", 0, False)
     t = 0.8
     while t < DUR: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
-    # Ray at the helm on the flybridge, still. Teddy grabs the boathook, steps down onto the swim platform and hooks the
-    # bales in. Brandt needs no help: he climbs out on his own.
+    # Ray at the helm on the flybridge, still. Teddy grabs the boathook, kneels at the cockpit side and hooks the bales
+    # in. Brandt needs no help: he climbs out on his own by the dive ladder at the stern.
     rp = (2.35, 0.3, FB)
     A(R, 0, rp, (0.5, 1)); A(R, 4.5, rp, (0.5, 1)); A(R, 6, rp, (1, 0.6), "look_down"); A(R, DUR, rp, (1, 0.6), "look_down")
     tp = (6.05, 1.1, CK)
-    pp = (6.95, 0.5, PL)
-    A(T, 0, tp, (1, 0.3)); A(T, 4.0, tp, (1, 0.3)); A(T, 5.0, tp, (1, 0.6), "look_down"); A(T, 5.8, tp, (1, 0.6))
-    A(T, 7.4, pp, (1, 0.8)); walk(T, 5.8, 7.4, 0.5)
-    for th, tl, _ in pulls:  # reach out with the hook, catch, then pull it in hand over hand
-        A(T, th - 0.8, pp, (1, 0.8)); A(T, th, pp, (1, 0.9), "reach_down"); A(T, tl - 0.4, pp, (1, 0.5)); A(T, tl, pp, (1, 0.4), "reach_down")
-    A(T, 21.0, pp, (1, 0.4)); A(T, DUR, pp, (0.6, 0.9))
+    pp = (5.15, 1.5, CK)
+    A(T, 0, tp, (1, 0.3)); A(T, 4.0, tp, (1, 0.3)); A(T, 5.0, tp, (0.3, 1), "look_down"); A(T, 5.8, tp, (0, 1))
+    A(T, 7.0, pp, (0, 1)); walk(T, 5.8, 7.0, 0.5); A(T, 7.8, pp, (0, 1), "kneel")
+    for th, tl, _ in pulls:  # reach out with the hook, catch, pull it in to the hull, lift it aboard, put it down behind him
+        A(T, th - 0.6, pp, (0, 1), "kneel"); A(T, th, pp, (0.1, 1), "kneel_reach"); A(T, tl - 0.3, pp, (0, 1), "kneel")
+        A(T, tl + 0.5, pp, (0, 1), "kneel_reach"); A(T, tl + 1.1, pp, (0, 1), "kneel"); A(T, tl + 1.6, pp, (0.3, -1), "kneel")
+        A(T, tl + 2.0, pp, (0, 1), "kneel")
+    A(T, 22.0, pp, (0, 1), "kneel"); A(T, 23.0, pp, (0.6, 0.8)); A(T, DUR, pp, (0.6, 0.8))
     import bmesh as _bm
     me = D.meshes.new("boathook"); bm = _bm.new(); _bm.ops.create_cube(bm, size=1)
     for v in bm.verts: v.co.z -= 0.5
     bm.to_mesh(me); bm.free()
     hk = OB.new("boathook", me); D.collections["PROPS"].objects.link(hk); hk.parent = OB[f"{T}_armR"]
-    hk.location = (0, 0, -HGT[T] * 0.4 + 0.25); hk.scale = (0.06, 0.06, 2.3)  # a real pole is thinner; at 42 m it would vanish
+    hk.location = (0, 0, -HGT[T] * 0.4 + 0.25); hk.scale = (0.09, 0.09, 2.6)  # a real pole is thinner; at 42 m it would vanish
     mh = D.materials.new("m_boathook"); mh.diffuse_color = (0.85, 0.85, 0.8, 1); me.materials.append(mh)
     V("boathook", 0, False); V("boathook", 5.8, True)
+    for sd in ("L", "R"): V(f"{B}_arm{sd}", 0, False)  # Brandt without arms: the arm animation doesn't read (Leonard, 2026-12-22)
     # Brandt: hidden until his head breaks the surface beside the bales; a few strokes to the ladder; four rungs up
     lx, ly = 7.6, 1.42; hd = HGT[B]
     sw = Vector((lx + 0.2, ly + 0.05)) - Vector((8.6, 2.7)); fsw = (sw.x, sw.y)
@@ -648,8 +654,8 @@ def sh020():  # Shot 3, Wreck divers (Leonard's frame 3 note: "camera angle up a
     gadget("mic", (0.05, 0.05, 0.12), (0.03, 0.03, 0.03)).location = (2.6, 0.95, FB + 0.98)
     hold("mic", R, 3.0, 12.0); hold("mic", R, 28.0, 31.0)
     rp = (2.3, 0.55, FB); fwd = (-1, 0.15); aft = (1, -0.35)
-    A(R, 0, rp, fwd); A(R, 3.0, rp, (0.3, 1), "mic"); A(R, 8, rp, (-0.6, 0.6), "mic"); A(R, 11, rp, (-0.6, 0.6), "mic")
-    A(R, 12.5, rp, fwd); A(R, 15.5, rp, fwd); A(R, 17, rp, aft, "look_down"); A(R, 27, rp, aft, "look_down")
+    A(R, 0, rp, fwd); A(R, 3.0, rp, (-0.6, 0.6), "mic"); A(R, 8, rp, (-0.6, 0.6), "mic"); A(R, 11, rp, (-0.6, 0.6), "mic")
+    A(R, 12.5, rp, fwd); A(R, 15.5, rp, fwd); A(R, 16.8, rp, aft); A(R, 17.6, rp, aft, "look_down"); A(R, 27, rp, aft, "look_down")
     A(R, 28.0, rp, (-0.6, 0.6), "mic"); A(R, 30.0, rp, (-0.6, 0.6), "mic"); A(R, 31.2, rp, (-0.3, 0.9)); A(R, 33, rp, fwd); A(R, DUR, rp, fwd)
     # below: Brandt on the swim platform lifts each bale out of the sea and hands it over the transom; Teddy takes it,
     # turns and drops it on the white deck by the fighting chair
