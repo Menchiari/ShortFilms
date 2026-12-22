@@ -1,59 +1,39 @@
-BRAINTRUST REVIEW: Shot at Sea, screenplay draft 15. 2026-12-21.
-Saved unedited. Lenses: Spielberg (early), Cameron, Wilbur Smith. No note applied yet: Leonard decides.
+# Braintrust review: Shot at Sea, screenplay draft 16 (2026-12-22)
 
-N1 [MAJOR] Bow, the mic beat
-Problem: Ray sees the bales, picks up the mic and hangs it up. On screen that is a man who understands the cargo and chooses the money. Leonard decided Ray "didn't know" and wants good and bad kept apart.
-Evidence: "Ray picks up the mic. He hangs it back up." Note: "He thinks of calling it in and doesn't".
-Effect: the audience marks Ray as complicit before the shot, which blurs the line Leonard asked for.
-Principle: anti-slop 34. The note tags it [PROPOSED], but the beat changes Leonard's fact.
-Direction: can Ray's look go to the cigarette and the stain (his boat) and not to the radio, so Teddy still sees him look but Ray chooses nothing?
+Lenses: Spielberg (early), Cameron, Kubrick. Draft 15 notes still open: N1, N4, N5, N6, N7, N8, N9, N10 and its open questions; repeated below where draft 16 touches them.
 
-N2 [MAJOR] Ladder, LATE NIGHT
-Problem: The climb is the final goal, and it gets one summary line. It is the shortest obstacle in Part Three when it should be the hardest. Four faints also start the same way ("His sight goes grey" three times, "His face goes grey" once), so they look identical on screen.
-Evidence: "Rung five: the knot takes a full minute. Rung six: ... Rung seven: he ties it with his teeth."
-Effect: the section Leonard likes most loses pace right where it should peak, and the faints start to read as repetition.
-Principle: Cameron, escalation by stacking. Anti-slop 11 (a list of three).
-Direction: what new thing does the last stretch take from him that the rope can't fix?
+N1 [MAJOR] 96-107, galley: "Brandt slides the magazine in." comes before the plan, so Brandt has already decided; his later nod reads as a formality, not a choice. Direction: where does Brandt actually say yes? Could the magazine go in on the nod?
 
-N3 [MAJOR] Flashback, 1976
-Problem: A father telling a fallen boy "get up" is the stock version of this device. The snapper is a symbol the scene points at. It also doesn't work physically: a fish "with the hook still in its lip" is still on the line and can't get away over the side. Nothing the boy learns causes what Ray does when he wakes (the bowline).
-Evidence: "Nobody comes out here for you, Ray. You get up yourself."
-Effect: the audience can predict it. The line also sounds like a motto, and the ending (someone comes) proves it wrong, with no sign that this is meant.
-Principle: anti-slop 9, 25 and 29.
-Direction: could the father's hands teach the exact thing Ray uses next, such as the knot, so the flashback pays off in the next scene instead of stating the theme?
+N2 [MAJOR] 99, Teddy's plan speech: the content Leonard asked for is there, the contempt mostly isn't. Seven sentences of procedure, neutral voice, no push-back from Brandt. "A man counting money doesn't turn around." is a maxim (anti-slop 9) but sets up a payoff (Ray turns, 156): keep the setup, change the wording. Direction: what does Teddy do or say to Brandt's hesitation itself? Where does Brandt interrupt?
 
-N4 [MAJOR] The night: "We meet their boat at dark"
-Problem: The film sets up a deadline (dark) and the owners of the bales watching the red dot. Then the whole night passes with no light, engine or sign of them.
-Effect: the audience waits for that boat all night. The threat is dropped, and the night has no outside pressure.
-Principle: Spielberg, hide the threat and show its effect. The setup has no payoff.
-Direction: what does the audience see or hear at dark that tells them the meeting was missed?
+N3 [MAJOR] 66-72 vs 91-94, motive: the note says the look is why they kill him; on screen the reason (he knows the drop, used every month) was true before he looked. Why hire a man you plan to kill? Direction: is the look the motive, or was the murder always planned?
 
-N5 [MAJOR] Keys, engines, helm
-Problem: The keys were spent as the lure, but the climax never shows what that cost him. Ray hot-wires the panel in the dark, half-conscious, with his teeth, after Brandt failed in daylight with a knife. His skill was never shown. The engines then idle all night and are missing from the final image ("sits alone... at her anchor"). He never moves the boat, and a DSC radio doesn't need the engines.
-Effect: the hot-wire is too convenient to believe, and the engines are a continuity hole.
-Principle: Cameron, set the rules early.
-Direction: Leonard's frame 3 already shows "Ray fixing the boat steer" at the helm. Could that set up the skill? Is the rewiring for the radio's power and not the engines? Should the empty ignition be shown?
+N4 [MAJOR] 66-72, Ray and the cargo (draft 15 N1, worse): a 1984 Keys captain who sees black bales with a homing transmitter knows. The note says "Now he sees the cargo". Contradicts Leonard's "didn't know". "Twenty. We said twenty-five." has no unit; if thousands, he knew before. Direction: can Ray's look land on the damage to his boat while Teddy reads it as Ray having seen the cargo?
 
-N6 [MAJOR] Source distance: research item
-Evidence: "He drinks water from the fridge in sips" and the rope on the ladder. The restatement's source-distance table lists "the soft drinks from the icebox" and "the tow-rope climb" as images to keep out.
-Direction: check both against the source text, not memory.
+N5 [MAJOR] 78, 302-310, 398-404, the receiver: (a) the receiver and chart vanish from the galley table at dusk; if on, it beeps through the packing. (b) Nothing on screen links the cylinder, the beeping box and "someone can find this load". (c) The final high shot can't show a thin antenna. Direction: one moment where the audience hears the beep and understands what it listens for.
 
-N7 [MINOR] Bow, the count: "He's only doing it to keep Teddy happy." The camera can't show this (anti-slop 18). The actor needs a behavior.
-N8 [MINOR] The pistol goes into his waistband and is never seen again, while unknown boats arrive.
-N9 [MINOR] The electrical tape appears in the salon without being set up.
-N10 [MINOR] Medical: a full night with a through-and-through thigh wound that bleeds again is still unverified. The doctor's answer decides whether Part Three is credible.
+N6 [MAJOR] "We meet their boat at dark" (draft 15 N4): dark passes with no sign of anyone, yet the final note says the owners heard the transmitter all night. Direction: what tells the audience at dark that the meeting was missed or someone is looking?
 
-Fidelity check: Leonard's notes are all in the draft (the insert, the annoyed count, the faint right after the kill, the night, the helm last, the flashback, his ending). The mic beat (N1) turns his "didn't know" into "knew and kept quiet". No broken non-negotiable. The Teddy line ("It's not your decision") and note 71 ("it isn't from a wreck") are mild cases of anti-slop 10.
-Anti-slop findings: 9, 10, 11, 18, 25, 29. No em dashes.
+N7 [MAJOR] 368-382, engines, radio, throttles (draft 15 N5): hot-wire unplanted; engines started before the radio for no stated reason; throttles while at anchor; diesels left running but no engine sound in the DAY scene. Direction: what exactly did Brandt tear out? Use the electrical tape (306) to plant the skill?
 
-Load-bearing, keep:
-- Ray eats the sandwiches he made for his killers and packs the wound with the towel used to dry the gun.
-- The rule that standing up costs consciousness.
-- The rope catching him under the arms.
-- His face coming off the teak.
-- The strobe on the bales in the last shot (whoever comes finds drugs and two bodies, so something is lost).
+N8 [MINOR] Housekeeping: line 10 still lists "the distress button"; 12 "distress-alert range"; 8 "the beacon". 378 EPIRB "on the hardtop" but the flybridge is "open". 404 states the Coast Guard has the alert as fact: keep it conditional. 80: whether a "fishing shirt" reads 1984: I don't know. Rest period-correct or flagged.
 
-Open questions for Leonard:
-1. Does Ray realize what the cargo is when he sees the bales, or stay unaware until the shot?
-2. Is the father's "nobody comes" supposed to be proven wrong by the ending?
-3. Now that Brandt is the hesitant one and Ray is plainly the good man, do you still want the throat shot while Brandt is pleading?
+N9 [MINOR] Props: the pistol goes into the waistband (288) and never returns while boats approach. Three bales lie in the cockpit all night, never mentioned 292-364. Teddy, who can't swim, heaves floating bales over the transom: say how (from the platform, with a gaff?). 186 "Feet run aft": Brandt is already aft.
+
+N10 [MINOR] 142 "He's only doing it to keep Teddy happy." unfilmable (anti-slop 18).
+
+N11 [MINOR] 66 three looks in a row; 362 rung five/six/seven triad.
+
+N12 [MINOR] Flashback: a snapper with the hook in its lip can't go over the side while on the line. "Nobody comes out here for you" is a motto, and the ending contradicts it.
+
+Fidelity: the galley line now given to Teddy with added words needs Leonard's sign-off. The transmitter, receiver, Loran chart, EPIRB and voice mayday are missing from the PROPOSED list. Source-distance items still to check against the source text (fridge water, rope on the ladder). Length target (8 pages vs about 11 minutes) unconfirmed.
+
+Keep: the plan stated then broken on its own cue; the towel and the sandwiches; standing costs consciousness; the rope catching him; the float lure and the drowning; something on the bales that tells the finder what she carried.
+
+Open questions for Leonard
+1. Does Ray understand the cargo when he sees the bales, or only at the shot? Is the fee 2,500 or 25,000?
+2. Do they kill him because he looked, or was it always the plan?
+3. Is the galley line Teddy's, as written?
+4. Do the bales' owners show any sign during the night?
+5. Is about 11 minutes now the target, replacing the 8-page ceiling?
+6. Is "nobody comes" meant to be proved wrong by the ending? Keep the throat shot on the pleading Brandt?
