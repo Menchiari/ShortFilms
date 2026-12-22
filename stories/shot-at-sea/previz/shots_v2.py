@@ -354,7 +354,7 @@ def sh010():  # Shot 1 (Leonard, 2026-12-22): "beacon first, knife reveal later,
     # the boxes as they rapidly move up with bubbles." One camera, one continuous move with weight. The diver's body stays
     # out of frame (the block mannequin cannot play a diver): only his forearms and gloves enter, and the cut is animated
     # as a real saw stroke along the blade.
-    DUR, CUT = 28, 17.0
+    DUR, CUT = 27, 13.5
     setup(DUR, {"BOAT", "SEA", "UNDERWATER"}); env(0, "day")
     sx, sy, sz = 8.3, 2.6, -12.2
     props("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2")
@@ -369,6 +369,11 @@ def sh010():  # Shot 1 (Leonard, 2026-12-22): "beacon first, knife reveal later,
         if rot is not None: o.rotation_mode = "QUATERNION"; o.rotation_quaternion = rot
         return o
     def sm(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
+    sea = D.materials["sea"]; nt = sea.node_tree
+    em = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeEmission"); mx = next(n for n in nt.nodes if n.bl_idname == "ShaderNodeMixShader")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); m2 = nt.nodes.new("ShaderNodeMixShader"); m2.inputs[0].default_value = 0.5
+    nt.links.new(em.outputs[0], m2.inputs[1]); nt.links.new(tr.outputs[0], m2.inputs[2]); nt.links.new(m2.outputs[0], mx.inputs[2])
+    sea.surface_render_method = "BLENDED"
     for o in ("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2"):
         OB[o].parent = OB["SWELL"]
     P("cinder_block", 0, (sx, sy, sz + 0.1)); P("tracker", 0, (sx + 0.14, sy - 0.3, sz + 1.06))
@@ -427,9 +432,47 @@ def sh010():  # Shot 1 (Leonard, 2026-12-22): "beacon first, knife reveal later,
     hl.keyframe_insert("location", frame=F(0)); hl.keyframe_insert("location", frame=F(CUT))
     hl.location = (rx - 0.03, ry - 0.12, zc + 0.08); hl.keyframe_insert("location", frame=F(CUT + 0.4))   # the rope tears out of his grip
     hl.location = (rx - 0.15, ry - 0.3, zc - 0.05); hl.keyframe_insert("location", frame=F(CUT + 3.0))
-    for i in range(5):
+    for i in range(4):
         pz = new_puff(f"breath{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
-        puff(pz, 1.5 + 3.4 * i, (rx - 0.45, ry - 0.6, zc + 0.2), (0.04, 0.05, 1.0), grow=(0.05, 0.16), life=3.0)
+        puff(pz, 1.0 + 3.3 * i, (rx - 0.45, ry - 0.6, zc + 0.2), (0.04, 0.05, 1.0), grow=(0.05, 0.16), life=3.0)
+    leg = LEG[B]
+    for side in "LR":
+        lb = OB[f"{B}_legbox{side}"]; mat = lb.data.materials[0]
+        th = blk(f"{B}_thigh{side}", (0, 0, 0), (0, 0, -leg / 4), (0.14, 0.15, leg / 2), f"{B}_leg{side}", "CAST"); th.data.materials[0] = mat
+        kn = OB.new(f"{B}_knee{side}", None); D.collections["CAST"].objects.link(kn); kn.parent = OB[f"{B}_leg{side}"]; kn.location = (0, 0, -leg / 2)
+        sh_ = blk(f"{B}_shin{side}", (0, 0, 0), (0, 0, -leg / 4), (0.12, 0.13, leg / 2), kn.name, "CAST"); sh_.data.materials[0] = mat
+        blk(f"{B}_fin{side}", (0.03, 0.03, 0.035), (0.03, 0, -leg / 2 - 0.3), (0.035, 0.24, 0.62), kn.name, "CAST")
+        ab = OB[f"{B}_armbox{side}"]; ab.scale = (0.065, 0.065, ab.scale[2])
+        blk(f"{B}_glove{side}", glove, (0, 0, -HGT[B] * 0.4 - 0.02), (0.075, 0.06, 0.11), f"{B}_arm{side}", "CAST")
+    SWAP = CUT + 3.4  # the camera is off the hands and has not found him yet
+    V(B, 0, False); V(B, SWAP, True)
+    for side in "LR": V(f"{B}_legbox{side}", 0, False); V(f"{B}_legbox{side}", SWAP, False)
+    V("handR", 0, True); V("handL", 0, True); V("handR", SWAP, False); V("handL", SWAP, False)
+    def knees(t, kl, kr):
+        for side, k in (("L", kl), ("R", kr)):
+            o = OB[f"{B}_knee{side}"]; o.rotation_euler = (0, rad(-k), 0); o.keyframe_insert("rotation_euler", frame=F(t))
+    f = Vector((0.6, 0.8)); head = Vector((rx + 0.1, ry - 0.42)); root = head - 0.72 * f
+    hip0 = Vector((root.x, root.y, sz + 1.04 + 0.13))
+    def hipw(t):  # a beat of hang after the snap, then a steady climb of about 0.7 m/s, drifting toward the stack
+        d = max(0.0, t - (CUT + 0.6)); g = 1 - math.exp(-d / 4)
+        return hip0 + Vector((0.3 * g, 0.4 * g, 0.7 * (d - 1.5 * (1 - math.exp(-d / 1.5)))))
+    KICK = 0.65; k = 0; t = 0.0
+    while t <= DUR + KICK:
+        w = min(1, max(0, (t - (CUT + 0.6)) / 3.0)); w = w * w * (3 - 2 * w)
+        c, fp = POSES["cut_a"], POSES["fin_b" if k % 2 else "fin_a"]
+        q = {key: c[key] * (1 - w) + fp[key] * w for key in c}
+        q["lL"] = c["lL"] * (1 - w) + fp["lL"] * w * min(1, w * 1.5); q["lR"] = c["lR"] * (1 - w) + fp["lR"] * w * min(1, w * 1.5)
+        q["hz"] = (0.13 - leg) * (1 - w)
+        POSES[f"_asc{k}"] = q
+        H = hipw(t)
+        A(B, t, tuple(H - Vector((0, 0, leg + q["hz"]))), (f.x, f.y), f"_asc{k}")
+        kick = (4, 22) if k % 2 else (22, 4)
+        knees(t, 25 * (1 - w) + kick[0] * w, 30 * (1 - w) + kick[1] * w)
+        k += 1; t += KICK
+    rnd2 = random.Random(3)
+    for i in range(8):  # his exhaled bubbles on the way up
+        tb = SWAP + 0.5 + 1.4 * i; pz = new_puff(f"dbub{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
+        puff(pz, tb, tuple(hipw(tb) + Vector((0.2, 0.25, 0.8))), (rnd2.uniform(-0.05, 0.05), 0.03, 1.3), grow=(0.06, 0.25), life=2.5)
     # the snap: the bales tear free, top first, and race up (buoyant: about 1.6 m/s at terminal speed), tumbling and
     # pouring bubbles; silt lifts off the bottom
     rel = [(CUT + 0.3, (0.05, 0.08), 0), (CUT + 0.12, (-0.08, 0.06), 1), (CUT, (-0.04, 0.1), 2)]  # drifting away from the lens
@@ -453,22 +496,26 @@ def sh010():  # Shot 1 (Leonard, 2026-12-22): "beacon first, knife reveal later,
     # down to the hand and the knife (focus follows). End: at the snap it follows the bales up, tilting and rising after
     # them, the lens opening. Framing is solved per phase (subject and its place in frame); a soft spring gives weight.
     Bp = Vector((BX, BY, BZ + 0.04)); Kp = Vector((rx - 0.03, ry - 0.03, zc + 0.03))
-    P0 = Bp + Vector((1.2, -0.9, 0.06)); Pk = P0 + Vector((-0.25, -0.12, -0.08)); Pe = Pk + Vector((1.4, -1.1, 3.6))
-    def pos_at(t): return P0 + (Pk - P0) * sm(t / 16.0) + (Pe - Pk) * sm((t - CUT - 0.3) / 9.0)
-    def lens_at(t): return math.exp(math.log(85) + (math.log(70) - math.log(85)) * sm((t - 6) / 8) + (math.log(32) - math.log(70)) * sm((t - CUT) / 5.0))
+    P0 = Bp + Vector((1.2, -0.9, 0.06)); Pk = P0 + Vector((-0.25, -0.12, -0.08)); Pe = Pk + Vector((1.8, -1.4, 1.4))
+    def pos_at(t): return P0 + (Pk - P0) * sm(t / 12.0) + (Pe - Pk) * sm((t - CUT - 0.3) / 10.0)
+    def lens_at(t): return math.exp(math.log(85) + (math.log(70) - math.log(85)) * sm((t - 4) / 6) + (math.log(22) - math.log(70)) * sm((t - CUT) / 5.5))
     def centroid(t): return (bale_at(0, t) + bale_at(1, t) + bale_at(2, t)) / 3
     def frame_on(c, X, u, v, L):
         d = X - c; yw = math.atan2(d.y, d.x); pt = math.atan2(d.z, d.xy.length)
         return yw + math.atan((u - 0.5) * 36 / L), pt - math.atan((v - 0.5) * 36 * (370 / 864) / L)
     phases = [  # (blend from, blend to, subject, u, v)
         (0.0, 0.0, lambda t: Bp, 0.44, 0.5),                       # the beacon alone
-        (7.0, 12.0, lambda t: Kp, 0.5, 0.5),                       # the knife on the rope, the left fist above it
-        (CUT + 0.3, CUT + 2.2, lambda t: centroid(t + 0.7), 0.5, 0.45),  # the bales race out of the top; it tilts after them
+        (4.0, 8.5, lambda t: Kp, 0.5, 0.5),                       # the knife on the rope, the left fist above it
+        (CUT + 0.3, CUT + 2.2, lambda t: centroid(t + 0.7), 0.5, 0.45),
+        (CUT + 3.5, CUT + 6.5, lambda t: [centroid(t), hipw(t) + Vector((0, 0, 0.4))], 0.5, 0.5),  # the diver rises into frame under them  # the bales race out of the top; it tilts after them
     ]
     def target(t):
         c = pos_at(t); L = lens_at(t); cur = None
         for t0, t1, subj, u, v in phases:
-            g = frame_on(c, subj(t), u, v, L)
+            X = subj(t)
+            if isinstance(X, list):  # two subjects: aim between them
+                gs = [frame_on(c, x_, u, v, L) for x_ in X]; g = (sum(q[0] for q in gs) / len(gs), sum(q[1] for q in gs) / len(gs))
+            else: g = frame_on(c, X, u, v, L)
             if cur is None: cur = g; continue
             w = sm((t - t0) / (t1 - t0)); cur = (cur[0] + (g[0] - cur[0]) * w, cur[1] + (g[1] - cur[1]) * w)
         return (cur[0], cur[1], math.log(L))
@@ -476,7 +523,7 @@ def sh010():  # Shot 1 (Leonard, 2026-12-22): "beacon first, knife reveal later,
         return amp * (0.6 * math.sin(2 * math.pi * t / per + 1.3) + 0.3 * math.sin(2 * math.pi * t / (per * 0.613) + 0.4) + 0.1 * math.sin(2 * math.pi * t / (per * 0.377) + 2.2))
     def focus_at(t, c):
         fb, fk, fc_ = (Bp - c).length, (Kp - c).length, (centroid(t) - c).length
-        x = fb + (fk - fb) * sm((t - 8.0) / 3.0); return x + (fc_ - x) * sm((t - CUT) / 1.5)
+        x = fb + (fk - fb) * sm((t - 5.0) / 2.5); return x + (fc_ - x) * sm((t - CUT) / 1.5)
     W, Z, SUB = 2.0, 0.85, 10
     x = list(target(0)); v = [0.0, 0.0, 0.0]; dt = 1 / (FPS * SUB)
     ca = camera("SH010_A", 0, "SWELL"); ca.constraints.clear(); ca.rotation_mode = "XYZ"; prev = None
