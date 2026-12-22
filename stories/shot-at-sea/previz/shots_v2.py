@@ -89,8 +89,8 @@ POSES = {
     "climb": pose(aL=rad(150), aR=rad(120), lL=rad(45)), "climb2": pose(aL=rad(120), aR=rad(150), lR=rad(45)),
     "hand_hip": pose(aL=rad(15), aLx=0.6, nk=rad(30)),
     # a scuba flutter kick: body leaning into the climb, arms in, legs alternating from the hip
-    "fin_a": pose(hy=rad(-35), aL=rad(12), aR=rad(30), lL=rad(18), lR=rad(-14), nk=rad(30)),
-    "fin_b": pose(hy=rad(-35), aL=rad(12), aR=rad(30), lL=rad(-14), lR=rad(18), nk=rad(30)),
+    "fin_a": pose(hy=rad(-45), aL=rad(15), aR=rad(25), lL=rad(2), lR=rad(-24), nk=rad(35)),
+    "fin_b": pose(hy=rad(-45), aL=rad(15), aR=rad(25), lL=rad(-24), lR=rad(2), nk=rad(35)),
     # hovering flat beside the work: the left hand holds the line, only the right forearm saws
     "cut_a": pose(hz=-3, hy=rad(-78), nk=rad(40), aL=rad(140), aLx=0.12, aR=rad(112), aRx=-0.08, lL=rad(3), lR=rad(-3)),
     "cut_b": pose(hz=-3, hy=rad(-78), nk=rad(40), aL=rad(140), aLx=0.12, aR=rad(122), aRx=-0.08, lL=rad(3), lR=rad(-3)),
@@ -368,20 +368,24 @@ def sh010():  # Shot 1 (Leonard, 2026-12-21). One camera low on the sand that ne
         o.location = loc; o.scale = scale; return o
     for o in ("cinder_block", "strobe", "tracker", "bale0", "bale1", "bale2"):
         OB[o].parent = OB["SWELL"]
-    P("cinder_block", 0, (sx, sy, sz + 0.1)); P("tracker", 0, (sx + 0.75, sy - 0.62, sz + 0.03))
+    P("cinder_block", 0, (sx, sy, sz + 0.1)); P("tracker", 0, (sx + 0.14, sy - 0.3, sz + 1.06))
     # the beacon: an orange housing, always there; only its dome flashes
-    blk("strobe_body", (0.95, 0.42, 0.05), (sx + 0.6, sy - 0.55, sz + 0.08), (0.08, 0.08, 0.16))
-    OB["strobe"].scale = (0.07, 0.07, 0.05); P("strobe", 0, (sx + 0.6, sy - 0.55, sz + 0.185)); V("strobe", 0, False)
+    BX, BY, BZ = sx + 0.32, sy - 0.27, sz + 0.98  # strapped to the near face of the middle bale
+    blk("strobe_body", (0.95, 0.42, 0.05), (BX, BY, BZ), (0.08, 0.08, 0.16))
+    OB["strobe"].scale = (0.07, 0.07, 0.05); OB["strobe"].location = (BX, BY, BZ + 0.105); V("strobe", 0, False)
     t = 0.8
     while t < DUR: V("strobe", t, True); V("strobe", t + 0.15, False); t += 2.0
-    blk("strobe_dome", (0.75, 0.8, 0.82), (sx + 0.6, sy - 0.55, sz + 0.185), (0.06, 0.06, 0.04))
+    blk("strobe_dome", (0.75, 0.8, 0.82), (BX, BY, BZ + 0.105), (0.06, 0.06, 0.04))
     stack = [(sx - 0.05, sy, sz + 0.45), (sx + 0.05, sy + 0.05, sz + 0.95), (sx, sy - 0.04, sz + 1.45)]
     for i, p in enumerate(stack): P(f"bale{i}", 0, p, (0, 0, 0.15 * i))
     # the lashing: a rope up the face of the stack, cut at the seam between the two lower bales
     rope = (0.78, 0.68, 0.45); rx, ry, zc = sx - 0.2, sy - 0.33, sz + 0.72
     low = blk("rope_low", rope, (rx, ry, (sz + 0.2 + zc) / 2), (0.03, 0.03, zc - sz - 0.2))
     up = blk("rope_up", rope, (rx, ry, (zc + sz + 1.68) / 2), (0.03, 0.03, sz + 1.68 - zc))
-    S.frame_set(F(0)); up.parent = OB["bale1"]; up.matrix_parent_inverse = OB["bale1"].matrix_world.inverted() @ OB["SWELL"].matrix_world
+    S.frame_set(F(0))
+    for o in (up, OB["strobe_body"], OB["strobe_dome"], OB["strobe"], OB["tracker"]):  # these ride on the middle bale
+        if o.animation_data: o.animation_data.action and [o.animation_data.action.fcurves.remove(c) for c in list(o.animation_data.action.fcurves) if c.data_path == "location"]
+        o.parent = OB["bale1"]; o.matrix_parent_inverse = OB["bale1"].matrix_world.inverted() @ OB["SWELL"].matrix_world
     low.keyframe_insert("scale", frame=F(CUT)); low.keyframe_insert("rotation_euler", frame=F(CUT))
     low.scale = (0.03, 0.03, 0.2); low.location = (rx + 0.05, ry - 0.1, sz + 0.2); low.rotation_euler = (0.9, 0.3, 0)
     low.keyframe_insert("scale", frame=F(CUT + 1.6)); low.keyframe_insert("rotation_euler", frame=F(CUT + 1.6)); low.keyframe_insert("location", frame=F(CUT + 1.6))
@@ -404,6 +408,9 @@ def sh010():  # Shot 1 (Leonard, 2026-12-21). One camera low on the sand that ne
         kn = OB.new(f"{B}_knee{side}", None); D.collections["CAST"].objects.link(kn); kn.parent = OB[f"{B}_leg{side}"]; kn.location = (0, 0, -leg / 2)
         sh_ = blk(f"{B}_shin{side}", (0, 0, 0), (0, 0, -leg / 4), (0.12, 0.13, leg / 2), kn.name, "CAST"); sh_.data.materials[0] = mat
         blk(f"{B}_fin{side}", (0.03, 0.03, 0.035), (0.03, 0, -leg / 2 - 0.3), (0.035, 0.24, 0.62), kn.name, "CAST")
+    for side in "LR":  # slimmer arms and dark gloves, so the hands read in the close-up
+        ab = OB[f"{B}_armbox{side}"]; ab.scale = (0.065, 0.065, ab.scale[2])
+        blk(f"{B}_glove{side}", (0.04, 0.04, 0.045), (0, 0, -HGT[B] * 0.4 - 0.02), (0.075, 0.06, 0.11), f"{B}_arm{side}", "CAST")
     def knees(t, kl, kr):
         for side, k in (("L", kl), ("R", kr)):
             o = OB[f"{B}_knee{side}"]; o.rotation_euler = (0, rad(-k), 0); o.keyframe_insert("rotation_euler", frame=F(t))
@@ -420,20 +427,27 @@ def sh010():  # Shot 1 (Leonard, 2026-12-21). One camera low on the sand that ne
           (f.x + sway(t, 0.04, 8.9, 2.0), f.y), "cut_b" if k % 2 else "cut_a")
         if k % 6 == 0: knees(t, 25 + 8 * math.sin(t), 30 - 8 * math.sin(t))
         k += 1; t += SAW
-    A(B, CUT + 0.6, (root.x, root.y, sz + 1.06), (f.x, f.y), "cut_a"); knees(CUT + 0.6, 25, 30)
-    up0, up1 = Vector((root.x + 0.1, root.y + 0.1, sz + 0.05)), Vector((root.x + 0.4, root.y + 0.4, sz + 6.5))
-    T0, T1 = CUT + 1.6, DUR
-    A(B, T0, up0, (0.3, -1), "fin_a"); knees(T0, 25, 5)
-    KICK = 0.65  # half a fin cycle: long, slow strokes; the down-kicking knee bends, then straightens
-    k = 0; tt = T0 + KICK
-    while tt <= DUR + KICK:
-        q = min(1, (tt - T0) / (T1 - T0)); q = q * q * q * (q * (6 * q - 15) + 10)
-        p = up0.lerp(up1, q) + Vector((sway(tt, 0.12, 6.1, 0.7), sway(tt, 0.1, 7.9, 1.9), 0))
-        A(B, tt, p, (-0.4 + sway(tt, 0.15, 5.0, 0.3), -1), "fin_b" if k % 2 else "fin_a")
-        knees(tt, 5, 28) if k % 2 else knees(tt, 28, 5)
-        k += 1; tt += KICK
+    # after the cut he stays facing the stack (no spin), and over three seconds tips from flat to head-up while
+    # his kick builds; the hip travels one continuous path: a beat of hang, then a steady climb of about 0.55 m/s
+    hip0 = Vector((root.x, root.y, sz + 1.04 + 0.13))
+    def hipw(t):
+        d = max(0.0, t - (CUT + 0.8)); g = 1 - math.exp(-d / 4)
+        return hip0 + Vector((0.15 * g, 0.2 * g, 0.55 * (d - 2.0 * (1 - math.exp(-d / 2.0)))))
+    KICK = 0.65; k = 0; t = math.ceil(CUT / SAW) * SAW
+    while t <= DUR + KICK:
+        w = min(1, max(0, (t - (CUT + 0.6)) / 3.5)); w = w * w * (3 - 2 * w)
+        c, fp = POSES["cut_a"], POSES["fin_b" if k % 2 else "fin_a"]
+        q = {key: c[key] * (1 - w) + fp[key] * w for key in c}
+        q["lL"] = c["lL"] * (1 - w) + fp["lL"] * w * min(1, w * 1.5); q["lR"] = c["lR"] * (1 - w) + fp["lR"] * w * min(1, w * 1.5)
+        q["hz"] = (0.13 - leg) * (1 - w)  # a real offset, never one of the pose codes
+        POSES[f"_asc{k}"] = q
+        H = hipw(t) + Vector((sway(t, 0.06, 6.1, 0.7), sway(t, 0.06, 7.9, 1.9), 0))
+        A(B, t, tuple(H - Vector((0, 0, leg + q["hz"]))), (f.x + sway(t, 0.05, 8.9, 2.0), f.y), f"_asc{k}")
+        kick = (4, 22) if k % 2 else (22, 4)
+        knees(t, 25 * (1 - w) + kick[0] * w, 30 * (1 - w) + kick[1] * w)
+        k += 1; t += KICK
     for i in range(9):
-        tb = T0 + 0.4 + 1.0 * i; q = min(1, (tb - T0) / (T1 - T0)); q = q * q * (3 - 2 * q); pb = up0.lerp(up1, q) + Vector((0, 0, 1.7))
+        tb = CUT + 1.5 + 1.0 * i; pb = hipw(tb) + Vector((0, 0, 0.9))
         pz = new_puff(f"bub{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
         puff(pz, tb, tuple(pb), (0.05, 0.03, 1.2), grow=(0.12, 0.35), life=3.0)
     for i in range(7):  # exhaled bubbles while he works
@@ -443,55 +457,49 @@ def sh010():  # Shot 1 (Leonard, 2026-12-21). One camera low on the sand that ne
     rel = [(CUT, (-0.03, -0.02)), (CUT + 0.5, (-0.05, -0.01)), (CUT + 1.1, (-0.04, -0.03))]
     for i, (t0, dr) in enumerate(rel):
         rise(OB[f"bale{i}"], t0, stack[i], -0.18, vt=0.95, drift=dr, spin=(0.5 + 0.2 * i, 0.3, 0.8 - 0.3 * i), until=DUR)
-    # the camera: a heavy underwater housing held off the sand. It never goes up. It floats: the operator's target
-    # (yaw, pitch, zoom) moves with slow eased curves, and the housing follows it like a mass on a soft spring, so a
-    # move starts late, carries its momentum and settles with a small overshoot. On top, slow drift and bob in
-    # position and a low sway in pan, tilt and roll. Keyed on every frame. (Leonard: "smooth movements. It's
-    # underwater, the camera has weight".)
-    c0 = Vector((sx + 2.4, sy - 1.8, sz + 0.5))
-    def ang(p):
-        d = Vector(p) - c0; return math.atan2(d.y, d.x), math.atan2(d.z, d.xy.length)
-    beacon = ang((sx + 0.6, sy - 0.55, sz + 0.15)); knife = ang((rx, ry - 0.05, zc))
-    wide = ang((sx - 0.35, sy - 0.5, sz + 0.9)); up = ang((sx - 0.25, sy - 0.75, sz + 4.2))
-    moves = [  # (start, end, from (yaw, pitch, lens), to)
-        (0.0, 5.0, beacon + (170,), beacon + (190,)),   # a creep in on the beacon
-        (4.5, 11.0, beacon + (190,), knife + (130,)),   # slow pan across to the hand and the knife
-        (13.5, 22.0, knife + (130,), wide + (24,)),     # slow zoom out: the reef, the stack, the diver
-    ]
-    def diver_at(t):
-        q = min(1, max(0, (t - T0) / (T1 - T0))); q = q * q * q * (q * (6 * q - 15) + 10); return up0.lerp(up1, q)
+    # the camera: a heavy housing floating off the sand. ONE continuous, slow move for the whole shot (Leonard: "one
+    # slow imperceptible motion"): it eases back about three metres and tilts up as it goes, the lens creeping from
+    # 85 to 30 mm. The close-ups are staged, not chased: the beacon in the foreground, the hand and knife behind it,
+    # and a focus pull carries the eye from one to the other. The housing follows the path like a mass on a soft
+    # spring, with a faint drift, bob and roll on top.
+    Rp = Vector((rx, ry - 0.03, zc)); Bp = Vector((BX, BY, BZ + 0.04))
+    P1 = Vector((sx + 2.8, sy - 2.1, sz + 0.7))  # where it ends: the wide, the diver in profile beside the stack
+    P0 = Bp + 1.5 * (P1 - Bp).normalized(); P0.z = sz + 0.95  # where it starts: 1.5 m from the beacon, on the same line
+    A0 = Bp.lerp(Rp, 0.3)
+    A1 = Vector((rx + 0.15, ry, zc + 0.1)); A2 = Vector((sx, sy - 0.2, sz + 1.0)); A3 = Vector((sx - 0.2, sy - 0.5, sz + 3.4))
+    def sm(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
+    def pos_at(t): return P0.lerp(P1, sm(t / DUR))
+    def aim_at(t):  # two overlapping soft ramps blend into one move: across to the stack, then up after the cut
+        return A0 + (A2 - A0) * sm(t / 24.0) + (A3 - A2) * sm((t - 19.0) / 13.0)
+    def ang2(c, p):
+        d = p - c; return math.atan2(d.y, d.x), math.atan2(d.z, d.xy.length)
     def target(t):
-        cur = moves[0][2]
-        for t0, t1, f0, f1 in moves:
-            if t >= t1: cur = f1
-            elif t > t0:
-                q = (t - t0) / (t1 - t0); q = q * q * q * (q * (6 * q - 15) + 10)
-                cur = (f0[0] + (f1[0] - f0[0]) * q, f0[1] + (f1[1] - f0[1]) * q, math.exp(math.log(f0[2]) + (math.log(f1[2]) - math.log(f0[2])) * q))
-        if t > 23.0:  # the operator lets the bales go and follows the diver up, slowly taking over the tilt
-            w = min(1, (t - 23.0) / 4.0); w = w * w * w * (w * (6 * w - 15) + 10)
-            d = ang(diver_at(t + 0.8) + Vector((0, 0, 1.3)))
-            cur = (cur[0] + (d[0] - cur[0]) * w, cur[1] + (d[1] - cur[1]) * w, math.exp(math.log(cur[2]) + (math.log(26) - math.log(cur[2])) * w))
-        return (cur[0], cur[1], math.log(cur[2]))
-    def wob(t, amp, per):  # smooth, non-repeating sway: three sines at unrelated periods
+        yw, pt = ang2(pos_at(t), aim_at(t)); return (yw, pt, math.log(85) + (math.log(30) - math.log(85)) * sm(t / DUR))
+    def wob(t, amp, per):
         return amp * (0.6 * math.sin(2 * math.pi * t / per + 1.3) + 0.3 * math.sin(2 * math.pi * t / (per * 0.613) + 0.4) + 0.1 * math.sin(2 * math.pi * t / (per * 0.377) + 2.2))
-    W, Z, SUB = 2.2, 0.62, 10  # spring: natural frequency (rad/s), damping ratio (under 1 = soft overshoot), substeps
+    def focus_at(t, c):  # beacon, then a slow pull to the hand and knife, then the diver as he leaves
+        fb, fr = (Bp - c).length, (Rp - c).length; fd = (hipw(t) + Vector((0, 0, 0.5)) - c).length
+        r = sm((t - 5.5) / 3.5); x = fb + (fr - fb) * r
+        return x + (fd - x) * sm((t - CUT) / 3.0)
+    W, Z, SUB = 1.6, 0.8, 10
     x = list(target(0)); v = [0.0, 0.0, 0.0]; dt = 1 / (FPS * SUB)
     ca = camera("SH010_A", 0, "SWELL"); ca.constraints.clear(); ca.rotation_mode = "XYZ"; prev = None
-    for f in range(0, int(DUR * FPS) + 1):
-        t = f / FPS
+    ca.data.dof.use_dof = True; ca.data.dof.aperture_fstop = 1.4
+    for fr in range(0, int(DUR * FPS) + 1):
+        t = fr / FPS
         for k in range(SUB):
             g = target(t + k * dt)
             for i in range(3):
                 acc = W * W * (g[i] - x[i]) - 2 * Z * W * v[i]; v[i] += acc * dt; x[i] += v[i] * dt
-        yw = x[0] + math.radians(wob(t, 0.35, 9.1)); pt = x[1] + math.radians(wob(t + 3, 0.3, 7.3)); rl = math.radians(wob(t + 7, 0.9, 11.7))
+        yw = x[0] + math.radians(wob(t, 0.2, 9.1)); pt = x[1] + math.radians(wob(t + 3, 0.15, 7.3)); rl = math.radians(wob(t + 7, 0.5, 11.7))
         d = Vector((math.cos(yw) * math.cos(pt), math.sin(yw) * math.cos(pt), math.sin(pt)))
-        q = d.to_track_quat("-Z", "Y"); q = q @ Quaternion((0, 0, 1), rl)
-        e = q.to_euler("XYZ", prev) if prev else q.to_euler("XYZ"); prev = e
-        pos = c0 + Vector((wob(t + 1, 0.04, 8.3), wob(t + 5, 0.04, 10.1), wob(t + 2, 0.03, 4.6)))
+        q = d.to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), rl)
+        eu = q.to_euler("XYZ", prev) if prev else q.to_euler("XYZ"); prev = eu
+        pos = pos_at(t) + Vector((wob(t + 1, 0.025, 8.3), wob(t + 5, 0.025, 10.1), wob(t + 2, 0.02, 4.6)))
         ca.location = pos; ca.keyframe_insert("location", frame=F(t))
-        ca.rotation_euler = e; ca.keyframe_insert("rotation_euler", frame=F(t))
+        ca.rotation_euler = eu; ca.keyframe_insert("rotation_euler", frame=F(t))
         ca.data.lens = math.exp(x[2]); ca.data.keyframe_insert("lens", frame=F(t))
-
+        ca.data.dof.focus_distance = focus_at(t, pos); ca.data.dof.keyframe_insert("focus_distance", frame=F(t))
 
 @shot
 def sh020():  # Wreck divers. Locked, bolted aft of the wheelhouse (the radio frame): Ray at the rail at right, the cockpit
