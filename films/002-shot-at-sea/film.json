@@ -1,0 +1,63 @@
+{
+  "id": "002",
+  "slug": "002-shot-at-sea",
+  "title": "Shot at Sea",
+  "logline": "",
+  "status": "development",
+  "created": "2026-12-22",
+  "public": true,
+  "publish": {
+    "story": true,
+    "analysis": true,
+    "bible": true,
+    "shotlist": true,
+    "takes": true,
+    "prompts": true,
+    "costs": true,
+    "sound": true,
+    "music": true,
+    "edit": true
+  },
+  "format": {
+    "aspect": "",
+    "fps": 24,
+    "resolution": "",
+    "target_runtime_s": null
+  },
+  "poster": "",
+  "schedule": {
+    "source": "",
+    "deadline": "",
+    "days": []
+  },
+  "stages": {
+    "story": "todo",
+    "analysis": "todo",
+    "bible": "todo",
+    "shotlist": "todo",
+    "shot_plan": "todo",
+    "sound_list": "todo",
+    "references": "todo",
+    "generation": "todo",
+    "framerate": "todo",
+    "edit": "todo",
+    "sound_design": "todo",
+    "music": "todo",
+    "release": "todo"
+  },
+  "higgsfield": {
+    "workspace_id": "",
+    "project_id": "",
+    "folders": {
+      "Scenes": ""
+    }
+  },
+  "extra_costs": [],
+  "links": {
+    "final": "",
+    "discord": ""
+  },
+  "log": [
+    { "date": "2026-12-22", "text": "Project created." }
+  ]
+}

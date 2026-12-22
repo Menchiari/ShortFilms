@@ -8,6 +8,14 @@
       "status": "released",
       "takes": 428,
       "size_mb": 1490.0
+    },
+    {
+      "slug": "002-shot-at-sea",
+      "id": "002",
+      "title": "Shot at Sea",
+      "status": "development",
+      "takes": 0,
+      "size_mb": 0.0
     }
   ]
 }
