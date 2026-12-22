@@ -204,3 +204,10 @@ change it just a little bit so it's not exactly that, but don't you see how much
 When he faints again, time flies. As he's on the floor, opens his eyes barely moving his eyelids, that's when we hear the radio, beacon, or whatever. As the shot pans and cranes up, out of the ship, we reveal in the distance ships, not sure if they are pirates, fishermen, or coast guards. But someone finds him.
 ```
 Read as: after the distress call he faints again; a time jump; on the floor he barely opens his eyes; we hear the radio; the shot cranes up out of the boat to boats in the distance, whose we can't tell; someone has found him. Kept apart from the source: no sandbar, no gulls, nobody climbs aboard.
+
+## Leonard, the galley scene (2026-12-22), verbatim
+
+```
+I like it that way, much better. I like that Teddy is the asshole and Brendt is a bit more shy and a bit less sure about all this since he's younger.
+```
+Read as: confirms the draft 14 swap. Teddy drives the plan and speaks the long plan line; Brandt is younger, quieter, unsure. Open: the long line as pasted opens "It's not your decision, Teddy" while Teddy speaks it.
