@@ -435,44 +435,42 @@ def sh010():  # Shot 1 (Leonard, 2026-12-22): "beacon first, knife reveal later,
     for i in range(4):
         pz = new_puff(f"breath{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
         puff(pz, 1.0 + 3.3 * i, (rx - 0.45, ry - 0.6, zc + 0.2), (0.04, 0.05, 1.0), grow=(0.05, 0.16), life=3.0)
-    leg = LEG[B]
-    for side in "LR":
-        lb = OB[f"{B}_legbox{side}"]; mat = lb.data.materials[0]
-        th = blk(f"{B}_thigh{side}", (0, 0, 0), (0, 0, -leg / 4), (0.14, 0.15, leg / 2), f"{B}_leg{side}", "CAST"); th.data.materials[0] = mat
-        kn = OB.new(f"{B}_knee{side}", None); D.collections["CAST"].objects.link(kn); kn.parent = OB[f"{B}_leg{side}"]; kn.location = (0, 0, -leg / 2)
-        sh_ = blk(f"{B}_shin{side}", (0, 0, 0), (0, 0, -leg / 4), (0.12, 0.13, leg / 2), kn.name, "CAST"); sh_.data.materials[0] = mat
-        blk(f"{B}_fin{side}", (0.03, 0.03, 0.035), (0.03, 0, -leg / 2 - 0.3), (0.035, 0.24, 0.62), kn.name, "CAST")
-        ab = OB[f"{B}_armbox{side}"]; ab.scale = (0.065, 0.065, ab.scale[2])
-        blk(f"{B}_glove{side}", glove, (0, 0, -HGT[B] * 0.4 - 0.02), (0.075, 0.06, 0.11), f"{B}_arm{side}", "CAST")
+    # the diver after the snap, as a placeholder that only says where he is, how big, which way he faces and where he
+    # goes (Leonard, 2026-12-22): one capsule for the body (blue), a pale cap for the head, one flat wedge for the fins
+    # that flexes slowly. No arms, no legs: the prompt describes the swimming.
     SWAP = CUT + 3.4  # the camera is off the hands and has not found him yet
-    V(B, 0, False); V(B, SWAP, True)
-    for side in "LR": V(f"{B}_legbox{side}", 0, False); V(f"{B}_legbox{side}", SWAP, False)
     V("handR", 0, True); V("handL", 0, True); V("handR", SWAP, False); V("handL", SWAP, False)
-    def knees(t, kl, kr):
-        for side, k in (("L", kl), ("R", kr)):
-            o = OB[f"{B}_knee{side}"]; o.rotation_euler = (0, rad(-k), 0); o.keyframe_insert("rotation_euler", frame=F(t))
+    dv = OB.new("diver", None); D.collections["PROPS"].objects.link(dv); dv.parent = OB["SWELL"]; dv.rotation_mode = "QUATERNION"
+    me = D.meshes.new("diver_body"); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=1); bm.to_mesh(me); bm.free()
+    for poly in me.polygons: poly.use_smooth = True
+    body = OB.new("diver_body", me); D.collections["PROPS"].objects.link(body); body.parent = dv; body.scale = (0.2, 0.16, 0.72)
+    mb = D.materials.new("m_diver_body"); mb.diffuse_color = (0.12, 0.28, 0.75, 1); me.materials.append(mb)
+    hm = me.copy(); hd = OB.new("diver_head", hm); D.collections["PROPS"].objects.link(hd); hd.parent = dv
+    hd.location = (0, 0, 0.8); hd.scale = (0.12, 0.12, 0.14)
+    mh = D.materials.new("m_diver_head"); mh.diffuse_color = (0.8, 0.78, 0.72, 1); hm.materials.clear(); hm.materials.append(mh)
+    fp = OB.new("diver_finpivot", None); D.collections["PROPS"].objects.link(fp); fp.parent = dv; fp.location = (0, 0, -0.68)
+    blk("diver_fins", (0.03, 0.03, 0.035), (0, 0, -0.27), (0.42, 0.025, 0.55), "diver_finpivot")
+    for o in ("diver", "diver_body", "diver_head", "diver_fins"): V(o, 0, False); V(o, SWAP, True)
     f = Vector((0.6, 0.8)); head = Vector((rx + 0.1, ry - 0.42)); root = head - 0.72 * f
     hip0 = Vector((root.x, root.y, sz + 1.04 + 0.13))
     def hipw(t):  # a beat of hang after the snap, then a steady climb of about 0.7 m/s, drifting toward the stack
         d = max(0.0, t - (CUT + 0.6)); g = 1 - math.exp(-d / 4)
         return hip0 + Vector((0.3 * g, 0.4 * g, 0.7 * (d - 1.5 * (1 - math.exp(-d / 1.5)))))
-    KICK = 0.65; k = 0; t = 0.0
-    while t <= DUR + KICK:
-        w = min(1, max(0, (t - (CUT + 0.6)) / 3.0)); w = w * w * (3 - 2 * w)
-        c, fp = POSES["cut_a"], POSES["fin_b" if k % 2 else "fin_a"]
-        q = {key: c[key] * (1 - w) + fp[key] * w for key in c}
-        q["lL"] = c["lL"] * (1 - w) + fp["lL"] * w * min(1, w * 1.5); q["lR"] = c["lR"] * (1 - w) + fp["lR"] * w * min(1, w * 1.5)
-        q["hz"] = (0.13 - leg) * (1 - w)
-        POSES[f"_asc{k}"] = q
-        H = hipw(t)
-        A(B, t, tuple(H - Vector((0, 0, leg + q["hz"]))), (f.x, f.y), f"_asc{k}")
-        kick = (4, 22) if k % 2 else (22, 4)
-        knees(t, 25 * (1 - w) + kick[0] * w, 30 * (1 - w) + kick[1] * w)
-        k += 1; t += KICK
+    fx = Vector((f.y, -f.x, 0)).normalized()
+    def axis(t):  # from level (working at the stack) to head-up, about 55 degrees, as he climbs
+        pz_ = rad(8 + 47 * sm((t - CUT - 0.6) / 3.0)); return Vector((f.x * math.cos(pz_), f.y * math.cos(pz_), math.sin(pz_)))
+    t = SWAP - 0.5
+    while t <= DUR + 0.2:
+        z = axis(t); y = z.cross(fx).normalized(); x = y.cross(z)
+        rl = rad(4) * math.sin(2 * math.pi * t / 2.8)
+        dv.rotation_quaternion = Matrix((x, y, z)).transposed().to_quaternion() @ Quaternion((0, 0, 1), rl)
+        dv.location = hipw(t) + z * 0.1; dv.keyframe_insert("location", frame=F(t)); dv.keyframe_insert("rotation_quaternion", frame=F(t))
+        fp.rotation_euler = (rad(14) * math.sin(2 * math.pi * t / 1.4), 0, 0); fp.keyframe_insert("rotation_euler", frame=F(t))
+        t += 1 / 6
     rnd2 = random.Random(3)
     for i in range(8):  # his exhaled bubbles on the way up
         tb = SWAP + 0.5 + 1.4 * i; pz = new_puff(f"dbub{i}", (0.85, 0.95, 1.0)); pz.parent = OB["SWELL"]
-        puff(pz, tb, tuple(hipw(tb) + Vector((0.2, 0.25, 0.8))), (rnd2.uniform(-0.05, 0.05), 0.03, 1.3), grow=(0.06, 0.25), life=2.5)
+        puff(pz, tb, tuple(hipw(tb) + axis(tb) * 1.0), (rnd2.uniform(-0.05, 0.05), 0.03, 1.3), grow=(0.06, 0.25), life=2.5)
     # the snap: the bales tear free, top first, and race up (buoyant: about 1.6 m/s at terminal speed), tumbling and
     # pouring bubbles; silt lifts off the bottom
     rel = [(CUT + 0.3, (0.05, 0.08), 0), (CUT + 0.12, (-0.08, 0.06), 1), (CUT, (-0.04, 0.1), 2)]  # drifting away from the lens

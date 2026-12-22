@@ -1,0 +1,26 @@
+SH010 The drop, prompt v1 (2026-12-22). Blocking and timing from previz/v2/renders/SH010_r11.mp4.
+
+Audio: only the diver's regulator breathing and his exhaled bubbles, the rasp of the blade on the rope, the dull snap of the rope, and the rush of air leaking from the bales. No music, BGM, score, instrumental, melody, soundtrack, synth, ambient pad, drone, swelling tone, crescendo, musical build or stinger at any moment. No subtitles.
+
+The start frame image is the exact first frame: an extreme close-up of the strobe beacon strapped to the bales on the sea floor. Keep its composition, lens, light and color, and continue forward from that moment.
+
+Forty feet under a calm tropical sea, a diver cuts three black bales loose from a cinder block and they race up to an old white boat waiting at the surface, filmed as one continuous take on 35mm, the camera a heavy underwater housing that floats and drifts with weight, no cuts.
+
+0-4s: extreme close-up of the beacon, an orange strobe housing with a clear dome, taped to a black plastic bale beside a small grey box with a stub antenna. The dome fires a short white flash every two seconds and lights the bale around it. Camera: nearly still, drifting a few centimeters with the current. Fine particles of marine snow float past the lens.
+
+4-9s: camera: a slow pan left and tilt down off the beacon, unhurried, with the focus pulling from the beacon to a hand. It settles on a close-up of the lashing rope that runs up the face of the bales. A gloved right fist holds a dive knife with the blade laid across the rope, edge in. A gloved left fist grips the rope just above the cut. Both forearms, in dark wetsuit sleeves, reach in from the lower left. The diver's body stays out of frame. The beacon flashes soft and out of focus at the top right of the frame.
+
+9-13s: close-up holds. The diver saws with short, steady strokes, the blade sliding a few centimeters back and forth along its own length while the fists stay braced. He works like a man who has done this many times: efficient, no hurry. Rope fibers fray and part. A cluster of his exhaled bubbles rises up through the frame from below.
+
+13-15s: the rope parts. The knife hand follows through past the cut. The upper end of the rope whips up and tears out of the left fist, and the lower end falls slack toward the sand. The bales lurch free, the top bale first, and the nearest one sweeps up past the lens, filling the frame for a moment. Silt lifts off the bottom.
+
+15-19s: camera: tilts up and rises after the bales as the lens widens. The three bales climb fast toward the bright surface, tumbling slowly, silver bubbles pouring from them, the beacon still flashing on the middle bale. Sunlight from the surface catches their edges.
+
+19-27s: camera: slows and settles, looking up. The three bales reach the surface and bob there, upper right of center. The dark hull of the old boat floats at the upper left, its swim platform and short dive ladder at the stern, the white boat seen through the bright surface. The diver rises into the frame from the bottom: black wetsuit, tank on his back, long black fins. He swims up toward the bales, head up, arms at his sides, kicking slowly with long fin strokes, his bubbles rising ahead of him. Final frame: camera still, looking up. The bales at the surface right of center with the beacon flashing, the hull at the upper left, the diver just below the bales, almost at the surface, still climbing.
+
+Look: 35mm film grain, soft lens edges, halation on the highlights, the color of Eastman 100T 5247: saturated reds, cool greens, deep shadows. Underwater: clear blue-green light, sunlight from above, depth fading into haze. Count of bales: three. Count of beacons: one. Count of divers: one. Count of knives: one. Real underwater physics: everything drifts and eases, nothing snaps into place except the rope.
+
+Audio: only the diver's regulator breathing and his exhaled bubbles, the rasp of the blade on the rope, the dull snap of the rope, and the rush of air leaking from the bales. No music, BGM, score, instrumental, melody, soundtrack, synth, ambient pad, drone, swelling tone, crescendo, musical build or stinger at any moment. No subtitles.
+
+Settings (not in the prompt): seedance_2_5, mode start_image, aspect 21:9, duration 27 s, generate_audio true, resolution to decide (27 s costs 81 credits at 480p, 189 at 720p).
+Start frame: to make in Leonard's image pipeline, at 21:9, over the first previz frame (previz/prompts/SH010_start_guide.jpg), every shape made real.
