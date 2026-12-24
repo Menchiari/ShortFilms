@@ -5,7 +5,7 @@ against it), on a tripod on the sea floor, or held still by a diver. It pans, ti
 it does not fly. The actors move to the lens. Hidden joins between setups only at the listed seams.
 Everything that floats, falls, rises or sinks follows a physical law, keyed frame by frame.
 Cast colors: RAY red (with a dark red cap), TEDDY yellow, BRANDT blue. Faces point the way the nose points."""
-import bpy, math, random, sys
+import bpy, bmesh, math, random, sys
 from mathutils import Vector, Euler, Matrix, Quaternion
 
 ARGS = sys.argv[sys.argv.index("--") + 1:]
@@ -817,7 +817,97 @@ def sh040_r1():  # (first cockpit staging, kept; wide from the platform, not fra
 
 
 @shot
-def sh040():  # Shot 5, the count and the shot. Frame 5 layout, with Leonard's notes (2026-12-24): Brandt comes out first and
+def sh040():  # Shot 5, the count and the shot. Frame 5 angle. Leonard (2026-12-24): plain blocks, no arms; nobody in front of
+    # anybody; Brandt comes out between Ray and Teddy, later, during the count; they come up out of the boat, never pop in;
+    # Ray hesitates while Teddy acts as if all is fine; Ray falls at frame left, the money flies in the middle; Teddy, then
+    # Brandt, run left to the rail to look. Each block has a dark face mark so its facing reads.
+    DUR = 39
+    setup(DUR, {"BOAT", "SEA"}); env(0, "day")
+    cast(R, T, B); props("envelope", "bale0", "bale1", "bale2", "stain")
+    for i, xy in enumerate([(4.2, -1.0), (4.5, -1.35), (4.1, -1.45)]): P(f"bale{i}", 0, (xy[0], xy[1], CK + 0.25 + 0.35 * (i == 2)))
+    P("stain", 0, (4.35, -1.15, CK + 0.01)); OB["stain"].scale = (1.8, 1.4, 1)
+    COLS = {R: (0.62, 0.1, 0.08), T: (0.85, 0.74, 0.15), B: (0.12, 0.25, 0.75)}
+    mark = D.materials.get("m_facemark") or D.materials.new("m_facemark"); mark.diffuse_color = (0.04, 0.04, 0.04, 1)
+    def box(name, rgb, parent, loc, scale, mat=None):
+        me = D.meshes.new(name); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bm.to_mesh(me); bm.free()
+        o = OB.new(name, me); S.collection.objects.link(o)
+        if mat is None: mat = D.materials.new("m_" + name); mat.diffuse_color = (*rgb, 1)
+        o.data.materials.append(mat); o.parent = OB[parent]; o.location = loc; o.scale = scale
+        return o
+    for n in (R, T, B):
+        h = HGT[n]; box(n + "_blk", COLS[n], n, (0, 0, h / 2), (0.3, 0.46, h))
+        box(n + "_face", None, n, (-0.155, 0, h - 0.17), (0.02, 0.22, 0.09), mark)   # face mark: the block's front is -x
+        V(n, 0, True); V(n + "_hip", 0, False)                       # the jointed figure stays hidden; the block stands in
+    LAST = {}
+    def K(n, t, pos, f, tilt=0.0):
+        """Block n at t: feet at pos, facing f, leaning by tilt (+ back, - forward). Yaw takes the short way round."""
+        y = yaw(f)
+        if n in LAST:
+            while y - LAST[n] > math.pi: y -= 2 * math.pi
+            while y - LAST[n] < -math.pi: y += 2 * math.pi
+        LAST[n] = y; o = OB[n]; o.location = pos; o.rotation_euler = (0, tilt, y)
+        o.keyframe_insert("location", frame=F(t)); o.keyframe_insert("rotation_euler", frame=F(t))
+    def carry(prop, n, t0, t1):
+        src = OB[prop]; c = src.copy(); c.data = src.data; c.animation_data_clear(); S.collection.objects.link(c)
+        c.name = f"{prop}_on_{n}"; c.parent = OB[n]; c.location = (-0.24, 0.1, 1.12); c.rotation_euler = (0, 0, 0)
+        V(c.name, 0, False); V(c.name, t0, True); V(c.name, t1, False); V(prop, 0, False)
+    rc, tc, be = (5.6, -0.5, CK), (5.8, 1.0, CK), (5.4, 0.5, CK)
+    toT, toB, toR_T, toR_B = (0.13, 1), (-0.2, 1), (-0.13, -1), (0.2, -1)
+    hatch = lambda k: (2.6 + 0.8 * k, 1.0, CK - 1.9 * (1 - k))     # up the companionway from below, out by the ladder
+    # Teddy comes up from below and walks aft to his place, the envelope ready
+    K(T, 0, hatch(0), (1, 0)); K(T, 0.4, hatch(0), (1, 0))
+    for k in (0.33, 0.66, 1.0): K(T, 0.4 + 2.0 * k, hatch(k), (1, 0))
+    K(T, 5.0, tc, (1, 0)); K(T, 5.8, tc, toR_T)
+    # Ray down the flybridge ladder, then aft into his place at left
+    lx, ly = 3.15, 1.38
+    K(R, 0, (lx, ly, FB + 0.9), (-1, 0)); K(R, 3.6, (lx, ly, FB + 0.9), (-1, 0))
+    for t, z in ((4.4, FB - 0.3), (5.6, 1.9), (6.8, 1.2), (7.8, CK)): K(R, t, (lx, ly, z), (-1, 0))
+    K(R, 8.4, (lx + 0.3, ly - 0.1, CK), (1, -0.8)); K(R, 10.6, rc, (1, -0.4)); K(R, 11.0, rc, toT)
+    carry("envelope", T, 2.6, 11.4); carry("envelope", R, 11.4, 31.7)
+    # the count: Ray's head down over the bills; he stops, looks up, at the bales, up again; Teddy keeps it light
+    def count(t0, t1):
+        for k, tt in enumerate(frange(t0, t1, 0.5)): K(R, tt, rc, (0.13 + 0.12 * (k % 2), 1))   # small turns over the bills, no lean
+    K(R, 11.8, rc, toT); count(12.4, 16.0)
+    K(R, 16.4, rc, toT); K(R, 18.2, rc, toT)                                     # he stops, looks at Teddy
+    K(R, 18.8, rc, (-1, -0.35)); K(R, 19.8, rc, (-1, -0.35))              # at the bales
+    K(R, 20.4, rc, toT); count(20.8, 22.4)
+    K(R, 22.8, rc, toT); K(R, 24.4, rc, toT)                                     # "Twenty. We said twenty-five."
+    K(R, 25.0, rc, toB); K(R, 26.0, rc, toB)                                     # he sees Brandt coming
+    K(R, 26.6, rc, toT); count(27.0, 29.6)                                       # Teddy talks him back to the money
+    # Teddy shifts his weight and turns, never toward the middle of the frame (Brandt's lane)
+    t2, t3 = (5.95, 1.1, CK), (5.7, 1.05, CK)
+    K(T, 11.4, tc, toR_T); K(T, 13.4, tc, toR_T); K(T, 14.0, t3, toR_T); K(T, 15.4, t3, toR_T)
+    K(T, 16.0, t2, (-0.6, -1)); K(T, 17.6, t2, (-0.6, -1)); K(T, 18.4, t2, (1, -0.3)); K(T, 20.6, t2, (1, -0.3))   # a look out to sea
+    K(T, 21.4, tc, toR_T); K(T, 23.2, tc, toR_T); K(T, 23.8, t3, toR_T); K(T, 25.6, t3, toR_T)
+    K(T, 26.2, tc, (-0.4, -1)); K(T, 29.6, tc, toR_T)
+    # Brandt comes up from below at 18, between them, and walks straight down to Ray, unhurried
+    K(B, 0, hatch(0), (1, -0.2)); K(B, 18.0, hatch(0), (1, -0.2))
+    for k in (0.33, 0.66, 1.0): K(B, 18.0 + 2.0 * k, hatch(k), (1, -0.2))
+    K(B, 25.0, be, toR_B); K(B, 30.6, be, toR_B)
+    # Teddy steps out of the way, behind Brandt; Ray looks up into Brandt's face; one step; the shot
+    K(T, 30.6, (4.75, 1.6, CK), (-0.4, -1)); K(T, 33.2, (4.75, 1.6, CK), (-0.4, -1))
+    K(R, 30.0, rc, toT); K(R, 30.6, rc, toB); K(R, 31.6, rc, toB)
+    K(B, 31.2, (5.45, 0.35, CK), toR_B); K(B, 34.4, (5.45, 0.35, CK), toR_B)
+    flash(31.6, (5.5, 0.15, CK + 1.25))
+    # he is knocked back, two staggering steps, and goes over the port rail out of frame left
+    K(R, 31.75, (5.63, -0.6, CK), toB, 0.18); K(R, 32.2, (5.75, -0.95, CK), toB, 0.5)
+    z0 = CK
+    for t in frange(32.3, 33.3, 2 / FPS):
+        d = t - 32.3; K(R, t, (5.8 + 0.1 * d, -1.05 - 1.2 * d, max(z0 + 0.6 * d - 0.5 * G * d * d, -0.8)), toB, min(0.5 + 2.2 * d, 1.6))
+    V(R, 33.4, False)
+    for i in range(12):  # the bills burst up into the middle of the frame and come down over the cockpit
+        n = f"bill{i}"; V(n, 0, False); V(n, 31.7, True)
+        flutter(OB[n], 31.7, (5.6, -0.4, CK + 1.2), (random.uniform(-0.5, 0.3), random.uniform(1.0, 2.2), random.uniform(1.2, 2.4)), z_water=CK + 0.01, t_max=DUR - 31.7, seed=i)
+    # a second later Teddy runs left to the rail, behind Brandt; then Brandt follows; both leave the frame at left
+    K(T, 33.4, (4.75, 1.6, CK), (-0.44, -1)); K(T, 35.0, (3.6, -0.9, CK), (-0.44, -1)); K(T, 35.6, (3.6, -1.6, CK), (0, -1), -0.2)
+    K(B, 34.8, (5.45, 0.35, CK), (-0.1, -1)); K(B, 35.9, (5.3, -1.1, CK), (-0.1, -1)); K(B, 36.4, (5.25, -1.6, CK), (-0.1, -1), -0.2)
+    c = camera("SH040_A", 0)
+    M, AIM = (7.5, -0.6, 2.32), (2.0, 1.9, CK + 1.05)  # frame 5: over the transom's port corner, looking forward along the starboard side
+    C(c, 0, M, AIM, 32); C(c, DUR, M, AIM, 32)
+
+
+@shot
+def sh040_r4():  # (kept; Leonard 2026-12-24: rotation off, arms awkward, they pop in, the shot is awkward)  # Shot 5, the count and the shot. Frame 5 layout, with Leonard's notes (2026-12-24): Brandt comes out first and
     # hides at the back before Ray can see him; less counting, more interaction; Ray hesitates while he counts, Teddy acts
     # as if it's all fine and keeps him busy; Ray falls on the left of the frame, the money flies in the middle; a second or
     # two later both run to look, Teddy first, then Brandt. Static, eye level over the transom, looking forward: the port
@@ -887,7 +977,7 @@ def sh040():  # Shot 5, the count and the shot. Frame 5 layout, with Leonard's n
     A(B, 32.4, be, (0.9, -1.0)); A(B, 36.8, be, (0.5, -1)); A(B, 37.8, (4.9, -1.55, CK), (0.1, -1)); walk(B, 36.8, 37.8, 0.45)
     A(B, 38.2, (4.9, -1.55, CK), (0.1, -1), "aim"); A(B, DUR, (4.9, -1.55, CK), (0.1, -1), "aim")
     flash(38.8, (4.95, -2.15, CK + 1.1))
-    c = camera("SH040_A", 0)
+    c = camera("SH040R4_A", 0)
     M, AIM = (7.5, -0.6, 2.32), (2.0, 1.9, CK + 1.05)  # frame 5: over the transom's port corner, looking forward along the starboard side
     C(c, 0, M, AIM, 32); C(c, DUR, M, AIM, 32)
 
