@@ -825,13 +825,14 @@ def sh040():  # Shot 5, the count and the shot. Frame 5 layout, with Leonard's n
     DUR = 40  # ends on the empty cockpit, the bills settling, the second shot off frame
     setup(DUR, {"BOAT", "SEA"}); env(0, "day")
     cast(R, T, B); props("envelope", "pistol", "bale0", "bale1", "bale2", "stain")
-    for i, xy in enumerate([(4.45, 1.05), (4.4, 0.5), (4.7, 0.8)]): P(f"bale{i}", 0, (xy[0], xy[1], CK + 0.25 + 0.35 * (i == 2)))
-    P("stain", 0, (4.5, 0.85, CK + 0.01)); OB["stain"].scale = (1.8, 1.4, 1)
-    rc, tc = (5.0, 0.0, CK), (5.8, 1.0, CK)
-    toT, toBn = (1.0, 0.45), (-0.8, 0.6)
+    for i, xy in enumerate([(4.2, -1.0), (4.5, -1.35), (4.1, -1.45)]): P(f"bale{i}", 0, (xy[0], xy[1], CK + 0.25 + 0.35 * (i == 2)))
+    P("stain", 0, (4.35, -1.15, CK + 0.01)); OB["stain"].scale = (1.8, 1.4, 1)
+    rc, tc = (5.6, -0.5, CK), (5.8, 1.0, CK)
+    toT, toBn = (0.25, 1.0), (-0.9, 1.0)
     # Frame 5 angle again (Leonard, 2026-12-24: "I want the camera angle from the midjourney screenshot"). Teddy and
     # Brandt both come up from below by the salon door; Brandt only later, during the count ("make him come out later").
-    door = (3.3, -0.2, CK)
+    # Framed so Brandt comes out in the middle of them, and nobody stands in front of anybody (Leonard, 2026-12-24).
+    door = (3.4, 1.15, CK)
     # Ray down the flybridge ladder, then forward into his place at left
     lx, ly = 3.15, 1.38
     A(R, 0, (lx - 0.05, ly, FB + 0.9), (-1, 0)); A(R, 3.6, (lx - 0.05, ly, FB + 0.9), (-1, 0))
@@ -840,50 +841,50 @@ def sh040():  # Shot 5, the count and the shot. Frame 5 layout, with Leonard's n
     A(R, 8.4, (lx + 0.3, ly - 0.2, CK), (1, -1)); A(R, 11.0, rc, toT); walk(R, 8.4, 11.0)
     # Teddy, easy and friendly: the envelope held out before Ray reaches him
     A(T, 0, door, (1, 0.3)); V(T, 0, False); V(T, 0.8, True); A(T, 1.0, door, (1, 0.3)); A(T, 4.6, tc, (-1, -0.1)); walk(T, 1.0, 4.6, 0.55)
-    A(T, 8.0, tc, (-1, -0.1)); A(T, 10.0, tc, (-0.4, -1), "count")
+    A(T, 8.0, tc, (-1, -0.1)); A(T, 10.0, tc, (-0.13, -1), "count")
     hold("envelope", T, 0, 11.4); hold("envelope", R, 11.4, 32.9)
     A(R, 11.4, rc, toT, "count"); A(R, 12.2, rc, toT)                            # "Count it." "I trust you."
-    A(T, 11.8, tc, (-0.4, -1)); A(T, 12.6, tc, (-0.4, -1), "hand_hip"); A(T, 13.6, tc, (-0.4, -1), "count")  # "Just count it, Ray."
+    A(T, 11.8, tc, (-0.13, -1)); A(T, 12.6, tc, (-0.13, -1), "hand_hip"); A(T, 13.6, tc, (-0.13, -1), "count")  # "Just count it, Ray."
     def count(t0, t1):
         for k, tt in enumerate(frange(t0, t1, 0.5)):
-            A(R, tt, rc, (1.0, 0.45 + 0.08 * (k % 2)), "count")
+            A(R, tt, rc, (0.25 + 0.08 * (k % 2), 1.0), "count")
     count(14.2, 16.2)
     A(R, 16.6, rc, toT); A(R, 18.4, rc, toT)                                     # he stops, looks at Teddy
-    A(T, 16.4, tc, (-0.4, -1), "hand_hip"); A(T, 17.4, tc, (-0.3, -1), "count"); A(T, 18.4, tc, (-0.4, -1), "hand_hip")
-    A(R, 19.0, rc, (-0.3, 1), "look_down"); A(R, 20.0, rc, (-0.3, 1), "look_down")  # the bales
+    A(T, 16.4, tc, (-0.13, -1), "hand_hip"); A(T, 17.4, tc, (-0.3, -1), "count"); A(T, 18.4, tc, (-0.13, -1), "hand_hip")
+    A(R, 19.0, rc, (-0.8, -0.6), "look_down"); A(R, 20.0, rc, (-0.8, -0.6), "look_down")  # the bales
     count(20.4, 22.4)
     A(R, 22.8, rc, toT); A(R, 24.4, rc, toT)                                     # "Twenty. We said twenty-five."
-    A(T, 22.6, tc, (-0.4, -1), "hand_hip"); A(T, 23.6, tc, (-0.4, -1), "count"); A(T, 24.4, tc, (-0.4, -1))  # "Count it again."
+    A(T, 22.6, tc, (-0.13, -1), "hand_hip"); A(T, 23.6, tc, (-0.13, -1), "count"); A(T, 24.4, tc, (-0.13, -1))  # "Count it again."
     count(24.8, 26.8)
     A(R, 27.2, rc, toT); A(R, 28.0, rc, toT)                                     # once more he looks up; Teddy nods him on
-    A(T, 27.2, tc, (-0.4, -1), "look_down"); A(T, 27.8, tc, (-0.4, -1))
+    A(T, 27.2, tc, (-0.13, -1), "look_down"); A(T, 27.8, tc, (-0.13, -1))
     count(28.4, 29.6)
     # Brandt comes up from below while Teddy keeps Ray busy, barefoot, the pistol behind his back, straight toward the lens
-    be = (4.2, 0.6, CK)
-    A(B, 0, door, (1, 0.5)); V(B, 0, False); V(B, 18.0, True); hold("pistol", B, 18.0, DUR, "L")
-    A(B, 18.4, door, (1, 0.5)); A(B, 25.0, be, (1, -0.7)); walk(B, 18.4, 25.0, 0.85)
-    A(B, 29.6, be, (1, -0.7))
+    be = (4.3, 0.95, CK)
+    A(B, 0, door, (1, -0.5)); V(B, 0, False); V(B, 18.0, True); hold("pistol", B, 18.0, DUR, "L")
+    A(B, 18.4, door, (1, -0.5)); A(B, 25.0, be, (0.9, -1.0)); walk(B, 18.4, 25.0, 0.85)
+    A(B, 29.6, be, (0.9, -1.0))
     # Teddy steps out of the line; Ray sees it, turns, swings; the shot; he falls back over the port rail
-    A(T, 29.6, tc, (-0.4, -1)); A(T, 30.6, (6.35, 1.55, CK), (-0.8, -0.6)); walk(T, 29.6, 30.6, 0.45)
+    A(T, 29.6, tc, (-0.13, -1)); A(T, 30.6, (6.1, 1.45, CK), (-0.8, -0.6)); walk(T, 29.6, 30.6, 0.45)
     A(R, 30.8, rc, (0.9, 0.7)); A(R, 31.4, rc, toBn); A(R, 31.8, rc, toBn, "swing"); A(R, 32.1, rc, toBn, "hit")
-    A(B, 31.2, be, (0.8, -0.6), "aim"); A(B, 32.4, be, (0.8, -0.6), "aim"); flash(32.0, (4.55, 0.35, CK + 1.3))
-    A(R, 32.8, (5.45, -0.85, CK - 0.1), (-0.8, 0.6), "fall")     # he staggers out of frame left, to the port rail
+    A(B, 31.2, be, (0.9, -1.0), "aim"); A(B, 32.4, be, (0.9, -1.0), "aim"); flash(32.0, (4.75, 0.45, CK + 1.3))
+    A(R, 32.8, (5.95, -1.0, CK - 0.1), (-0.9, 1.0), "fall")     # he staggers out of frame left, to the port rail
     z0 = CK - 0.1
-    path_actor(R, 32.9, 34.2, lambda d: Vector((5.5 + 0.1 * d, -1.0 - 1.4 * d, max(z0 + 1.0 * d - 0.5 * G * d * d, -0.7))), lambda d: (-0.8, 0.6), "fall")
+    path_actor(R, 32.9, 34.2, lambda d: Vector((6.0 + 0.05 * d, -1.15 - 1.3 * d, max(z0 + 1.0 * d - 0.5 * G * d * d, -0.7))), lambda d: (-0.9, 1.0), "fall")
     V(R, 34.5, False)
     for k in range(4):
         pz = new_puff(f"spl{k}", (0.95, 0.97, 1.0)); pz.parent = OB["SWELL"]
-        puff(pz, 33.8 + 0.05 * k, (5.6 + 0.2 * (k - 1.5), -2.7, 0.1), (0, -0.2, 1.0), grow=(0.3, 1.2), life=1.4)
+        puff(pz, 33.8 + 0.05 * k, (6.05 + 0.2 * (k - 1.5), -2.7, 0.1), (0, -0.2, 1.0), grow=(0.3, 1.2), life=1.4)
     for i in range(14):  # the bills burst toward the middle of the frame
         n = f"bill{i % 12}" if i < 12 else None
         if n is None: break
         V(n, 0, False); V(n, 32.8, True)
-        flutter(OB[n], 32.8, (5.2, -0.4, CK + 1.5), (random.uniform(-0.9, 0.0), random.uniform(0.8, 2.2), random.uniform(1.4, 2.8)), t_max=DUR - 32.8, seed=i)
+        flutter(OB[n], 32.8, (5.7, -0.6, CK + 1.5), (random.uniform(-1.4, -0.5), random.uniform(1.6, 3.0), random.uniform(1.4, 2.8)), t_max=DUR - 32.8, seed=i)
     # a second later Teddy runs to the rail to look; then Brandt, and the second shot down into the water
     # a second later Teddy runs left to the rail to look, out of frame; then Brandt; the second shot is heard off frame
-    A(T, 35.2, (6.35, 1.55, CK), (-0.8, -0.6)); A(T, 36.8, (5.6, -1.6, CK), (0, -1)); walk(T, 35.2, 36.8, 0.4)
-    A(T, 37.2, (5.6, -1.6, CK), (0, -1), "look_down"); A(T, DUR, (5.6, -1.6, CK), (0, -1), "look_down")
-    A(B, 32.4, be, (0.8, -0.6)); A(B, 36.2, be, (0.5, -1)); A(B, 37.8, (4.9, -1.55, CK), (0.1, -1)); walk(B, 36.2, 37.8, 0.45)
+    A(T, 35.2, (6.1, 1.45, CK), (-0.8, -0.6)); A(T, 36.8, (6.0, -1.6, CK), (0, -1)); walk(T, 35.2, 36.8, 0.4)
+    A(T, 37.2, (6.0, -1.6, CK), (0, -1), "look_down"); A(T, DUR, (6.0, -1.6, CK), (0, -1), "look_down")
+    A(B, 32.4, be, (0.9, -1.0)); A(B, 36.8, be, (0.5, -1)); A(B, 37.8, (4.9, -1.55, CK), (0.1, -1)); walk(B, 36.8, 37.8, 0.45)
     A(B, 38.2, (4.9, -1.55, CK), (0.1, -1), "aim"); A(B, DUR, (4.9, -1.55, CK), (0.1, -1), "aim")
     flash(38.8, (4.95, -2.15, CK + 1.1))
     c = camera("SH040_A", 0)
