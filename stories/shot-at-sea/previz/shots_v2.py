@@ -817,7 +817,81 @@ def sh040_r1():  # (first cockpit staging, kept; wide from the platform, not fra
 
 
 @shot
-def sh040():  # Shot 5, the count and the shot, matched to Leonard's frame 5: eye level, tight, waist-up two-shot. Ray close
+def sh040():  # Shot 5, the count and the shot. Frame 5 layout, with Leonard's notes (2026-12-24): Brandt comes out first and
+    # hides at the back before Ray can see him; less counting, more interaction; Ray hesitates while he counts, Teddy acts
+    # as if it's all fine and keeps him busy; Ray falls on the left of the frame, the money flies in the middle; a second or
+    # two later both run to look, Teddy first, then Brandt. Static, eye level over the transom, looking forward: the port
+    # rail at left, the cabin left of center, the starboard side deck and the sea at right.
+    DUR = 42
+    setup(DUR, {"BOAT", "SEA"}); env(0, "day")
+    cast(R, T, B); props("envelope", "pistol", "bale0", "bale1", "bale2", "stain")
+    for i, xy in enumerate([(4.45, 1.05), (4.4, 0.5), (4.7, 0.8)]): P(f"bale{i}", 0, (xy[0], xy[1], CK + 0.25 + 0.35 * (i == 2)))
+    P("stain", 0, (4.5, 0.85, CK + 0.01)); OB["stain"].scale = (1.8, 1.4, 1)
+    rc, tc = (4.5, -0.9, CK), (5.9, 0.85, CK)
+    toT, toBn = (0.62, 0.78), (-0.7, 0.8)
+    # Brandt first: out onto the starboard side deck, aft along it, and down in a crouch against the cabin, hidden
+    hd = (1.8, 2.1, SD)
+    A(B, 0, (-0.6, 2.1, SD), (1, 0)); A(B, 3.2, hd, (1, 0)); walk(B, 0.2, 3.2, 0.7); A(B, 3.9, hd, (1, -0.3), "crouch")
+    hold("pistol", B, 0, DUR, "L")
+    # Ray down the flybridge ladder, then forward into his place at left
+    lx, ly = 3.15, 1.38
+    A(R, 0, (lx - 0.05, ly, FB + 0.9), (-1, 0)); A(R, 3.6, (lx - 0.05, ly, FB + 0.9), (-1, 0))
+    A(R, 4.4, (lx - 0.05, ly, FB - 0.3), (-1, 0), "climb"); A(R, 5.6, (lx, ly, 1.9), (-1, 0), "climb2")
+    A(R, 6.8, (lx, ly, 1.2), (-1, 0), "climb"); A(R, 7.8, (lx + 0.1, ly, CK), (-1, 0))
+    A(R, 8.4, (lx + 0.3, ly - 0.2, CK), (1, -1)); A(R, 11.0, rc, toT); walk(R, 8.4, 11.0)
+    # Teddy, easy and friendly: the envelope held out before Ray reaches him
+    A(T, 0, tc, (-1, -0.1)); A(T, 8.0, tc, (-1, -0.1)); A(T, 10.0, tc, (-0.62, -0.78), "count")
+    hold("envelope", T, 0, 11.4); hold("envelope", R, 11.4, 32.9)
+    A(R, 11.4, rc, toT, "count"); A(R, 12.2, rc, toT)                            # "Count it." "I trust you."
+    A(T, 11.8, tc, (-0.62, -0.78)); A(T, 12.6, tc, (-0.62, -0.78), "hand_hip"); A(T, 13.6, tc, (-0.62, -0.78), "count")  # "Just count it, Ray."
+    def count(t0, t1):
+        for k, tt in enumerate(frange(t0, t1, 0.5)):
+            A(R, tt, rc, (0.62, 0.78 + 0.07 * (k % 2)), "count")
+    count(14.2, 16.2)
+    A(R, 16.6, rc, toT); A(R, 18.4, rc, toT)                                     # he stops, looks at Teddy
+    A(T, 16.4, tc, (-0.62, -0.78), "hand_hip"); A(T, 17.4, tc, (-0.5, -0.86), "count"); A(T, 18.4, tc, (-0.62, -0.78), "hand_hip")
+    A(R, 19.0, rc, (0.1, 1), "look_down"); A(R, 20.0, rc, (0.1, 1), "look_down")  # the bales
+    count(20.4, 22.4)
+    A(R, 22.8, rc, toT); A(R, 24.4, rc, toT)                                     # "Twenty. We said twenty-five."
+    A(T, 22.6, tc, (-0.62, -0.78), "hand_hip"); A(T, 23.6, tc, (-0.62, -0.78), "count"); A(T, 24.4, tc, (-0.62, -0.78))  # "Count it again."
+    count(24.8, 26.8)
+    A(R, 27.2, rc, toT); A(R, 28.0, rc, toT)                                     # once more he looks up; Teddy nods him on
+    A(T, 27.2, tc, (-0.62, -0.78), "look_down"); A(T, 27.8, tc, (-0.62, -0.78))
+    count(28.4, 29.6)
+    # Brandt leaves his hiding place while Teddy keeps Ray busy: aft along the side deck, down into the cockpit, behind Ray
+    be = (3.8, -0.1, CK)
+    A(B, 16.4, hd, (1, -0.3), "crouch"); A(B, 17.2, hd, (1, 0)); A(B, 20.6, (2.7, 2.1, SD), (1, 0)); walk(B, 17.2, 20.6, 0.8)
+    A(B, 21.4, (3.3, 1.8, CK + 0.3), (1, -0.4)); A(B, 22.2, (3.5, 1.5, CK), (0.6, -1)); A(B, 26.0, be, (0.7, -0.8)); walk(B, 22.2, 26.0, 0.8)
+    A(B, 29.6, be, (0.7, -0.8))
+    # Teddy steps out of the line; Ray sees it, turns, swings; the shot; he falls back over the port rail
+    A(T, 29.6, tc, (-0.62, -0.78)); A(T, 30.6, (6.35, 1.55, CK), (-0.8, -0.6)); walk(T, 29.6, 30.6, 0.45)
+    A(R, 30.8, rc, (0.8, 0.6)); A(R, 31.4, rc, toBn); A(R, 31.8, rc, toBn, "swing"); A(R, 32.1, rc, toBn, "hit")
+    A(B, 31.2, be, (0.7, -0.8), "aim"); A(B, 32.4, be, (0.7, -0.8), "aim"); flash(32.0, (4.15, -0.45, CK + 1.3))
+    A(R, 32.8, (4.95, -1.6, CK - 0.1), (-0.7, 0.8), "fall")
+    z0 = CK - 0.1
+    path_actor(R, 32.9, 34.2, lambda d: Vector((4.95 + 0.25 * d, -1.7 - 0.9 * d, max(z0 + 1.0 * d - 0.5 * G * d * d, -0.7))), lambda d: (-0.7, 0.8), "fall")
+    V(R, 34.5, False)
+    for k in range(4):
+        pz = new_puff(f"spl{k}", (0.95, 0.97, 1.0)); pz.parent = OB["SWELL"]
+        puff(pz, 33.8 + 0.05 * k, (5.1 + 0.2 * (k - 1.5), -2.7, 0.1), (0, -0.2, 1.0), grow=(0.3, 1.2), life=1.4)
+    for i in range(14):  # the bills burst toward the middle of the frame
+        n = f"bill{i % 12}" if i < 12 else None
+        if n is None: break
+        V(n, 0, False); V(n, 32.8, True)
+        flutter(OB[n], 32.8, (4.6, -0.9, CK + 1.5), (random.uniform(-0.9, 0.0), random.uniform(1.8, 3.6), random.uniform(1.2, 2.6)), t_max=DUR - 32.8, seed=i)
+    # a second later Teddy runs to the rail to look; then Brandt, and the second shot down into the water
+    A(T, 35.2, (6.35, 1.55, CK), (-0.8, -0.6)); A(T, 36.6, (4.75, -1.6, CK), (0, -1)); walk(T, 35.2, 36.6, 0.4)
+    A(T, 37.0, (4.75, -1.6, CK), (0, -1), "look_down"); A(T, DUR, (4.75, -1.6, CK), (0, -1), "look_down")
+    A(B, 32.4, be, (0.7, -0.8)); A(B, 36.2, be, (0.3, -1)); A(B, 37.4, (4.05, -1.55, CK), (0.1, -1)); walk(B, 36.2, 37.4, 0.45)
+    A(B, 38.0, (4.05, -1.55, CK), (0.1, -1), "aim"); A(B, DUR, (4.05, -1.55, CK), (0.1, -1), "aim")
+    flash(38.6, (4.1, -2.15, CK + 1.1))
+    c = camera("SH040_A", 0)
+    M, AIM = (7.5, 0.0, 2.32), (2.5, 0.0, 1.67)  # over the transom, a little above eye level, straight forward
+    C(c, 0, M, AIM, 20); C(c, DUR, M, AIM, 20)
+
+
+@shot
+def sh040_r2():  # (frame 5 match, kept; superseded by Leonard's 2026-12-24 notes)  # Shot 5, the count and the shot, matched to Leonard's frame 5: eye level, tight, waist-up two-shot. Ray close
     # at left counting, Teddy closer at right in profile facing him, the cabin at left behind them, the starboard side deck
     # and the sea at right, and Brandt walking down the side deck straight toward the lens between them. Static ("static
     # shot, Ray goes from getting off the stairs to walking into the foreground where he is now"). In the cockpit (draft 16).
@@ -872,7 +946,7 @@ def sh040():  # Shot 5, the count and the shot, matched to Leonard's frame 5: ey
     A(B, 42.2, (4.7, 1.6, CK), (0.1, 1), "aim"); A(B, DUR, (4.7, 1.6, CK), (0.1, 1), "aim")
     flash(43.6, (4.75, 2.25, CK + 1.1))
     A(T, 40.0, (6.45, 1.45, CK), (-0.8, 0.3)); A(T, 41.0, (6.45, 1.45, CK), (-0.8, 0.3), "look_down"); A(T, DUR, (6.45, 1.45, CK), (-0.8, 0.3), "look_down")
-    c = camera("SH040_A", 0)
+    c = camera("SH040R2_A", 0)
     M, AIM = (7.5, -0.6, 2.32), (2.0, 1.9, CK + 1.05)  # over the transom's port corner, a little above eye level, looking forward along the starboard side
     C(c, 0, M, AIM, 32); C(c, DUR, M, AIM, 32)
 
