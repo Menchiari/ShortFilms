@@ -1,0 +1,9 @@
+{
+  "project": {"name": "PITCH Shot at Sea", "id": "a224dcb9-728d-486f-b453-eea1d6a5d4a8", "refs_folder": "1240fc16-fd1e-42b0-9945-d57fbd54ab49"},
+  "elements": {
+    "ray": {"id": "5b0d6625-c950-4fdb-bb37-f0c8b0791650", "source": "refs/ray_v1.webp"},
+    "teddy": {"id": "512157e6-45f4-4db7-8a84-c0fa7087367b", "source": "refs/teddy_v1.webp"},
+    "brendt": {"id": "a15e53b4-3d08-4174-a473-f130494162f1", "source": "refs/brandt_v1.webp"},
+    "miss_alma": {"id": "b6391966-f35a-4150-81e4-64c81f2cec1a", "source": "boat/miss-alma_gear_sd55_b.png"}
+  }
+}
