@@ -971,12 +971,12 @@ def sh040():  # Shot 5, the count and the shot. Frame 5 angle, locked on the boa
     tl = (6.15, 0.5, CK)
     K(T, th + 1.1, t_aside, (1, -0.35), raw=True)                 # he turns to the stern over 0.8 s, then goes
     go(T, th + 1.1, th + 1.7, t_aside, tl, (1, -0.35), step=0.35, bob=0.02, raw=True)
-    K(T, th + 2.4, tl, (0.4, -1), -0.15, raw=True); H(T, th + 2.4, 0, -0.55, raw=True)   # both end looking screen left, toward where he went over (Leonard)
+    K(T, th + 2.4, tl, (0.35, -1), -0.15, raw=True); H(T, th + 2.4, 0, -0.55, raw=True)   # both end looking screen left, toward where he went over (Leonard)
     K(B, th + 0.6, b2, (0.95, -1.0), raw=True); E(pg, th + 0.6, (-0.42, 0.04, 1.28), raw=True); E(pg, th + 1.0, (-0.3, 0.06, 1.05), raw=True)
     H(B, th + 0.2, 0, -0.1, raw=True); H(B, th + 1.0, 0, 0, raw=True)
     bl = (6.05, -0.25, CK)
     go(B, th + 1.1, th + 2.5, b2, bl, (1, -0.5), step=0.45, bob=0.025, raw=True)
-    K(B, th + 3.2, bl, (0.4, -1), -0.15, raw=True); H(B, th + 3.2, 0, -0.55, raw=True); E(pg, th + 2.85, (-0.4, 0.0, 1.0), raw=True)
+    K(B, th + 3.2, bl, (0.65, -0.75), -0.15, raw=True)   # both face the water where he went in; H(B, th + 3.2, 0, -0.55, raw=True); E(pg, th + 2.85, (-0.4, 0.0, 1.0), raw=True)
     # the camera is bolted to the boat: a jolt when his back hits the transom, a second when he goes off it, then the
     # stern rocks under the shifted weight and settles
     c = camera("SH040_A", 0)
