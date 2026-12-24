@@ -36,6 +36,9 @@ follows these rules. They override habits and defaults.
 
 ## How to work
 
+- **Fix, not patch** (Leonard, 2026-12-24). When something is wrong, trace it to the decision that
+  caused it and fix that; never layer a fix on the last output. Before generating anything, check
+  what already exists (his Midjourney frames, refs, the Higgsfield project) and use it if it works.
 - **Change only what Leonard asks** (Leonard, 2026-11-22). Fixing a prompt means editing only the
   words that carry the requested change; every other word stays identical, so versions can be
   compared and tweaked. No rewrites, no extra fixes, no new wording unless the change needs it.
