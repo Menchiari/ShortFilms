@@ -42,4 +42,4 @@ BRENDT. Goal: get close unseen and fire one clean shot. Obstacle: shooting a man
 
 Keep: one Ray, one Teddy, one Brendt, one envelope, one pistol, the same faces and clothes for the whole shot. No cuts, no slow motion, no repeated actions, no extra people, no text.
 
-Audio: only the dialogue, the sea against the hull, bare feet on the deck, the ladder rungs, the riffle of bills, bare feet on the wooden steps, one pistol shot, a body hitting the rail and the splash. No music, BGM, score, instrumental, melody, soundtrack, synth, ambient pad, drone, swelling tone, crescendo, musical build or stinger at any moment. No subtitles. Audio must feel like 1970s microphones recorded on location.
+Audio: only the dialogue, the sea against the hull, bare feet on the deck, the ladder rungs, the riffle of bills, footsteps on the wooden steps, one pistol shot, a body hitting the rail and the splash. No music, BGM, score, instrumental, melody, soundtrack, synth, ambient pad, drone, swelling tone, crescendo, musical build or stinger at any moment. No subtitles. Audio must feel like 1970s microphones recorded on location.
