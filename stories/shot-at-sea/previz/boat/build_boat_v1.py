@@ -1,7 +1,7 @@
 """Miss Alma v1: a worn 1960s-70s sport-fisher (flybridge, deckhouse, cabin below, big cockpit), no tuna tower.
 Shape from Leonard's Midjourney boat (lookbook/boat/ref_sportfisher_mj.webp) without the tower; reference
 photos for proportions: Eva Marie and Bandit (lookbook/boat/ref_evamarie.webp, ref_bandit.webp). Interior from frames 06, 16, 17.
-Run: blender -b -P build_boat_v1.py -- <out_dir>
+Run: blender -b -P build_boat_v1.py -- <out_dir> [humans]   (humans: adds 5 scale figures, files tagged v1h)
 Units: written in feet (x from the bow, y + = starboard, z up from the waterline), converted to meters.
 Blender axes: +X toward the stern, -Y is the port side, Z up, waterline at Z = 0.
 """
@@ -337,7 +337,39 @@ box("i_chairback", (14.2, 2.1, 5.0), (14.5, 3.5, 6.8), DARK, "INTERIOR")
 box("i_settee", (17.0, -5.1, FLOOR), (22.5, -3.8, FLOOR + 1.6), RED, "INTERIOR")
 box("i_enginehatch", (15.5, -1.5, FLOOR), (19.5, 1.5, FLOOR + 0.03), DARK, "INTERIOR")
 
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "miss_alma_boat_v1.blend"))
+# ---------------- humans for scale (run with "humans" after the out dir) ----------------
+HUM = "humans" in sys.argv[sys.argv.index("--") + 1:]
+TAG = "v1h" if HUM else "v1"
+
+
+def human(name, x, y, z, h_ft, rgb, yaw=0.0):
+    """Standing figure, feet at (x, y, z) in feet, height h_ft, facing the bow when yaw = 0 (degrees, + turns to starboard)."""
+    parts = []
+    k = h_ft / 5.83
+    def part(nm, lo, hi, c):
+        o = box(name + nm, lo, hi, c, "HUMANS"); parts.append(o)
+    part("_legL", (-0.3 * k, -0.55 * k, 0), (0.3 * k, -0.08 * k, 2.75 * k), DARK)
+    part("_legR", (-0.3 * k, 0.08 * k, 0), (0.3 * k, 0.55 * k, 2.75 * k), DARK)
+    part("_torso", (-0.4 * k, -0.62 * k, 2.75 * k), (0.4 * k, 0.62 * k, 4.85 * k), rgb)
+    part("_armL", (-0.25 * k, -0.85 * k, 2.5 * k), (0.25 * k, -0.62 * k, 4.75 * k), rgb)
+    part("_armR", (-0.25 * k, 0.62 * k, 2.5 * k), (0.25 * k, 0.85 * k, 4.75 * k), rgb)
+    part("_head", (-0.38 * k, -0.3 * k, 4.9 * k), (0.38 * k, 0.3 * k, 5.83 * k), (0.92, 0.72, 0.6))
+    part("_nose", (-0.5 * k, -0.08 * k, 5.25 * k), (-0.36 * k, 0.08 * k, 5.45 * k), (0.92, 0.72, 0.6))
+    root = D.objects.new(name, None); coll("HUMANS").objects.link(root)
+    for o in parts:
+        o.parent = root
+        o.location = o.location - P(0, 0, 0)
+    root.location = P(x, y, z); root.rotation_euler = (0, 0, math.radians(-yaw))
+
+
+if HUM:
+    human("RAY_salon_helm", 13.0, 2.8, FLOOR, 5.83, (0.78, 0.07, 0.05))
+    human("TEDDY_cabin", 6.6, 1.6, SOLE, 5.67, (0.98, 0.82, 0.08), yaw=60)
+    human("BRANDT_cockpit", 31.5, -1.5, CK, 6.1, (0.08, 0.28, 0.95), yaw=180)
+    human("EXTRA_flybridge", 15.0, -1.6, FB, 5.83, (0.55, 0.55, 0.55))
+    human("EXTRA_foredeck", 3.5, 0.0, zs(3.5) - 0.08, 5.83, (0.55, 0.55, 0.55), yaw=180)
+
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "miss_alma_boat_%s.blend" % TAG))
 
 # ---------------- renders: model sheet ----------------
 S.render.engine = "BLENDER_WORKBENCH"
@@ -363,7 +395,7 @@ def shot(name, loc, look, lens=None, ortho=None, sea_on=True, hide_house=False):
         if o.name.startswith(("house", "glass", "roof", "trunk", "door_leaf", "hatch", "console", "panel", "fbwheel", "chair", "bench",
                               "rail", "rpost", "htpost", "hardtop", "radar", "whip")):
             o.hide_render = hide_house
-    S.render.filepath = os.path.join(OUT, name + ".png")
+    S.render.filepath = os.path.join(OUT, name.replace("v1_", TAG + "_", 1) + ".png")
     bpy.ops.render.render(write_still=True)
 
 
