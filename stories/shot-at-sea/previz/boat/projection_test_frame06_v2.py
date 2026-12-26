@@ -24,7 +24,7 @@ Z0, Z1 = -EYE, CEIL
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 cam_d = bpy.data.cameras.new("cam"); cam_d.sensor_width = 36; cam_d.sensor_fit = "HORIZONTAL"
-cam_d.lens = FPX / W * 36; cam_d.shift_y = -(HY - H / 2) / W; cam_d.clip_start = 0.05
+cam_d.lens = FPX / W * 36; cam_d.shift_y = (HY - H / 2) / W   # horizon below the frame centre: frame shifted up; cam_d.clip_start = 0.05
 proj = bpy.data.objects.new("PLATE_CAM", cam_d); S.collection.objects.link(proj)
 proj.rotation_euler = (math.radians(90), 0, 0)
 S.camera = proj
@@ -96,8 +96,8 @@ def load_prop(fname, width_ft, base, facing, height_ft=None):
         if o.parent is None:
             o.parent = root
             o.matrix_parent_inverse = Matrix.Translation(-centre)
-    # glTF fronts face -Y after import in Blender; turn -Y to the requested facing
-    yaw = math.atan2(facing.y, facing.x) - math.atan2(-1, 0)
+    # the generated meshes face +X after import (checked from four sides); turn +X to the requested facing
+    yaw = math.atan2(facing.y, facing.x)
     root.scale = (k, k, k)
     root.rotation_euler = (0, 0, yaw)
     root.location = base * F
@@ -108,6 +108,9 @@ def load_prop(fname, width_ft, base, facing, height_ft=None):
                     if nd.type == "TEX_IMAGE":
                         ms.node_tree.nodes.active = nd
                         break
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+    print("PLACED", fname, "z %.2f..%.2f ft" % (min(p.z for p in pts) / F, max(p.z for p in pts) / F))
     return root
 
 
