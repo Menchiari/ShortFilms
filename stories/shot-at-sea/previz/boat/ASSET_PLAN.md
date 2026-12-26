@@ -12,7 +12,7 @@ Status: plan only. Nothing generated, no credits spent.
 | D1 | Helm inside an enclosed wheelhouse (windows, roof) vs open flybridge | Frames 10, 14, 15 show an enclosed wheelhouse. Screenplay: wheel, radio, hot-wiring and the ending on the open flybridge (lines 36, 366-388) | a) open flybridge, frames 14/15 restaged up top; b) enclosed flybridge (a hard top with side curtains/windows); c) hot-wiring at the lower helm in the salon (frame 16 fits it), ending on the flybridge |
 | D2 | Boat condition: screenplay "rails polished, teak oiled" (line 38, Ray's pride) vs MJ boat rust-streaked and run-down | Screenplay vs MJ boat, frames 07, 09, 11, 12 | a) cared-for but old: faded gelcoat, crazing, clean teak and steel; b) neglected: rust streaks, grey teak, as MJ; c) mixed: hull worn, everything Ray touches kept (teak, rails, helm) |
 | D3 | Flybridge ladder: "eight steel rungs, straight up" vs inclined ladder | Screenplay lines 36, 318, 348-364 vs MJ boat and Eva Marie | a) vertical 8-rung (harder climb, rope scene reads clearer); b) inclined, as MJ |
-| D4 | Length: screenplay "about 50 feet" vs model 40 ft | Screenplay line 9 | a) 40 ft (your "not too big"); b) 45-50 ft |
+| D4 | Length | Screenplay line 9 | DECIDED 2026-12-26: bigger, with a larger lower deck (Leonard). Model v3: 48 ft, galley-down lower cabin from frame 06 |
 | D5 | Electronics: frames 14, 15, 16 show colour GPS plotters (1990s-2000s); 1984 means Loran-C, paper or flasher depth sounder, monochrome CRT at most | Frames 06, 14, 15, 16 | a) period-correct 1984 gear (recommended); b) keep the frames' look |
 | D6 | Pistol: revolver in frames 10, 12 vs "slides the magazine in" (semi-automatic) | Screenplay line 96 | Hand prop, not a boat asset; decide when the shots come |
 
