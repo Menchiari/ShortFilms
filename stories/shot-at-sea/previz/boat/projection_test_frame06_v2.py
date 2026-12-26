@@ -65,7 +65,7 @@ def V(x, y, z):
 C = V((700 - W / 2) * 12.0 / FPX, 12.0, 0)            # room corner, 12 ft away
 d1 = V(-(1873 - W / 2) / FPX, -1, 0).normalized()     # along the left wall, from the corner toward the camera
 d2 = V(-(-1060 - W / 2) / FPX, -1, 0).normalized()    # along the back wall, from the corner toward the camera
-L = C + d1 * 9.0; R = C + d2 * 7.0
+L = C + d1 * 14.0; R = C + d2 * 12.0
 quad("leftwall", V(L.x, L.y, Z0), V(C.x, C.y, Z0), V(C.x, C.y, Z1), V(L.x, L.y, Z1))
 quad("backwall", V(C.x, C.y, Z0), V(R.x, R.y, Z0), V(R.x, R.y, Z1), V(C.x, C.y, Z1))
 quad("floor", V(-14, 0.2, Z0), V(14, 0.2, Z0), V(14, 12.5, Z0), V(-14, 12.5, Z0))
@@ -78,6 +78,8 @@ if n2.y > 0:
 
 def load_prop(fname, width_ft, base, facing, height_ft=None):
     """import a GLB, size it to width_ft (or height_ft), stand it on base, front toward facing"""
+    if not os.path.exists(os.path.join(PROPS, fname)):
+        print("missing", fname); return None
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=os.path.join(PROPS, fname))
     objs = [o for o in bpy.data.objects if o not in before]
