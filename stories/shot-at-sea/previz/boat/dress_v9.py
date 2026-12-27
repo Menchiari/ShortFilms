@@ -122,17 +122,40 @@ def ph_chain(nt, asset, size_ft, tint=None, grime=0.5, bump=1.0, rough_mul=1.0, 
     geo = nt.nodes.new("ShaderNodeNewGeometry")
     mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / (size_ft * F),) * 3
     nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
+    # second copy only shifted: rotating or rescaling would turn planks diagonal or change their width
+    mp2 = nt.nodes.new("ShaderNodeMapping"); mp2.inputs["Scale"].default_value = (1 / (size_ft * F),) * 3
+    mp2.inputs["Location"].default_value = (0.37, 0.61, 0.19)
+    nt.links.new(geo.outputs["Position"], mp2.inputs["Vector"])
+    mk = nt.nodes.new("ShaderNodeTexNoise"); mk.inputs["Scale"].default_value = 0.35; mk.inputs["Detail"].default_value = 3
+    nt.links.new(geo.outputs["Position"], mk.inputs["Vector"])
+    mkr = nt.nodes.new("ShaderNodeMapRange"); mkr.inputs["From Min"].default_value = 0.45; mkr.inputs["From Max"].default_value = 0.55
+    nt.links.new(mk.outputs["Fac"], mkr.inputs["Value"])
+
+    class _T:                                     # stands in for one texture node: .outputs["Color"]
+        def __init__(self, sock): self.outputs = {"Color": sock}
+
     def img(tag, colour):
         path = os.path.join(PH, asset, "%s_%s_s.jpg" % (asset, tag))   # packed copies: colour 2k, others 1k
         if not os.path.exists(path):
             return None
-        t = nt.nodes.new("ShaderNodeTexImage"); t.image = D.images.load(path, check_existing=True)
-        if not colour:
-            t.image.colorspace_settings.name = "Non-Color"
-        t.projection = "BOX"; t.projection_blend = 0.2
-        nt.links.new(mp.outputs["Vector"], t.inputs["Vector"]); return t
+        outs = []
+        for m_ in (mp, mp2):
+            t = nt.nodes.new("ShaderNodeTexImage"); t.image = D.images.load(path, check_existing=True)
+            if not colour:
+                t.image.colorspace_settings.name = "Non-Color"
+            t.projection = "BOX"; t.projection_blend = 0.2
+            nt.links.new(m_.outputs["Vector"], t.inputs["Vector"]); outs.append(t.outputs["Color"])
+        mx_ = nt.nodes.new("ShaderNodeMix"); mx_.data_type = "RGBA"
+        nt.links.new(mkr.outputs["Result"], mx_.inputs["Factor"]); nt.links.new(outs[0], mx_.inputs["A"])
+        nt.links.new(outs[1], mx_.inputs["B"]); return _T(mx_.outputs["Result"])
     d = img("diff", True); r = img("rough", False); n = img("nor", False)
     col = d.outputs["Color"]
+    mv = nt.nodes.new("ShaderNodeTexNoise"); mv.inputs["Scale"].default_value = 0.8; mv.inputs["Detail"].default_value = 4
+    nt.links.new(geo.outputs["Position"], mv.inputs["Vector"])
+    mvr = nt.nodes.new("ShaderNodeMapRange"); mvr.inputs["To Min"].default_value = 0.8; mvr.inputs["To Max"].default_value = 1.12
+    nt.links.new(mv.outputs["Fac"], mvr.inputs["Value"])
+    mvm = nt.nodes.new("ShaderNodeMix"); mvm.data_type = "RGBA"; mvm.blend_type = "MULTIPLY"; mvm.inputs["Factor"].default_value = 1.0
+    nt.links.new(col, mvm.inputs["A"]); nt.links.new(mvr.outputs["Result"], mvm.inputs["B"]); col = mvm.outputs["Result"]
     if tint:
         mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
         mix.inputs["Factor"].default_value = 1.0; mix.inputs["B"].default_value = (*tint, 1)
@@ -181,11 +204,62 @@ M = {   # scanned CC0 sets from Poly Haven (textures/polyhaven), tinted toward t
     "teal": ph_mat("teal_metal", "green_metal_rust", 4.0, tint=(0.75, 1.0, 1.0), grime=0.5),
     "whwall": ph_mat("wheelhouse_wall", "distressed_painted_planks", 5.0, tint=(1.25, 1.25, 1.2), grime=0.6, rust=0.6),
 }
+def hull_side_plate(nt, base_bsdf_out):
+    """returns a shader: the reference hull strip, side-projected (u along the length, v from waterline to sheer),
+    on the hull's port and starboard faces; elsewhere the tiled scan"""
+    g = nt.nodes.new("ShaderNodeNewGeometry"); sx = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(g.outputs["Position"], sx.inputs[0])
+    def math(op, a, b=None, clamp=False):
+        n_ = nt.nodes.new("ShaderNodeMath"); n_.operation = op; n_.use_clamp = clamp
+        for i_, v in enumerate((a, b)):
+            if v is None: continue
+            if isinstance(v, (int, float)): n_.inputs[i_].default_value = v
+            else: nt.links.new(v, n_.inputs[i_])
+        return n_.outputs[0]
+    xft = math("ADD", math("DIVIDE", sx.outputs["X"], F), 24.0)          # feet from the bow
+    zft = math("DIVIDE", sx.outputs["Z"], F)
+    u = math("DIVIDE", math("SUBTRACT", xft, 0.0), 48.0, clamp=True)     # the strip runs from forward of the house to the transom
+    sheer = math("MAXIMUM", math("SUBTRACT", 6.6, math("MULTIPLY", xft, 0.0786)), 4.4)
+    v = math("DIVIDE", zft, sheer, clamp=True)
+    cm = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(u, cm.inputs[0]); nt.links.new(v, cm.inputs[1])
+    t = nt.nodes.new("ShaderNodeTexImage"); t.extension = "EXTEND"
+    t.image = D.images.load(os.path.join(ROOT, "textures", "decals", "hull_side_from_ref.jpg"), check_existing=True)
+    nt.links.new(cm.outputs[0], t.inputs["Vector"])
+    # transom: its own plate, u across the beam, v up to the sheer
+    sn0 = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(g.outputs["Normal"], sn0.inputs[0])
+    ut = math("DIVIDE", math("ADD", math("DIVIDE", sx.outputs["Y"], F), 7.4), 14.8, clamp=True)
+    vt = math("DIVIDE", zft, 4.4, clamp=True)
+    cmt = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(ut, cmt.inputs[0]); nt.links.new(vt, cmt.inputs[1])
+    tt = nt.nodes.new("ShaderNodeTexImage"); tt.extension = "EXTEND"
+    tt.image = D.images.load(os.path.join(ROOT, "textures", "decals", "transom_from_ref.jpg"), check_existing=True)
+    nt.links.new(cmt.outputs[0], tt.inputs["Vector"])
+    is_tr = math("MULTIPLY", math("GREATER_THAN", sn0.outputs["X"], 0.6), math("GREATER_THAN", xft, 47.0))
+    cpick = nt.nodes.new("ShaderNodeMix"); cpick.data_type = "RGBA"; nt.links.new(is_tr, cpick.inputs["Factor"])
+    nt.links.new(t.outputs["Color"], cpick.inputs["A"]); nt.links.new(tt.outputs["Color"], cpick.inputs["B"])
+    hsv = nt.nodes.new("ShaderNodeHueSaturation"); hsv.inputs["Value"].default_value = 1.0
+    nt.links.new(cpick.outputs["Result"], hsv.inputs["Color"])
+    b_ = nt.nodes.new("ShaderNodeBsdfPrincipled"); b_.inputs["Roughness"].default_value = 0.55
+    nt.links.new(hsv.outputs["Color"], b_.inputs["Base Color"])
+    nn = nt.nodes.new("ShaderNodeTexNoise"); nn.inputs["Scale"].default_value = 60; nn.inputs["Detail"].default_value = 10
+    bp_ = nt.nodes.new("ShaderNodeBump"); bp_.inputs["Strength"].default_value = 0.15
+    nt.links.new(nn.outputs["Fac"], bp_.inputs["Height"]); nt.links.new(bp_.outputs["Normal"], b_.inputs["Normal"])
+    # side faces only, above the boot-top
+    sn_ = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(g.outputs["Normal"], sn_.inputs[0])
+    side = math("GREATER_THAN", math("ABSOLUTE", sn_.outputs["Y"]), 0.3)
+    above = math("GREATER_THAN", zft, 0.45)
+    fac = math("MAXIMUM", math("MULTIPLY", math("MULTIPLY", side, above), math("LESS_THAN", xft, 47.9)), is_tr)
+    fac = math("MULTIPLY", fac, math("LESS_THAN", zft, math("ADD", sheer, 0.05)))     # hull only, not the deckhouse
+    mx_ = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(fac, mx_.inputs[0])
+    nt.links.new(base_bsdf_out, mx_.inputs[1]); nt.links.new(b_.outputs[0], mx_.inputs[2])
+    return mx_.outputs[0]
+
+
 def hull_with_inside():
     m = D.materials.new("v9_hull_and_cabin"); m.use_nodes = True; nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
     outside = ph_chain(nt, "painted_plaster_wall", 8.0, tint=(1.3, 1.27, 1.15), grime=0.35, bump=0.4, rough_mul=0.7,
                        rust=2.4, wl=True)
+    outside = hull_side_plate(nt, outside)
     inside = ph_chain(nt, "distressed_painted_planks", 5.0, tint=(1.05, 1.0, 0.78), grime=0.7, rust=0.9)
     geo = nt.nodes.new("ShaderNodeNewGeometry")
     sub = nt.nodes.new("ShaderNodeVectorMath"); sub.operation = "SUBTRACT"
@@ -218,9 +292,9 @@ gn = glass.node_tree; gn.nodes.remove(gn.nodes["Principled BSDF"])
 tr = gn.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs["Color"].default_value = (0.8, 0.85, 0.83, 1)
 gl_ = gn.nodes.new("ShaderNodeBsdfGlossy"); gl_.inputs["Roughness"].default_value = 0.08
 fr_ = gn.nodes.new("ShaderNodeLayerWeight"); fr_.inputs["Blend"].default_value = 0.35       # more mirror at grazing angles
-sn = gn.nodes.new("ShaderNodeTexNoise"); sn.inputs["Scale"].default_value = 6; sn.inputs["Detail"].default_value = 8
+sn = gn.nodes.new("ShaderNodeTexNoise"); sn.inputs["Scale"].default_value = 45; sn.inputs["Detail"].default_value = 8
 salt = gn.nodes.new("ShaderNodeMapRange"); salt.inputs["From Min"].default_value = 0.45; salt.inputs["From Max"].default_value = 0.75
-salt.inputs["To Max"].default_value = 0.18
+salt.inputs["To Max"].default_value = 0.04
 gn.links.new(sn.outputs["Fac"], salt.inputs["Value"])
 haze = gn.nodes.new("ShaderNodeBsdfDiffuse"); haze.inputs["Color"].default_value = (0.7, 0.7, 0.66, 1)
 m1 = gn.nodes.new("ShaderNodeMixShader"); gn.links.new(fr_.outputs["Fresnel"], m1.inputs[0])
@@ -299,6 +373,22 @@ def gcyl(name, p0, p1, r_ft, mat, verts=16):
     o = bpy.context.object; o.name = name; o.location = (a + b) / 2
     o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); o.data.materials.append(mat); return o
 
+
+# exterior porthole surrounds: cast bronze ring standing proud of the wall, a flat outer flange and its bolts
+def ring_torus(name, x, y, z, R_ft, r_ft, flat=1.0):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R_ft * F, minor_radius=r_ft * F, major_segments=48, minor_segments=12)
+    o = bpy.context.object; o.name = name; o.location = P(x, y, z); o.rotation_euler = (math.radians(90), 0, 0)
+    o.scale = (1, 1, flat); bpy.ops.object.shade_smooth(); o.data.materials.append(ring); return o
+
+
+for (x, z, r, yw) in ((21.9, 7.3, 0.55, 6.12), (26.6, 7.3, 0.55, 6.12), (9.4, 4.8, 0.5, 6.47)):
+    for sd in (1, -1):
+        ring_torus("v9_port_lip", x, sd * (yw + 0.05), z, r + 0.07, 0.085)
+        ring_torus("v9_port_flange", x, sd * (yw + 0.015), z, r + 0.24, 0.12, flat=0.3)
+        for k in range(8):
+            a_ = k * math.pi / 4 + math.pi / 8
+            gcyl("v9_port_bolt", (x + (r + 0.27) * math.cos(a_), sd * yw, z + (r + 0.27) * math.sin(a_)),
+                 (x + (r + 0.27) * math.cos(a_), sd * (yw + 0.07), z + (r + 0.27) * math.sin(a_)), 0.035, ring, 8)
 
 paint_dark = ph_mat("trim_paint", "distressed_painted_planks", 3.0, tint=(0.62, 0.58, 0.42), grime=0.8, rust=0.5)
 for rg in [o for o in D.objects if o.name.startswith("i_portring")]:
@@ -443,7 +533,20 @@ dn_.links.new(nr.outputs["Result"], a2_.inputs[1])
 dn_.links.new(a2_.outputs[0], db_.inputs["Alpha"])
 
 
-def rust_decal(x, z, side, w=0.35, h=2.2, objs=("hull", "house")):
+DECALS = []
+for f_ in ("rust_run_0", "rust_run_1", "rust_run_2", "rust_run_3", "grime_run_0", "grime_run_1"):
+    dm_ = D.materials.new("v9_decal_" + f_); dm_.use_nodes = True; dn2 = dm_.node_tree
+    db2 = dn2.nodes["Principled BSDF"]; db2.inputs["Roughness"].default_value = 0.8
+    ti = dn2.nodes.new("ShaderNodeTexImage"); ti.extension = "CLIP"
+    ti.image = D.images.load(os.path.join(ROOT, "textures", "decals", f_ + ".png"), check_existing=True)
+    dn2.links.new(ti.outputs["Color"], db2.inputs["Base Color"])
+    am_ = dn2.nodes.new("ShaderNodeMath"); am_.operation = "MULTIPLY"; am_.inputs[1].default_value = 0.5 if "grime" in f_ else 1.0
+    dn2.links.new(ti.outputs["Alpha"], am_.inputs[0]); dn2.links.new(am_.outputs[0], db2.inputs["Alpha"])
+    dm_.blend_method = "HASHED" if hasattr(dm_, "blend_method") else None
+    DECALS.append(dm_)
+
+
+def rust_decal(x, z, side, w=0.35, h=2.2, objs=("hull", "house"), kind=None):
     """a rust run below a fitting: a small plane on the actual surface found by ray cast from outside"""
     best = None
     for n in objs:
@@ -464,21 +567,30 @@ def rust_decal(x, z, side, w=0.35, h=2.2, objs=("hull", "house")):
     bpy.ops.mesh.primitive_plane_add(size=1); pl = bpy.context.object; pl.name = "v9_rust_run"
     pl.scale = (w * F, h * F, 1); pl.rotation_euler = nor.to_track_quat("Z", "Y").to_euler()
     pl.location = loc + nor * 0.004 - Vector((0, 0, h * F / 2))
-    pl.data.materials.append(decal_m)
+    pl.data.materials.append(kind if kind is not None else DECALS[_rr.randrange(4)])
 
 
 import random as _r
 _rr = _r.Random(7)
 for side in (1, -1):
+    for k_ in range(5):                                  # dirt washed off the roof edge
+        rust_decal(13.2 + k_ * 3.1 + _rr.uniform(-1.2, 1.2), 8.85, side, _rr.uniform(0.9, 1.6), _rr.uniform(2.5, 5.5),
+                   objs=("house",), kind=DECALS[4 + _rr.randrange(2)])
+    for x in (14.0, 15.6, 17.0, 21.9, 26.6):           # grime washing down from window and port sills
+        rust_decal(x + _rr.uniform(-0.3, 0.3), 5.3 if x < 18 else 6.4, side, _rr.uniform(0.6, 1.1), _rr.uniform(1.8, 3.0),
+                   objs=("house",), kind=DECALS[4 + _rr.randrange(2)])
+    for x in (6.5, 11.0, 18.5, 23.5, 27.0, 33.0, 36.5, 40.5, 44.0):   # rust bleeding from the sheer fastenings to the water
+        rust_decal(x + _rr.uniform(-0.5, 0.5), 5.9 if x < 28 else 4.25, side, _rr.uniform(0.5, 1.3), _rr.uniform(3.0, 5.0),
+                   objs=("hull",))
     for x in (30.5, 34.5, 38.5, 42.5, 46.0):          # scuppers at deck level
         gcyl("v9_scupper", (x, side * 8.3, 1.75), (x, side * 7.4, 1.75), 0.12, alu, 12)
-        rust_decal(x, 1.7, side, 0.3, _rr.uniform(1.0, 1.6))
+        rust_decal(x, 1.7, side, 0.8, _rr.uniform(1.2, 1.7))
     for x in (31.0, 38.5, 46.8, 24.0, 16.0, 9.0, 4.0):  # cleats, chainplates and fastenings along the sheer
-        rust_decal(x + _rr.uniform(-0.4, 0.4), 4.2 if x > 28 else 5.9, side, _rr.uniform(0.2, 0.45), _rr.uniform(1.5, 3.2))
+        rust_decal(x + _rr.uniform(-0.4, 0.4), 4.2 if x > 28 else 5.9, side, _rr.uniform(0.6, 1.0), _rr.uniform(2.0, 4.0))
     for x in (21.9, 26.6, 9.4):                         # under the portholes
-        rust_decal(x + 0.2, 6.5 if x > 12 else 4.25, side, 0.3, _rr.uniform(1.0, 2.0))
+        rust_decal(x + 0.2, 6.5 if x > 12 else 4.25, side, 0.8, _rr.uniform(1.5, 3.5))
     for x in (12.0, 19.0, 35.5, 43.0):                  # random weeping fastenings
-        rust_decal(x, _rr.uniform(2.0, 3.6), side, 0.18, _rr.uniform(0.8, 1.6))
+        rust_decal(x, _rr.uniform(2.0, 3.6), side, 0.5, _rr.uniform(1.0, 2.0))
 
 o = D.objects.get("i_dcab")
 if o:
@@ -610,7 +722,7 @@ place("prop_searchlight.glb", box_ft((16.0, 1.6, 15.9), (17.0, 2.6, 16.9)), FWD)
 PHM = os.path.join(PROPS, "polyhaven")
 
 
-def life(asset, x, y, z=None, yaw=0.0, tilt=(0.0, 0.0), scale=1.0, tag=""):
+def life(asset, x, y, z=None, yaw=0.0, tilt=(0.0, 0.0), scale=1.0, tag="", drop_from=8.4):
     """place a scanned object at (x, y) feet; with z None it is dropped onto whatever is below (floor, table, counter).
     Poly Haven models face -Y: yaw 0 faces port side into the room from the starboard wall, 90 faces aft-to-fwd."""
     path = os.path.join(PHM, asset, asset + ".gltf")
@@ -633,7 +745,7 @@ def life(asset, x, y, z=None, yaw=0.0, tilt=(0.0, 0.0), scale=1.0, tag=""):
         for o in meshes:
             o.hide_set(True)
         dg = bpy.context.evaluated_depsgraph_get()
-        hit, loc, *_ = S.ray_cast(dg, Vector((tgt.x, tgt.y, P(0, 0, 8.4).z)), Vector((0, 0, -1)))
+        hit, loc, *_ = S.ray_cast(dg, Vector((tgt.x, tgt.y, P(0, 0, drop_from).z)), Vector((0, 0, -1)))
         for o in meshes:
             o.hide_set(False)
         tgt.z = loc.z if hit else P(0, 0, 2.3).z
@@ -696,6 +808,12 @@ for args, kw in [
     (("trashbag", 46.5, -2.6), dict(yaw=10, tag="_deck")), (("life_jacket", 32.4, 5.6), dict(yaw=170, tag="_deck")),
 ]:
     life(*args, **kw)
+
+for args, kw in [(("plastic_crate_01", 22.5, 4.2), dict(yaw=12, tag="_fb")), (("metal_jerrycan", 23.4, -4.6), dict(yaw=5, tag="_fb")),
+                 (("plastic_container", 26.3, 3.0), dict(yaw=-80, tag="_fb")), (("trashbag", 21.5, -2.8), dict(tag="_fb")),
+                 (("plastic_bottle_gallon", 22.6, 5.0), dict(tag="_fb")), (("can_rusted", 18.6, -2.0), dict(tag="_fb")),
+                 (("cardboard_box_01", 26.4, -4.2), dict(yaw=20, tag="_fb"))]:
+    life(*args, drop_from=14.0, **kw)
 
 coil("v9_rope_coil_deck", 42.2, -2.6, 1.38, seed=1)
 coil("v9_rope_coil_deck2", 36.8, 3.0, 1.38, r0=0.35, r1=0.8, turns=6, r_ft=0.04, seed=5)
