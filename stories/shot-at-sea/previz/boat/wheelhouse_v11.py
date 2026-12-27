@@ -200,7 +200,7 @@ for k in range(16): ball("dash_bolt", (14.75, rnd.choice((-4.4, -2.0, 1.6, 4.2))
 
 # wheel, column, chair in the middle
 lo, hi = bounds(bv(G["steering"])); move(G["steering"], 15.12, 0, lo.z / F + .12, 1.12)
-cyl("column", (14.35, 0, DZ), (14.35, 0, DZ + .72), .30, CREAM, 36, .03); cyl("gauge", (14.28, 0, DZ + .95), (14.62, 0, DZ + 1.05), .30, BLACK, 40, .03); cyl("gauge_ring", (14.60, 0, DZ + 1.045), (14.66, 0, DZ + 1.062), .31, GREY, 40, .02); cyl("gauge_face", (14.655, 0, DZ + 1.06), (14.668, 0, DZ + 1.064), .26, mat("dial_face", (.13, .125, .10), .6, wear=.4), 40, 0)
+cyl("column", (14.35, 0, DZ), (14.35, 0, DZ + .72), .30, GREY, 36, .03); cyl("gauge", (14.28, 0, DZ + .95), (14.62, 0, DZ + 1.05), .30, BLACK, 40, .03); cyl("gauge_ring", (14.60, 0, DZ + 1.045), (14.66, 0, DZ + 1.062), .31, GREY, 40, .02); cyl("gauge_face", (14.655, 0, DZ + 1.06), (14.668, 0, DZ + 1.064), .26, mat("dial_face", (.07, .066, .052), .65, wear=.4), 40, 0)
 for k in range(24): a = math.radians(-130 + k * 260 / 23); box("tick", (14.672 - .008 * math.cos(a), .21 * math.sin(a), DZ + 1.066 + .21 * math.cos(a)), (.004, .012, .035 if k % 3 else .06), BLACK, roll=-math.degrees(a), b=.001)
 box("needle", (14.676, .05, DZ + 1.12), (.004, .014, .2), RED, roll=-28, b=.001); lo, hi = bounds(bv(G["helm_chair"])); ch = move(G["helm_chair"], 15.95, 0, lo.z / F + .85, 1.32); cyl("chair_post", (15.95, 0, 2.35), (15.95, 0, 3.6), .16, GREY); cyl("chair_foot", (15.95, 0, 2.35), (15.95, 0, 2.42), .55, GREY)
 def grime(root, tint, rough):                             # own copy of the material: darker, handled, no shine
@@ -275,7 +275,7 @@ coilcord("vhf_cord", [(13.95, .52, 8.18), (14.0, .62, 7.4), (14.05, .50, 6.7), (
 
 # ---------------- 5. charts and paper ----------------
 CH = {k: plate(k, k, sheet=True, rough=.75) for k in ("chart_a", "chart_b", "chart_c", "tide_strip", "poster", *("page_%d" % i for i in range(6)))}
-sheet("chart_main", (13.95, -3.75, DZ + .01), 2.75, 1.85, CH["chart_a"], yaw=8 + 180 * 0, curl=.05, seed=1); sheet("chart_under", (14.0, -4.55, DZ), 1.9, 1.4, CH["chart_c"], yaw=-16, curl=.09, seed=2); sheet("chart_wheel", (14.25, -.95, DZ + .012), 1.5, 1.05, CH["chart_b"], yaw=-10, curl=.03, seed=3); sheet("chart_stbd", (14.2, 3.6, DZ + .01), 1.8, 1.1, CH["chart_c"], yaw=12, curl=.06, seed=4)
+sheet("chart_main", (13.95, -3.75, DZ + .01), 2.75, 1.85, CH["chart_a"], yaw=188, curl=.05, seed=1); sheet("chart_under", (14.0, -4.55, DZ), 1.9, 1.4, CH["chart_c"], yaw=164, curl=.09, seed=2); sheet("chart_wheel", (14.25, -.95, DZ + .012), 1.5, 1.05, CH["chart_b"], yaw=170, curl=.03, seed=3); sheet("chart_stbd", (14.2, 3.6, DZ + .01), 1.8, 1.1, CH["chart_c"], yaw=192, curl=.06, seed=4)
 for k, (y, z, w, h, m, yw) in enumerate(((-1.81, 7.72, .84, 1.08, "poster", 1.5), (1.82, 7.55, .74, 2.05, "tide_strip", -.8), (.75, 6.48, 1.9, .78, "chart_b", 1.5), (2.1, 6.55, .5, .62, "page_0", -4), (-2.65, 6.55, .42, .52, "page_2", 3), (-4.95, 7.35, .55, .8, "page_4", -3), (5.3, 7.5, .5, .95, "page_1", 2), (5.32, 6.9, .42, .55, "page_5", 6))): sheet("pinned_%d" % k, (U(y), vz(z)), w, h, CH[m], yaw=yw, curl=.055, seed=20 + k, base=FM)
 sheet("pinned_s0", (sx(13.15), 4.55), .62, 1.15, CH["page_1"], yaw=2, curl=.12, seed=40, base=PS); sheet("pinned_s1", (sx(13.0), 5.6), .5, .66, CH["page_3"], yaw=-5, curl=.08, seed=41, base=PS); sheet("pinned_s2", (sx(15.2), 2.6), 2.1, 1.4, CH["chart_a"], yaw=1.5, curl=.10, seed=42, base=PS); sheet("pinned_p", (px(16.9), 4.9), .75, 1.05, CH["page_0"], yaw=-3, curl=.08, seed=43, base=PP)
 for k, (y, z, w, h, m) in enumerate(((1.05, 6.93, .32, .10, BLUET), (1.45, 6.94, .22, .11, WHITE), (.62, 6.95, .2, .09, YEL), (0, 8.60, .75, .13, TANT), (-3.0, 6.62, .42, .13, WHITE), (-3.0, 6.42, .26, .1, BLACK), (3.5, 6.8, .3, .16, RED))): o = panel("label_%d" % k, FM @ Matrix.Translation(((U(y) - w / 2) * F, (vz(z) - h / 2) * F, .045 * F)), (w, h), [], m, .006, .015, .002)
@@ -292,7 +292,17 @@ for k in range(5): z = 8.45 + rnd.uniform(-.03, .06); cyl("chart_roll", (13.55 +
 for y in (3.9, 5.0): box("roll_rack", (13.9, y, 8.36), (.9, .05, .03), WOOD)
 
 # ---------------- 6. twenty years of things ----------------
-cyl("tin_red", (13.2, -5.15, DZ), (13.2, -5.15, DZ + .52), .20, RED); cyl("tin_red_band", (13.2, -5.15, DZ + .16), (13.2, -5.15, DZ + .36), .203, WHITE); cyl("tin_yellow", (13.75, -5.05, DZ), (13.75, -5.05, DZ + .58), .19, YEL); cyl("tin_yellow_cap", (13.75, -5.05, DZ + .58), (13.75, -5.05, DZ + .68), .08, BLACK); cyl("tin_brown", (13.55, -5.45, DZ), (13.55, -5.45, DZ + .62), .17, mat("brown_tin", (.30, .10, .04), .45, wear=.5))
+def scan(asset, x, y, z, yaw=0, k=1.0, tilt=0):
+    """scanned CC0 model from Poly Haven at real size"""
+    old = set(D.objects); oi = set(D.images); bpy.ops.import_scene.gltf(filepath=os.path.join(PROPS, "polyhaven", asset, asset + ".gltf")); new = [o for o in D.objects if o not in old]; rt = link(D.objects.new("wh_scan_" + asset, None))
+    for im in set(D.images) - oi: im["wh_scan"] = 1        # shrunk before packing
+    for o in new:
+        for c in list(o.users_collection): c.objects.unlink(o)
+        C.objects.link(o)
+        if o.parent is None: o.parent = rt
+    rt.rotation_euler = (math.radians(tilt), 0, math.radians(yaw)); rt.scale = (k,) * 3; b = bounds(bv(rt)); print("SCAN", asset, [round((b[1][i] - b[0][i]) / F, 2) for i in range(3)]); return move(rt, x, y, z)
+scan("oil_tin", 13.2, -5.0, DZ + .01, 70); scan("spray_paint_bottles", 13.15, -2.65, DZ + .01, 85, .8); scan("lubricant_spray", 13.2, .95, DZ + .01, 60); scan("russian_food_cans_01", 13.9, -5.25, DZ + .01, 20, .8); scan("bleach_bottle", 13.1, 4.3, DZ + .01, 95, .75)
+scan("clipboard", 14.2, 4.35, DZ + .03, 100); scan("pliers", 14.5, -1.0, DZ + .02, 35, 1, 90); scan("adjustable_wrench", 14.45, 2.35, DZ + .02, 15); scan("portable_cassette_player", 16.8, 5.1, 5.33, 100, .8); scan("vintage_lighter", 14.5, .55, DZ + .02, 30)
 if "binoculars" in G: move(G["binoculars"], 14.32, 2.95, DZ + .01, 1.15, yaw=-60)
 for k, (x, y, yw) in dict(thermos=(12.85, 1.9, 0), cigarette=(14.45, .95, 30), can_rusted=(12.95, -2.2, 0), measuring=(14.4, 4.4, 20), flashlight=(13.9, 4.05, 0), screwdriver=(14.45, -2.4, 40)).items():
     if k in G: move(G[k], x, y, DZ + .01, yaw=yw)
@@ -308,7 +318,7 @@ for k in range(26):                                       # small change of a wo
     x, y = rnd.uniform(13.2, 14.6), rnd.choice((rnd.uniform(-2.6, -.4), rnd.uniform(.4, 5.3))); a = rnd.uniform(0, 6.3); l_ = rnd.uniform(.05, .14); cyl("bit", (x, y, DZ + .045), (x + l_ * math.cos(a), y + l_ * math.sin(a), DZ + .045), rnd.uniform(.016, .034), rnd.choice((BRASS, GREY, BLACK, CHROME, RED)), 12, 0)
 for x, y, r0, m in ((13.55, .72, .16, BLACK), (13.55, .74, .15, BLUET), (14.5, -1.75, .14, WHITE)):       # tape rolls
     bpy.ops.mesh.primitive_torus_add(major_radius=r0 * F, minor_radius=.05 * F, major_segments=36, minor_segments=8); o = bpy.context.object; o.name = "wh_tape_roll"; o.location = P(x, y, DZ + .06 + (.1 if m is BLUET else 0)); o.scale = (1, 1, 1.3); o.data.materials.append(m); bpy.ops.object.shade_smooth()
-for x, y, h, m in ((12.9, .95, .72, mat("bottle_amber", (.30, .11, .02), .1, trans=.75)), (12.85, 1.3, .55, WHITE), (12.9, 4.35, .8, mat("bottle_blue", (.03, .10, .30), .3, wear=.2)), (12.85, -4.35, .66, WHITE)): cyl("bottle", (x, y, DZ), (x, y, DZ + h * .72), .13, m, 28, .03); cyl("bottle_neck", (x, y, DZ + h * .72), (x, y, DZ + h), .06, m, 20, .01); cyl("bottle_cap", (x, y, DZ + h), (x, y, DZ + h + .06), .065, RED if h > .6 else BLACK, 20, .01)
+SCANNED = True
 for k, (x, y, w, h, m, yw) in enumerate(((14.3, -2.2, .7, .95, "page_2", 30), (14.45, .55, .62, .8, "page_0", -18), (14.35, 2.35, .7, .9, "page_4", 12), (14.35, 4.6, .8, 1.0, "page_3", -28), (14.5, -5.1, .7, .9, "page_5", 14), (13.3, -2.3, .8, 1.0, "page_1", -8))): sheet("dash_paper_%d" % k, (x, y, DZ + .018 + .003 * k), w, h, CH[m], yaw=yw, curl=.07, seed=100 + k)
 wire("fish_line", [(14.2 + .22 * math.sin(k * 1.3) * (1 - k / 60), 1.95 + .26 * math.cos(k * 1.27), DZ + .05 + .012 * (k % 5)) for k in range(44)], .006, WIRES[4]); wire("cord_coil", [(14.25 + .2 * math.cos(k * .7), -2.75 + .24 * math.sin(k * .7), DZ + .05 + .008 * k / 3) for k in range(34)], .022, D.materials["v9_rope"])
 box("carton", (13.1, 5.1, DZ + .16), (.8, .9, .3), LOG[3], yaw=8); mug2 = cyl("mug2", (14.2, 1.95 - 1.2 + .02, DZ), (14.2, .77, DZ + .38), .16, CREAM, 36, .02, .17)
@@ -325,7 +335,7 @@ P = lambda x, y, z: P0(x, y, z + .55)
 box("side_top", (16.1, 4.95, 4.72), (2.1, 1.55, .09), WORN, b=.03); box("side_body", (16.1, 5.05, 3.5), (1.95, 1.35, 2.5), D.materials["wh_dash_front"], b=.03); box("side_door", (16.1, 4.36, 3.5), (1.6, .04, 1.9), WOOD); cyl("mug", (15.65, 4.6, 4.77), (15.65, 4.6, 5.17), .17, MUGM, 40, .02, .18); cyl("coffee", (15.65, 4.6, 5.165), (15.65, 4.6, 5.178), .15, mat("coffee", (.03, .015, .008), .05), 32, 0)
 bpy.ops.mesh.primitive_torus_add(major_radius=.12 * F, minor_radius=.027 * F, major_segments=32, minor_segments=10); o = bpy.context.object; o.name = "wh_mug_handle"; o.location = P(15.72, 4.40, 4.97); o.rotation_euler = (math.radians(90), 0, math.radians(70)); o.data.materials.append(MUGM); bpy.ops.object.shade_smooth()
 cyl("jar", (15.9, 5.35, 4.77), (15.9, 5.35, 5.27), .17, GLASS, 36, .03); cyl("jar_lid", (15.9, 5.35, 5.27), (15.9, 5.35, 5.35), .175, GREY); [cyl("jar_bolt", (15.9 + rnd.uniform(-.08, .08), 5.35 + rnd.uniform(-.08, .08), 4.80 + .05 * k), (15.9 + rnd.uniform(-.1, .1), 5.35 + rnd.uniform(-.1, .1), 4.86 + .05 * k), .022, BRASS if k % 2 else GREY, 8, 0) for k in range(8)]
-sheet("side_paper", (16.45, 4.75, 4.78), .9, .7, CH["page_5"], yaw=30, seed=81); sheet("side_paper2", (16.75, 5.2, 4.79), .95, .7, CH["page_3"], yaw=-14, seed=82); box("matchbox", (16.25, 5.35, 4.86), (.4, .6, .16), mat("blue_card", (.08, .18, .40), .7, wear=.35), yaw=14); radio(16.85, 5.1, 4.98, .6, .3, .5, 25, BLACK, 2)
+sheet("side_paper", (16.45, 4.75, 4.78), .9, .7, CH["page_5"], yaw=30, seed=81); sheet("side_paper2", (16.75, 5.2, 4.79), .95, .7, CH["page_3"], yaw=-14, seed=82); box("matchbox", (16.25, 5.35, 4.86), (.4, .6, .16), mat("blue_card", (.08, .18, .40), .7, wear=.35), yaw=14)
 P = _P
 # mooring line hung on a hook by the port window, and his spare cap line
 wire("hook_rope", [(14.9, -5.68, 8.3)] + [(14.9 + .16 * math.sin(k * 1.9), -5.62 + .03 * (k % 3), 8.2 - 1.5 * abs(math.sin(k * .8))) for k in range(1, 18)] + [(14.8, -5.6, 5.95)], .032, D.materials["v9_rope"])
@@ -343,7 +353,7 @@ coilcord("crt_cord", [(13.9, 2.15, DZ + 1.0), (14.35, 2.05, DZ + .9), (14.4, 2.2
 P = P0
 def area(n, c, aim, s, w, rgb, spread=180):
     l = D.lights.new(n, "AREA"); l.energy = w; l.size = s * F; l.color = rgb; l.spread = math.radians(spread); o = D.objects.new(n, l); D.collections["LIGHTS"].objects.link(o); o.location = P(*c); o.rotation_euler = (P(*aim) - P(*c)).to_track_quat("-Z", "Y").to_euler(); o.visible_camera = False; return o
-area("whl_salon_bounce", (17.3, 1.2, 7.9), (13.6, -.5, 6.0), 2.4, 9, (1, .95, .86)); area("whl_sun_stbd", (15.4, 5.55, 7.55), (14.1, -2.6, 6.0), 1.25, 34, (1, .85, .62), 26); area("whl_sun_wall", (15.0, 5.5, 7.6), (13.4, -3.4, 7.0), .5, 7, (1, .84, .60), 16)
+area("whl_salon_bounce", (17.3, 1.2, 7.9), (13.6, -.5, 6.0), 2.4, 9, (1, .95, .86)); area("whl_sun_stbd", (15.4, 5.55, 7.55), (14.1, -2.6, 6.0), 1.25, 24, (1, .86, .65), 26); area("whl_sun_wall", (15.0, 5.5, 7.6), (13.4, -3.4, 7.0), .5, 7, (1, .84, .60), 16)
 area("whl_window_sky", (13.95, 0, 7.75), (15.8, 0, 4.6), 2.6, 15, (.74, .87, 1.0)); area("whl_chair", (17.45, -1.6, 7.6), (16.6, 0, 5.0), .5, 2.5, (1, .9, .75), 90)
 l = D.lights.new("whl_bulb", "POINT"); l.energy = 1.0; l.color = (1, .62, .28); l.shadow_soft_size = .03; o = D.objects.new("whl_bulb", l); D.collections["LIGHTS"].objects.link(o); o.location = P(14.6, -4.05, 7.5)
 def cam(name, loc, look, lens, expo, res, clip, fs=2.8, focus=None, shift=0.):
@@ -357,6 +367,11 @@ else:
     tmp = os.path.join(ROOT, "_local", "v11_slim"); os.makedirs(tmp, exist_ok=True)       # tiled background maps a little smaller: the file must stay under 95 MB
     for im in list(D.images):
         if im.packed_file and "_s" in os.path.splitext(im.name)[0][-4:] and im.size[0] >= 1024:
-            n = 900 if im.size[0] > 1100 else 720; im.scale(n, n); im.filepath_raw = os.path.join(tmp, bpy.path.clean_name(os.path.splitext(im.name)[0]) + ".jpg"); im.file_format = "JPEG"; im.save(); im.unpack(method="REMOVE"); im.filepath = im.filepath_raw; im.reload()
+            n = 800 if im.size[0] > 1100 else 600; im.scale(n, n); im.filepath_raw = os.path.join(tmp, bpy.path.clean_name(os.path.splitext(im.name)[0]) + ".jpg"); im.file_format = "JPEG"; im.save(); im.unpack(method="REMOVE"); im.filepath = im.filepath_raw; im.reload()
+    for im in list(D.images):
+        if im.get("wh_scan") and im.size[0] > 320:
+            im.scale(320, 320); im.filepath_raw = os.path.join(tmp, "scan_" + bpy.path.clean_name(os.path.splitext(im.name)[0]) + ".jpg"); im.file_format = "JPEG"; im.save()
+            if im.packed_file: im.unpack(method="REMOVE")
+            im.filepath = im.filepath_raw; im.reload()
     bpy.ops.outliner.orphans_purge(do_recursive=True); bpy.ops.file.pack_all(); f_ = os.path.join(OUT, "miss_alma_boat_v11.blend"); bpy.ops.wm.save_as_mainfile(filepath=f_, compress=True); print("BLEND_MB %.1f" % (os.path.getsize(f_) / 1e6))
 print("DONE v11")

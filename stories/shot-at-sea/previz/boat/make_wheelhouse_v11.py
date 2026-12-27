@@ -136,7 +136,7 @@ def wall(n, wft, hft, drips, base=(.80, .77, .66), ppf=190):
         ru = np.maximum(ru, np.exp(-((X - cx) ** 2 + (Y - cy) ** 2) / 60) * s)
     ru = np.clip(ru * (.55 + .8 * noise(w, h, (18, 40), 4)), 0, .92)[..., None]; a = a * (1 - ru) + np.array([.40, .17, .05]) * ru
     g = np.clip((noise(w, h, (420, 300)) - .66) * 1.6, 0, .3)[..., None]; a = a * (1 - g) + np.array([.22, .19, .14]) * g          # hand grease
-    save(a, n); save(ht, n + "_h", 85); save(np.clip(.42 + .35 * c1 + .3 * ru[..., 0] + .22 * noise(w, h, (60, 60)), 0, 1), n + "_r", 82)
+    save(a, n); save(ht[::2, ::2], n + "_h", 82); save(np.clip(.42 + .35 * c1 + .3 * ru[..., 0] + .22 * noise(w, h, (60, 60)), 0, 1)[::2, ::2], n + "_r", 80)
 
 
 if __name__ == "__main__":
