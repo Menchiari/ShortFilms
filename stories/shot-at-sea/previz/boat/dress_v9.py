@@ -680,7 +680,26 @@ life("life_jacket", 17.75, -4.9, z=6.3, yaw=90)
 life("binoculars", 13.9, 2.0, yaw=20)
 life("seadogs_compass", 13.9, 3.0, yaw=0)
 
+for args, kw in [
+    (("Barrel_02", 30.0, 5.7), dict(yaw=15)), (("plastic_crate_02", 33.6, -5.9), dict(yaw=3)),
+    (("plastic_crate_03", 33.7, -5.85), dict(yaw=-8, tag="_top")), (("plastic_jerrycan", 34.9, -6.1), dict(yaw=95)),
+    (("metal_jerrycan_green", 35.7, -6.15), dict(yaw=80)), (("plastic_monobloc_chair_01", 40.6, 1.2), dict(yaw=200)),
+    (("plastic_container", 44.6, 5.6), dict(yaw=88)), (("bleach_bottle", 33.9, 5.9), dict(yaw=40)),
+    (("multi_cleaner_5_litre", 34.5, 6.05), dict(yaw=-20)), (("wooden_crate_02", 46.4, -5.2), dict(yaw=7)),
+    (("wooden_bucket_01", 37.2, -6.0), dict()), (("fish_knife", 45.6, 0.6), dict(yaw=70)),
+    (("metal_trash_can", 47.0, 5.7), dict()), (("wicker_basket_01", 43.6, -6.0), dict(yaw=30)),
+    (("spray_paint_bottles", 34.3, 5.4), dict(yaw=12)), (("plastic_thermos", 30.3, 2.6), dict(yaw=50)),
+    (("portable_cassette_player", 30.0, 4.5), dict(yaw=-15)), (("metal_stool_03", 38.8, -4.3), dict(yaw=33)),
+    (("rubber_boots", 45.0, 3.9), dict(yaw=140, tag="_deck")), (("cardboard_box_01", 36.2, 5.9), dict(yaw=-6, tag="_deck")),
+    (("plastic_bottle_gallon", 42.1, -6.1), dict(yaw=60, tag="_deck")), (("can_rusted", 39.7, 5.5), dict(tag="_deck")),
+    (("can_rusted", 39.9, 5.8), dict(tilt=(90, 0), yaw=30, tag="_deck2")), (("garden_gloves_01", 31.3, 2.7), dict(tag="_deck")),
+    (("trashbag", 46.5, -2.6), dict(yaw=10, tag="_deck")), (("life_jacket", 32.4, 5.6), dict(yaw=170, tag="_deck")),
+]:
+    life(*args, **kw)
+
 coil("v9_rope_coil_deck", 42.2, -2.6, 1.38, seed=1)
+coil("v9_rope_coil_deck2", 36.8, 3.0, 1.38, r0=0.35, r1=0.8, turns=6, r_ft=0.04, seed=5)
+coil("v9_rope_coil_deck3", 31.6, -2.0, 1.38, r0=0.25, r1=0.55, turns=4, r_ft=0.03, seed=9)
 coil("v9_rope_coil_bow", 4.5, 0.8, 6.95, r0=0.3, r1=0.7, turns=5, r_ft=0.035, seed=2)
 rope("v9_rope_ladder", [(31.2, -4.9, 9.0), (31.3, -4.7, 6.5), (31.5, -4.4, 3.5), (31.9, -4.0, 1.5), (32.6, -3.6, 1.38),
                         (33.4, -3.9, 1.38)], 0.03)
@@ -735,15 +754,15 @@ for o in D.objects:
 bpy.ops.mesh.primitive_plane_add(size=1)
 sea = bpy.context.object; sea.name = "v8_sea"; sea.location = (0, 0, 0)
 oc = sea.modifiers.new("ocean", "OCEAN"); oc.geometry_mode = "GENERATE"; oc.size = 1.0
-oc.spatial_size = 60; oc.resolution = 14; oc.repeat_x = 6; oc.repeat_y = 6
+oc.spatial_size = 60; oc.resolution = 14; oc.repeat_x = 10; oc.repeat_y = 10
 oc.wave_scale = 0.7; oc.wind_velocity = 13; oc.choppiness = 2.0; oc.random_seed = 3; oc.wave_scale_min = 0.01
-oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.0; oc.resolution = 18; oc.spatial_size = 40
-sea.location = (-180, -180, 0)               # 6 x 60 m tiles centred on the boat
+oc.use_foam = False; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.0; oc.resolution = 18; oc.spatial_size = 40
+sea.location = (-200, -200, 0)               # 10 x 40 m tiles centred on the boat (location = -repeat * size / 2)
 wm = D.materials.new("v8_water"); wm.use_nodes = True
 wb = wm.node_tree.nodes["Principled BSDF"]
 wb.inputs["Base Color"].default_value = (0.004, 0.035, 0.032, 1); wb.inputs["Roughness"].default_value = 0.03
 fa = wm.node_tree.nodes.new("ShaderNodeAttribute"); fa.attribute_name = "foam"
-fr = wm.node_tree.nodes.new("ShaderNodeMapRange"); fr.inputs["From Min"].default_value = 0.8; fr.inputs["From Max"].default_value = 1.0
+fr = wm.node_tree.nodes.new("ShaderNodeMapRange"); fr.inputs["From Min"].default_value = 0.97; fr.inputs["From Max"].default_value = 1.0
 wm.node_tree.links.new(fa.outputs["Fac"], fr.inputs["Value"])
 fm2 = wm.node_tree.nodes.new("ShaderNodeMix"); fm2.data_type = "RGBA"
 fm2.inputs["A"].default_value = (0.004, 0.035, 0.032, 1); fm2.inputs["B"].default_value = (0.8, 0.85, 0.85, 1)
@@ -759,6 +778,9 @@ wm.node_tree.links.new(gp.outputs["Position"], cm.inputs["Vector"]); wm.node_tre
 cb_ = wm.node_tree.nodes.new("ShaderNodeBump"); cb_.inputs["Strength"].default_value = 0.7; cb_.inputs["Distance"].default_value = 0.05
 wm.node_tree.links.new(cn.outputs["Fac"], cb_.inputs["Height"]); wm.node_tree.links.new(cb_.outputs["Normal"], wb.inputs["Normal"])
 sea.data.materials.append(wm)
+# the swell tile is ~1 km; past it a flat sheet of the same water carries the sea to the horizon
+bpy.ops.mesh.primitive_plane_add(size=20000, location=(0, 0, -0.6)); far = bpy.context.object; far.name = "v9_sea_far"
+far.data.materials.append(wm)
 for p in sea.data.polygons:
     p.use_smooth = True
 
@@ -775,6 +797,38 @@ for o in D.objects:            # children of prop roots that were linked elsewhe
         for c in list(o.users_collection):
             c.objects.unlink(o)
         CP.objects.link(o)
+
+HDR = os.path.join(ROOT, "textures", "hdri", "aristea_wreck_2k.hdr")
+wx = D.worlds.new("v9_hdri_sea"); wx.use_nodes = True; wn = wx.node_tree
+env = wn.nodes.new("ShaderNodeTexEnvironment"); env.image = D.images.load(HDR)
+import numpy as _np
+_w, _h = env.image.size; _px = _np.empty(_w * _h * 4, dtype=_np.float32); env.image.pixels.foreach_get(_px)
+_lum = _px.reshape(_h, _w, 4)[..., :3].sum(-1); _iy, _ix = _np.unravel_index(int(_lum.argmax()), _lum.shape)
+_u, _v = (_ix + 0.5) / _w, (_iy + 0.5) / _h
+SUN_AZ_IMG = (0.5 - _u) * 2 * math.pi; SUN_EL_IMG = (_v - 0.5) * math.pi
+SUN_AZ_WANT = math.radians(-80)                        # light the port side, the side both exterior cameras see
+tcw = wn.nodes.new("ShaderNodeTexCoord"); mpw = wn.nodes.new("ShaderNodeMapping")
+mpw.inputs["Rotation"].default_value = (0, 0, SUN_AZ_IMG - SUN_AZ_WANT)
+wn.links.new(tcw.outputs["Generated"], mpw.inputs["Vector"]); wn.links.new(mpw.outputs["Vector"], env.inputs["Vector"])
+# below the horizon the photo shows land: replace it with open water colour (we are miles out)
+sxw = wn.nodes.new("ShaderNodeSeparateXYZ"); wn.links.new(tcw.outputs["Generated"], sxw.inputs[0])
+hz = wn.nodes.new("ShaderNodeMapRange"); hz.inputs["From Min"].default_value = 0.03; hz.inputs["From Max"].default_value = 0.012
+wn.links.new(sxw.outputs["Z"], hz.inputs["Value"])
+mxw = wn.nodes.new("ShaderNodeMix"); mxw.data_type = "RGBA"; mxw.inputs["B"].default_value = (0.35, 0.42, 0.5, 1)   # horizon haze
+wn.links.new(hz.outputs["Result"], mxw.inputs["Factor"]); wn.links.new(env.outputs["Color"], mxw.inputs["A"])
+wn.links.new(mxw.outputs["Result"], wn.nodes["Background"].inputs["Color"])
+wn.nodes["Background"].inputs["Strength"].default_value = 1.0
+print("HDRI sun: az %.0f el %.0f (image)" % (math.degrees(SUN_AZ_IMG), math.degrees(SUN_EL_IMG)))
+
+# hull and house are not machine-perfect: plates and planks sag between frames ("hungry horse"), filler waves
+dtex = D.textures.new("v9_hull_unfair", "CLOUDS"); dtex.noise_scale = 1.1; dtex.noise_depth = 2
+for n in ("hull",):
+    ob = D.objects.get(n)
+    if not ob:
+        continue
+    sd = ob.modifiers.new("v9_dense", "SUBSURF"); sd.subdivision_type = "SIMPLE"; sd.levels = 2; sd.render_levels = 3
+    dm = ob.modifiers.new("v9_unfair", "DISPLACE"); dm.texture = dtex; dm.texture_coords = "GLOBAL"
+    dm.strength = 0.018 if n == "hull" else 0.008; dm.mid_level = 0.5
 
 # ---------------- camera look: what a real lens and film add (glow round bright sources, vignette, grain) ----
 S.use_nodes = True
@@ -800,7 +854,16 @@ L(el.outputs["Mask"], bl.inputs["Image"]); L(bl.outputs["Image"], vr.inputs["Val
 L(ld.outputs["Image"], vm.inputs[1]); L(vr.outputs["Value"], vm.inputs[2])
 cb = ct.nodes.new("CompositorNodeColorBalance"); cb.correction_method = "LIFT_GAMMA_GAIN"
 L(vm.outputs["Image"], cb.inputs["Image"]); L(cb.outputs["Image"], gm.inputs[1])
-L(tx.outputs["Color"], gm.inputs[2]); L(gm.outputs["Image"], co.inputs["Image"])
+L(tx.outputs["Color"], gm.inputs[2])
+hg = ct.nodes.new("CompositorNodeGlare"); hg.glare_type = "FOG_GLOW"; hg.quality = "HIGH"; hg.threshold = 1.2; hg.size = 7
+hg.mix = 1.0
+L(rl.outputs["Image"], hg.inputs["Image"])                                     # mix 1.0: the glow alone
+ht = ct.nodes.new("CompositorNodeMixRGB"); ht.blend_type = "MULTIPLY"; ht.inputs["Fac"].default_value = 1.0
+ht.inputs[2].default_value = (1.0, 0.3, 0.12, 1); L(hg.outputs["Image"], ht.inputs[1])
+ha = ct.nodes.new("CompositorNodeMixRGB"); ha.blend_type = "ADD"; ha.inputs["Fac"].default_value = 0.35
+L(gm.outputs["Image"], ha.inputs[1]); L(ht.outputs["Image"], ha.inputs[2])
+soft = ct.nodes.new("CompositorNodeBlur"); soft.filter_type = "GAUSS"; soft.size_x = 1; soft.size_y = 1
+L(ha.outputs["Image"], soft.inputs["Image"]); L(soft.outputs["Image"], co.inputs["Image"])
 GRADE = {"interior": ((1.02, 1.02, 1.0), (1.0, 0.97, 0.78)), "exterior": ((1.05, 1.05, 1.06), (0.98, 0.99, 1.0))}  # lift, gain
 
 # ---------------- 4. cameras and render ----------------
@@ -822,6 +885,12 @@ for name, loc, look, lens, expo, res in SHOTS:
     cam["exposure"] = expo                     # the exposure each shot was rendered with
     if ONLY and name not in ONLY.split(","):
         continue
+    cd.dof.use_dof = True; cd.dof.focus_distance = (P(*look) - P(*loc)).length
+    cd.dof.aperture_fstop = 2.8 if not name.startswith("ext") else 5.6
+    ext = name.startswith(("ext", "cockpit"))
+    S.world = wx if ext else w
+    if D.objects.get("sun"):
+        D.objects["sun"].hide_render = ext            # the HDRI carries its own sun
     S.camera = cam; S.view_settings.exposure = expo
     cb.lift, cb.gain = GRADE["exterior" if name.startswith(("ext", "cockpit")) else "interior"]
     S.render.resolution_x, S.render.resolution_y = res
