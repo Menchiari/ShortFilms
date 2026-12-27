@@ -209,12 +209,22 @@ def parts(n):
     Image.fromarray(np.clip(140 + hi * 1.4, 0, 255).astype(np.uint8)).save(os.path.join(OUT, n + "_h.jpg"), quality=82)
 
 
+def lining(side):
+    def f(c):
+        for k in range(16): x = 29 + k * 1.2 + rnd.uniform(-.1, .1); c.run(c.rust, x, rnd.uniform(3.2, 4.4), rnd.uniform(.08, .5), rnd.uniform(.4, 2.4), rnd.uniform(.3, .85))
+        for _ in range(14): c.run(c.grime, rnd.uniform(29, 48), 4.5, rnd.uniform(.4, 2), rnd.uniform(.8, 3.2), rnd.uniform(.3, .7))
+        zz = 1.2 + (1 - np.arange(c.h) / c.h) * 3.4; c.grime = np.maximum(c.grime, np.clip((2.0 + (noise(c.w, c.h, (300, 120)) - .5) * 1.3 - zz[:, None]) / .8, 0, 1) * .8)   # fish, blood and boots
+    return f
+
+
 CR = (0.02, 0, .98, .68)
 JOBS = {"hull_port": lambda: hull(-1, (2, 4, 1, 3), False, "hull_port"), "hull_stbd": lambda: hull(1, (3, 1, 4, 2), True, "hull_stbd"),
         "house_port": lambda: flat("house_port", "house_1", 10.8, 28.8, 4.2, 9.2, house_side(-1), crop=CR),
         "house_stbd": lambda: flat("house_stbd", "house_2", 10.8, 28.8, 4.2, 9.2, house_side(1), flip=True, crop=CR),
         "house_aft": lambda: flat("house_aft", "house_3", -6.2, 6.2, 1.3, 9.1, aft, crop=(0, .0, .72, 1), size=(3072, None)),
         "transom": lambda: flat("transom", "hull_3", -7.3, 7.3, 0, 4.4, transom, crop=(.05, .1, .95, .74)),
+        "lining_a": lambda: flat("lining_a", "hull_1", 28.4, 48.2, 1.2, 4.6, lining(-1), crop=(.02, .05, .98, .5)),
+        "lining_b": lambda: flat("lining_b", "hull_4", 28.4, 48.2, 1.2, 4.6, lining(1), flip=True, crop=(.02, .45, .98, .95)),
         "parts": lambda: [parts(n) for n in ("sole_1", "nonskid_1", "nonskid_2", "house_2", "house_3")]}
 
 

@@ -308,6 +308,7 @@ def plate_uv(o, fn):
 
 
 PM = {n: painted(n, n, by_uv) for n in ("hull_port", "hull_stbd", "house_port", "house_stbd", "house_aft", "transom")}
+for n in ("lining_a", "lining_b"): PM[n] = painted(n, n, by_uv, tint=(.88, .86, .72), bump=.8)
 PM["sole"] = painted("cockpit_sole", "sole_1", by_uv, bump=0.8, dist=0.008, rough=0.72)
 PM["nonskid"] = painted("nonskid", "nonskid_1", by_box(16, 16), bump=0.7, rough=0.85)
 PM["roof"] = painted("roof_paint", "nonskid_2", by_box(17, 17, (.13, .4, 0)), bump=0.7, rough=0.85)
@@ -607,7 +608,13 @@ for o in D.objects:
     if False:
         o.data.materials.clear(); o.data.materials.append(teak)
     if o.type == "MESH" and o.name.startswith(("lining",)):
-        o.data.materials.clear(); o.data.materials.append(bulw)
+        sd = 1 if sum((o.matrix_world @ Vector(c)).y for c in o.bound_box) > 0 else -1
+        plate_uv(o, lambda x, y, z: (max(.002, min(.998, (x - 28.4) / 19.8 if x < 47.5 else .97 - (y + 7) / 60)), max(.002, min(.998, (z - 1.2) / 3.4))))
+        o.data.materials.clear(); o.data.materials.append(PM["lining_a"])      # one mesh covers both sides
+        if o.name == "lining":
+            o.data.materials.append(PM["lining_b"])
+            for q in o.data.polygons: q.material_index = 1 if (o.matrix_world @ q.center).y > 0 else 0
+        elif sd > 0: o.data.materials[0] = PM["lining_b"]
 # cleats on the cap rail and the boat's name on the transom (vinyl letters, worn)
 for i, x in enumerate(CLEATS):
     for sd in (1, -1):
@@ -961,7 +968,7 @@ life("can_rusted", 22.2, 2.6, yaw=40)
 # the table where he eats and works the radio
 life("cigarette_pack", 21.3, -1.55, yaw=25)
 life("vintage_lighter", 21.05, -1.5, yaw=-60)
-life("pliers", 19.6, -2.65, yaw=110, tilt=(0, 90))
+life("pliers", 20.2, -1.75, yaw=110, tilt=(0, 90))
 life("garden_gloves_01", 18.9, 3.2, yaw=-20, tag="_floor")
 # galley counter: coffee, food tins, tools that never got put away
 life("modified_thermos", 22.0, 4.55, yaw=10)
@@ -993,7 +1000,7 @@ for args, kw in [
     (("wooden_bucket_01", 37.2, -6.0), dict()), (("fish_knife", 45.6, 0.6), dict(yaw=70)),
     (("wicker_basket_01", 43.6, -6.0), dict(yaw=30)),
     (("spray_paint_bottles", 34.3, 5.4), dict(yaw=12)), (("plastic_thermos", 30.3, 2.6), dict(yaw=50)),
-    (("portable_cassette_player", 30.0, 4.5), dict(yaw=-15)), (("metal_stool_03", 38.8, -4.3), dict(yaw=33)),
+    (("portable_cassette_player", 30.0, 4.5), dict(yaw=-15)),
     (("rubber_boots", 45.0, 3.9), dict(yaw=140, tag="_deck")), (("cardboard_box_01", 36.2, 5.9), dict(yaw=-6, tag="_deck")),
     (("plastic_bottle_gallon", 42.1, -6.1), dict(yaw=60, tag="_deck")), (("can_rusted", 39.7, 5.5), dict(tag="_deck")),
     (("can_rusted", 39.9, 5.8), dict(tilt=(90, 0), yaw=30, tag="_deck2")), (("garden_gloves_01", 31.3, 2.7), dict(tag="_deck")),
@@ -1005,6 +1012,13 @@ for y in (-1.7, 1.5):                                     # the scanned helm cha
     place("prop_helm_chair.glb", box_ft((19.0, y - .95, FB_Z + .15), (20.9, y + .95, FB_Z + 4.3)), FWD, fit="z")
 for o in D.objects:
     if o.name.startswith(("chairseat", "chairpost")): o.hide_render = o.hide_viewport = True
+for a, x, y, kw in (("modified_thermos", 13.75, 3.45, dict(yaw=40)), ("office_notepads", 13.75, 1.95, dict(yaw=-12, scale=.32)), ("cigarette_pack", 13.9, 2.5, dict(yaw=65)),      # wheelhouse dash
+                    ("vintage_flashlight", 12.8, 1.2, dict(yaw=15, tilt=(0, 90))), ("can_rusted", 13.45, 2.9, dict()), ("measuring_tape_01", 13.95, 3.1, dict(yaw=10)), ("screwdriver", 13.5, 2.4, dict(yaw=80, tilt=(0, 90)))):
+    life(a, x, y, tag="_dash", drop_from=7.0, **kw)
+gt_ = D.materials["v8_glass"].node_tree                   # the reflection weight turns to a full mirror on back faces: slanted panes went black
+for l in [l for l in gt_.links if l.from_node.type == "LAYER_WEIGHT"]:
+    a_, b_ = l.from_socket, l.to_socket; bf = gt_.nodes.new("ShaderNodeNewGeometry"); mt = gt_.nodes.new("ShaderNodeMix")
+    gt_.links.new(bf.outputs["Backfacing"], mt.inputs["Factor"]); gt_.links.new(a_, mt.inputs["A"]); mt.inputs["B"].default_value = 0.0; gt_.links.new(mt.outputs["Result"], b_)
 SD = lambda x, sd: sd * (hb(x) + 6.1) / 2                 # middle of the side deck
 for i, (a, x, sd, yaw, sc) in enumerate((                 # side decks: buckets, coolers, cans shoved between house and rail (his reference)
         ("plastic_jerrycan", 17.6, -1, 85, .95), ("wooden_bucket_01", 18.9, -1, 10, .9), ("plastic_container", 20.3, -1, 92, .8), ("metal_jerrycan", 21.6, -1, 80, 1), ("can_rusted", 22.3, -1, 0, 1.2),
@@ -1260,8 +1274,8 @@ GRADE = {"interior": ((1.02, 1.02, 1.0), (1.0, 0.97, 0.78)), "exterior": ((1.0, 
 SHOTS = [  # name, location, look at, lens, exposure, resolution
     ("frame06", (21.6, -5.3, 5.2), (19.6, 6.0, 4.7), 17, 0.4, (1344, 563)),
     ("frame17", (26.0, -1.0, 5.9), (26.6, 6.0, 5.3), 18, 1.0, (1344, 563)),
-    ("frame16", (16.6, 4.4, 5.9), (15.3, -6.0, 5.5), 18, 0.6, (1344, 563)),
-    ("frame14", (17.3, -0.6, 7.3), (12.6, 3.2, 6.5), 20, 0.6, (1344, 563)),
+    ("frame16", (16.6, 4.4, 5.9), (15.3, -6.0, 5.5), 18, 1.4, (1344, 563)),
+    ("frame14", (17.3, -0.6, 7.3), (12.6, 3.2, 6.5), 20, 1.3, (1344, 563)),
     ("salon_reverse", (20.0, 4.0, 7.3), (28.6, -2.0, 5.3), 18, 1.0, (1344, 563)),
     ("cockpit", (44.0, -4.5, 7.0), (30.0, 1.0, 4.0), 22, 0.0, (1344, 563)),
     ("ext_quarter", (70, -62, 14), (25, 0, 7), 40, 0.12, (1344, 756)),
