@@ -137,13 +137,13 @@ def drop(x, y):
 # low table near the camera (frame 06: top at y 520 at 4.2 ft), receiver and sandwiches on it
 TZ = (HY - 520) * 4.0 / FPX
 toward_cam = V(0.15, -1, 0).normalized()
-load_prop("prop_table.glb", 0, V(-0.3, 4.2, Z0), V(1, 0, 0), height_ft=TZ - Z0)
+load_prop("prop_table.glb", 0, V(-0.3, 4.2, Z0), toward_cam, height_ft=TZ - Z0)   # long side to the camera, as in the frame
 load_prop("prop_receiver.glb", 1.05, V(-0.15, 4.4, drop(-0.15, 4.4)), toward_cam)
 load_prop("prop_sandwich_plate.glb", 0.95, V(-1.05, 3.85, drop(-1.05, 3.85)), toward_cam)
 # trash bin on the floor in front of the counter's left end, stove in the right foreground facing left
 bin_base = C + d2 * 2.9 + n2 * 1.6; bin_base.z = Z0
-load_prop("prop_trash_bin.glb", 1.1, bin_base, n2)
-load_prop("prop_stove.glb", 0, V(3.3, 4.6, Z0), V(-1, -0.25, 0).normalized(), height_ft=2.7)
+load_prop("prop_trash_bin.glb", 0, bin_base, n2, height_ft=1.7)
+load_prop("prop_stove.glb", 0, V(3.9, 4.5, Z0), V(-1, -0.25, 0).normalized(), height_ft=2.5)
 # shelf on the back wall above the locker, counter items on the worktop left of the sink
 sh_base = C + d2 * 2.2 + n2 * 0.45; sh_base.z = Z0 + 5.15
 load_prop("prop_shelf.glb", 1.9, sh_base, n2)
