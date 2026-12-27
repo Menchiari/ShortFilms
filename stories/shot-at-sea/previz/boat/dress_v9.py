@@ -73,18 +73,18 @@ def streaks(nt, col, amount, rgb=(0.30, 0.15, 0.05), width_per_m=35.0, length_m=
     nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
     nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Detail"].default_value = 6; nz.inputs["Roughness"].default_value = 0.6
     nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
-    big = nt.nodes.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 1.2      # streaks gather in patches
+    big = nt.nodes.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 2.5      # streaks gather under fittings
     nt.links.new(geo.outputs["Position"], big.inputs["Vector"])
-    r1 = nt.nodes.new("ShaderNodeMapRange"); r1.inputs["From Min"].default_value = 0.56; r1.inputs["From Max"].default_value = 0.72
+    r1 = nt.nodes.new("ShaderNodeMapRange"); r1.inputs["From Min"].default_value = 0.50; r1.inputs["From Max"].default_value = 0.64
     nt.links.new(nz.outputs["Fac"], r1.inputs["Value"])
-    r2 = nt.nodes.new("ShaderNodeMapRange"); r2.inputs["From Min"].default_value = 0.42; r2.inputs["From Max"].default_value = 0.62
+    r2 = nt.nodes.new("ShaderNodeMapRange"); r2.inputs["From Min"].default_value = 0.52; r2.inputs["From Max"].default_value = 0.66
     nt.links.new(big.outputs["Fac"], r2.inputs["Value"])
     mm = nt.nodes.new("ShaderNodeMath"); mm.operation = "MULTIPLY"
     nt.links.new(r1.outputs["Result"], mm.inputs[0]); nt.links.new(r2.outputs["Result"], mm.inputs[1])
     ma = nt.nodes.new("ShaderNodeMath"); ma.operation = "MULTIPLY"; ma.inputs[1].default_value = amount
     nt.links.new(mm.outputs[0], ma.inputs[0])
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"
-    mx.inputs["B"].default_value = (*[c * 2.2 for c in rgb], 1)
+    mx.inputs["B"].default_value = (*[c * 1.4 for c in rgb], 1)
     nt.links.new(ma.outputs[0], mx.inputs["Factor"]); nt.links.new(col, mx.inputs["A"])
     return mx.outputs["Result"]
 
@@ -103,10 +103,17 @@ def waterline(nt, col):
     band = nt.nodes.new("ShaderNodeMapRange"); band.inputs["From Min"].default_value = 0.30; band.inputs["From Max"].default_value = 0.0
     nt.links.new(zz.outputs[0], band.inputs["Value"])
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MIX"
-    mx.inputs["B"].default_value = (0.05, 0.05, 0.025, 1)
+    mx.inputs["B"].default_value = (0.06, 0.055, 0.03, 1)
     fm = nt.nodes.new("ShaderNodeMath"); fm.operation = "MULTIPLY"; fm.inputs[1].default_value = 0.85
     nt.links.new(band.outputs["Result"], fm.inputs[0]); nt.links.new(fm.outputs[0], mx.inputs["Factor"])
-    nt.links.new(col, mx.inputs["A"]); return mx.outputs["Result"]
+    nt.links.new(col, mx.inputs["A"])
+    # painted boot-top stripe (dark green-black), crisp, a hand's width above the water
+    bt = nt.nodes.new("ShaderNodeMapRange"); bt.interpolation_type = "STEPPED"; bt.inputs["Steps"].default_value = 1
+    bt.inputs["From Min"].default_value = 0.36; bt.inputs["From Max"].default_value = 0.359
+    nt.links.new(sep.outputs["Z"], bt.inputs["Value"])
+    m2 = nt.nodes.new("ShaderNodeMix"); m2.data_type = "RGBA"; m2.inputs["B"].default_value = (0.02, 0.035, 0.03, 1)
+    nt.links.new(bt.outputs["Result"], m2.inputs["Factor"]); nt.links.new(mx.outputs["Result"], m2.inputs["A"])
+    return m2.outputs["Result"]
 
 
 def ph_chain(nt, asset, size_ft, tint=None, grime=0.5, bump=1.0, rough_mul=1.0, rust=0.0, wl=False):
@@ -177,8 +184,8 @@ M = {   # scanned CC0 sets from Poly Haven (textures/polyhaven), tinted toward t
 def hull_with_inside():
     m = D.materials.new("v9_hull_and_cabin"); m.use_nodes = True; nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
-    outside = ph_chain(nt, "painted_plaster_wall", 8.0, tint=(1.35, 1.33, 1.28), grime=0.3, bump=0.4, rough_mul=0.7,
-                       rust=0.55, wl=True)
+    outside = ph_chain(nt, "painted_plaster_wall", 8.0, tint=(1.3, 1.27, 1.15), grime=0.35, bump=0.4, rough_mul=0.7,
+                       rust=1.6, wl=True)
     inside = ph_chain(nt, "distressed_painted_planks", 5.0, tint=(1.05, 1.0, 0.78), grime=0.7, rust=0.9)
     geo = nt.nodes.new("ShaderNodeNewGeometry")
     sub = nt.nodes.new("ShaderNodeVectorMath"); sub.operation = "SUBTRACT"
@@ -313,6 +320,26 @@ for o in D.objects:
     bv = o.modifiers.new("round_edges", "BEVEL"); bv.width = 0.012; bv.segments = 3
     bv.limit_method = "ANGLE"; bv.angle_limit = math.radians(30); bv.harden_normals = True; bv.use_clamp_overlap = True
 
+# cockpit: weathered teak cap rail, painted plank bulwarks with rust (aft deck plate, frames 07 and 08)
+teak = ph_mat("teak_cap", "dark_wooden_planks", 3.0, tint=(1.15, 1.05, 0.9), grime=0.6)
+bulw = ph_mat("bulwark", "distressed_painted_planks", 4.0, tint=(1.25, 1.22, 1.12), grime=0.7, rust=1.4)
+for o in D.objects:
+    if o.type == "MESH" and o.name.startswith(("gunwale",)):
+        o.data.materials.clear(); o.data.materials.append(teak)
+    if o.type == "MESH" and o.name.startswith(("lining",)):
+        o.data.materials.clear(); o.data.materials.append(bulw)
+# cleats on the cap rail and the boat's name on the transom (vinyl letters, worn)
+for i, (x, y) in enumerate(((31.0, 7.2), (31.0, -7.2), (46.8, 7.2), (46.8, -7.2), (38.5, 7.2), (38.5, -7.2))):
+    gbox("v9_cleat_base%d" % i, (x - 0.18, y - 0.08, 4.4), (x + 0.18, y + 0.08, 4.5), metal)
+    gbox("v9_cleat_horn%d" % i, (x - 0.42, y - 0.06, 4.5), (x + 0.42, y + 0.06, 4.6), metal)
+name_m = D.materials.new("v9_name_paint"); name_m.use_nodes = True
+nb = name_m.node_tree.nodes["Principled BSDF"]; nb.inputs["Base Color"].default_value = (0.02, 0.025, 0.03, 1)
+nb.inputs["Roughness"].default_value = 0.5
+tcu = D.curves.new("v9_name", "FONT"); tcu.body = "MISS ALMA"; tcu.align_x = "CENTER"; tcu.size = 1.35 * F
+tcu.extrude = 0.004
+tob = D.objects.new("v9_name_transom", tcu); S.collection.objects.link(tob); tcu.materials.append(name_m)
+tob.location = P(48.02, 0, 3.0); tob.rotation_euler = (math.radians(90), 0, math.radians(90))
+
 o = D.objects.get("i_dcab")
 if o:
     o.scale.x *= 1.0 / 1.4; o.location.x = P(27.85, 0, 0).x     # was x 25.4-26.8, covering the port at x 26.6
@@ -333,7 +360,7 @@ def bbox(names):
     return lo, hi
 
 
-def place(glb, box, facing, anchor="floor", hide=(), fill=1.0, fit="all"):
+def place(glb, box, facing, anchor="floor", hide=(), fill=1.0, fit="all", front="+X"):
     """fit the mesh uniformly inside box (lo, hi in metres), front (+X) toward facing, then hide the v7 blocks.
     fit="z": match the box height (furniture with a known height); the footprint may then exceed the box by 25%."""
     path = os.path.join(PROPS, glb)
@@ -346,11 +373,11 @@ def place(glb, box, facing, anchor="floor", hide=(), fill=1.0, fit="all"):
     before = set(D.objects)
     bpy.ops.import_scene.gltf(filepath=path)
     new = [o for o in D.objects if o not in before]
-    root = D.objects.new("prop_" + glb[5:-4], None); S.collection.objects.link(root)
+    root = D.objects.new("prop_" + os.path.splitext(os.path.basename(glb))[0].replace("prop_", ""), None); S.collection.objects.link(root)
     for o in new:
         if o.parent is None:
             o.parent = root
-    yaw = math.atan2(facing.y, facing.x)
+    yaw = math.atan2(facing.y, facing.x) + (math.pi / 2 if front == "-Y" else 0.0)   # Poly Haven models face -Y
     root.rotation_euler = (0, 0, yaw)
     bpy.context.view_layer.update()
     meshes = [o for o in new if o.type == "MESH"]
@@ -439,13 +466,128 @@ place("prop_fishing_net.glb", box_ft((30.3, -5.6, 4.0), (31.5, -5.0, 8.5)), OUT_
 place("prop_cardboard_boxes.glb", box_ft((20.0, 2.0, 9.3), (22.2, 4.4, 11.3)), FWD)
 place("prop_searchlight.glb", box_ft((16.0, 1.6, 15.9), (17.0, 2.6, 16.9)), FWD)
 
+# ---------------- 2b. twenty years of one man's life (CC0 models from Poly Haven, real-world scale) ----------------
+PHM = os.path.join(PROPS, "polyhaven")
+
+
+def life(asset, x, y, z=None, yaw=0.0, tilt=(0.0, 0.0), scale=1.0, tag=""):
+    """place a scanned object at (x, y) feet; with z None it is dropped onto whatever is below (floor, table, counter).
+    Poly Haven models face -Y: yaw 0 faces port side into the room from the starboard wall, 90 faces aft-to-fwd."""
+    path = os.path.join(PHM, asset, asset + ".gltf")
+    if not os.path.exists(path):
+        print("LIFE MISSING", asset); return None
+    before = set(D.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in D.objects if o not in before]
+    root = D.objects.new("prop_life_%s%s" % (asset, tag), None); S.collection.objects.link(root)
+    for o in new:
+        if o.parent is None:
+            o.parent = root
+    root.rotation_euler = (math.radians(tilt[0]), math.radians(tilt[1]), math.radians(yaw)); root.scale = (scale,) * 3
+    bpy.context.view_layer.update()
+    meshes = [o for o in new if o.type == "MESH"]
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+    lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)])
+    tgt = P(x, y, z if z is not None else 0)
+    if z is None:     # drop: cast down from just under the ceiling, ignoring this object
+        for o in meshes:
+            o.hide_set(True)
+        dg = bpy.context.evaluated_depsgraph_get()
+        hit, loc, *_ = S.ray_cast(dg, Vector((tgt.x, tgt.y, P(0, 0, 8.4).z)), Vector((0, 0, -1)))
+        for o in meshes:
+            o.hide_set(False)
+        tgt.z = loc.z if hit else P(0, 0, 2.3).z
+        root.location += Vector((tgt.x - (lo.x + hi.x) / 2, tgt.y - (lo.y + hi.y) / 2, tgt.z - lo.z + 0.002))
+    else:
+        root.location += tgt - (lo + hi) / 2
+    return root
+
+
+# the v7 fridge block becomes a painted pantry cabinet (no fridge model; a tall cupboard fits a 1970s galley)
+place("polyhaven/painted_wooden_cabinet_02/painted_wooden_cabinet_02.gltf", bbox(["i_fridge"]), OUT_Y, fit="z",
+      hide=["i_fridge"], front="-Y")
+# floor: what he steps around every day
+life("rubber_boots", 18.4, 3.6, yaw=200)
+life("metal_jerrycan", 27.9, -4.9, yaw=80)
+life("metal_toolbox", 22.9, 3.35, yaw=8)
+life("trashbag", 18.5, -4.7)
+life("plastic_bottle_gallon", 25.15, 3.75, yaw=30)
+life("propane_tank", 28.0, 0.4, yaw=0)
+life("can_rusted", 22.2, 2.6, yaw=40)
+# the table where he eats and works the radio
+life("cigarette_pack", 21.3, -1.55, yaw=25)
+life("vintage_lighter", 21.05, -1.5, yaw=-60)
+life("pliers", 19.6, -2.65, yaw=110, tilt=(0, 90))
+life("garden_gloves_01", 18.9, 3.2, yaw=-20, tag="_floor")
+# galley counter: coffee, food tins, tools that never got put away
+life("modified_thermos", 22.0, 4.55, yaw=10)
+life("pot_enamel_01", 23.05, 4.5, yaw=0)
+life("russian_food_cans_01", 24.6, 5.15, yaw=15)
+life("vintage_flashlight", 21.7, 5.25, yaw=70)
+life("adjustable_wrench", 24.75, 4.35, yaw=-30)
+life("small_oil_can_01", 24.2, 4.25, yaw=0)
+# dinette: paperwork, his hat
+life("fishermans_hat", 26.3, 3.05, yaw=30)
+life("office_notepads", 26.9, 3.05, yaw=12, scale=0.5)
+# walls: clock, photos, life ring, electrical box
+life("wall_clock", 17.75, -4.0, z=7.9, yaw=90, scale=0.8)
+life("hanging_picture_frame_01", 17.75, -3.4, z=6.9, yaw=90, scale=0.4, tag="_a")
+life("postcard_set_01", 17.75, -0.6, z=7.15, yaw=90)
+life("lifebuoy", 28.75, -4.6, z=6.2, yaw=90)
+life("power_box_01", 18.6, 5.72, z=7.2, yaw=0)
+life("life_jacket", 17.75, -4.9, z=6.3, yaw=90)
+# wheelhouse: binoculars and compass by the wheel
+life("binoculars", 13.9, 2.0, yaw=20)
+life("seadogs_compass", 13.9, 3.0, yaw=0)
+
+# ropes and lines: curves with a round profile, twisted-strand material (they drape and cross like real rope)
+rope_m = D.materials.new("v9_rope"); rope_m.use_nodes = True; rn = rope_m.node_tree; rb2 = rn.nodes["Principled BSDF"]
+rb2.inputs["Roughness"].default_value = 0.9
+tc = rn.nodes.new("ShaderNodeTexCoord"); wv = rn.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"
+wv.bands_direction = "DIAGONAL"; wv.inputs["Scale"].default_value = 60; wv.inputs["Distortion"].default_value = 2
+rn.links.new(tc.outputs["UV"], wv.inputs["Vector"])
+cr = rn.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.16, 0.13, 0.08, 1)
+cr.color_ramp.elements[1].color = (0.42, 0.36, 0.25, 1)
+rn.links.new(wv.outputs["Fac"], cr.inputs["Fac"]); rn.links.new(cr.outputs["Color"], rb2.inputs["Base Color"])
+bp = rn.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8
+rn.links.new(wv.outputs["Fac"], bp.inputs["Height"]); rn.links.new(bp.outputs["Normal"], rb2.inputs["Normal"])
+
+
+def rope(name, pts_ft, r_ft=0.04):
+    cu = D.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r_ft * F; cu.bevel_resolution = 3
+    cu.use_fill_caps = True
+    sp = cu.splines.new("NURBS"); sp.points.add(len(pts_ft) - 1); sp.use_endpoint_u = True; sp.order_u = 3
+    for p, q in zip(sp.points, pts_ft):
+        v = P(*q); p.co = (v.x, v.y, v.z, 1)
+    o = D.objects.new(name, cu); S.collection.objects.link(o); cu.materials.append(rope_m); return o
+
+
+def coil(name, cx, cy, z, r0=0.45, r1=0.95, turns=7, r_ft=0.045, seed=0):
+    import random
+    rnd = random.Random(seed); pts = []
+    n = turns * 14
+    for i in range(n + 1):
+        t = i / n; a = t * turns * 2 * math.pi; rr = r0 + (r1 - r0) * t + rnd.uniform(-0.03, 0.03)
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a), z + r_ft + rnd.uniform(0, 0.02)))
+    pts.append((cx + r1 + 0.6, cy + 0.9, z + r_ft)); pts.append((cx + r1 + 1.6, cy + 1.5, z + r_ft))   # loose tail
+    return rope(name, pts, r_ft)
+
+
+coil("v9_rope_coil_deck", 42.2, -2.6, 1.38, seed=1)
+coil("v9_rope_coil_bow", 4.5, 0.8, 6.95, r0=0.3, r1=0.7, turns=5, r_ft=0.035, seed=2)
+rope("v9_rope_ladder", [(31.2, -4.9, 9.0), (31.3, -4.7, 6.5), (31.5, -4.4, 3.5), (31.9, -4.0, 1.5), (32.6, -3.6, 1.38),
+                        (33.4, -3.9, 1.38)], 0.03)
+rope("v9_line_stern", [(46.6, 4.6, 3.2), (45.8, 4.0, 1.4), (44.5, 3.4, 1.38), (43.0, 3.8, 1.38), (41.8, 4.6, 1.38),
+                       (40.5, 4.2, 1.38)], 0.04)
+rope("v9_hose_deck", [(33.0, 5.2, 1.38), (34.5, 4.4, 1.38), (36.0, 4.9, 1.38), (37.2, 4.1, 1.38), (38.8, 4.6, 1.38)], 0.06)
+
 # ---------------- 3. light ----------------
 S.render.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = SAMPLES
 S.cycles.use_denoising = True; S.cycles.max_bounces = 6
 S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"
 w = D.worlds.new("v8_sky"); S.world = w; w.use_nodes = True
 sky = w.node_tree.nodes.new("ShaderNodeTexSky"); sky.sky_type = "NISHITA"
-sky.sun_disc = False; sky.sun_elevation = math.radians(22); sky.sun_rotation = math.radians(130); sky.altitude = 2
+sky.air_density = 1.2; sky.dust_density = 1.2; sky.sun_disc = False; sky.sun_elevation = math.radians(22); sky.sun_rotation = math.radians(130); sky.altitude = 2
 w.node_tree.links.new(sky.outputs[0], w.node_tree.nodes["Background"].inputs["Color"])
 w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.35
 sun_d = D.lights.new("sun", "SUN"); sun_d.energy = 3.5; sun_d.angle = math.radians(1.5); sun_d.color = (1.0, 0.9, 0.78)
@@ -472,6 +614,11 @@ point("forward_lamp", (8.8, 0.0, 5.6), 20, (1.0, 0.85, 0.6))
 for x in (21.9, 26.6):
     for side in (1, -1):
         area("port_day_%s_%d" % (x, side), (x, side * 5.7, 7.3), (x, -side * 2.0, 4.0), 1.0, 25, (1.0, 0.95, 0.85))
+        # the glow a porthole throws on its own wall: a wide soft spot just inside the glass, aimed back at the wall
+        ld = D.lights.new("port_glow_%s_%d" % (x, side), "SPOT"); ld.energy = 18; ld.spot_size = math.radians(150)
+        ld.spot_blend = 1.0; ld.shadow_soft_size = 0.25 * F; ld.color = (1.0, 0.93, 0.78)
+        o = D.objects.new(ld.name, ld); S.collection.objects.link(o); o.location = P(x, side * 4.9, 7.3)
+        o.rotation_euler = (P(x, side * 6.5, 7.0) - P(x, side * 4.9, 7.3)).to_track_quat("-Z", "Y").to_euler()
 
 # sea: ocean modifier (real waves), deep water material; the v7 flat sea box is hidden
 for o in D.objects:
@@ -530,7 +677,7 @@ L(ld.outputs["Image"], vm.inputs[1]); L(vr.outputs["Value"], vm.inputs[2])
 cb = ct.nodes.new("CompositorNodeColorBalance"); cb.correction_method = "LIFT_GAMMA_GAIN"
 L(vm.outputs["Image"], cb.inputs["Image"]); L(cb.outputs["Image"], gm.inputs[1])
 L(tx.outputs["Color"], gm.inputs[2]); L(gm.outputs["Image"], co.inputs["Image"])
-GRADE = {"interior": (1.0, 0.97, 0.78), "exterior": (1.0, 0.99, 0.95)}   # gain per look: old cabin light is yellow-green
+GRADE = {"interior": ((1.02, 1.02, 1.0), (1.0, 0.97, 0.78)), "exterior": ((1.06, 1.06, 1.03), (1.0, 0.97, 0.85))}  # lift, gain
 
 # ---------------- 4. cameras and render ----------------
 SHOTS = [  # name, location, look at, lens, exposure, resolution
@@ -552,7 +699,7 @@ for name, loc, look, lens, expo, res in SHOTS:
     if ONLY and name not in ONLY.split(","):
         continue
     S.camera = cam; S.view_settings.exposure = expo
-    cb.gain = GRADE["exterior" if name.startswith(("ext", "cockpit")) else "interior"]
+    cb.lift, cb.gain = GRADE["exterior" if name.startswith(("ext", "cockpit")) else "interior"]
     S.render.resolution_x, S.render.resolution_y = res
     S.render.filepath = os.path.join(OUT, "v9_%s.png" % name)
     bpy.ops.render.render(write_still=True)
@@ -565,8 +712,10 @@ bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=blend)
 tmp = os.path.join(ROOT, "_local", "v9_maps"); os.makedirs(tmp, exist_ok=True)
 for im in D.images:
-    if im.name.startswith(("Color", "ORM", "NormalGL")) and im.size[0] > 1024:
-        im.scale(1024, 1024)
+    small = "props/polyhaven" in bpy.path.abspath(im.filepath).replace("\\", "/")
+    if (im.name.startswith(("Color", "ORM", "NormalGL")) and im.size[0] > 1024) or (small and im.size[0] > 512):
+        n = 512 if small else 1024
+        im.scale(n, n)
         im.filepath_raw = os.path.join(tmp, bpy.path.clean_name(im.name) + ".jpg"); im.file_format = "JPEG"
         im.save()
         if im.packed_file:
