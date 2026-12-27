@@ -1176,7 +1176,7 @@ L_(foam, fm2.inputs["Factor"]); L_(fm2.outputs["Result"], wb.inputs["Base Color"
 frr = N_("ShaderNodeMapRange"); frr.inputs["To Min"].default_value = 0.05; frr.inputs["To Max"].default_value = 0.7; L_(foam, frr.inputs["Value"]); L_(frr.outputs["Result"], wb.inputs["Roughness"])
 sea.data.materials.append(wm)
 # the swell tile is ~1 km; past it a flat sheet of the same water carries the sea to the horizon
-bpy.ops.mesh.primitive_plane_add(size=20000, location=(0, 0, -0.6)); far = bpy.context.object; far.name = "v9_sea_far"
+bpy.ops.mesh.primitive_plane_add(size=20000, location=(0, 0, -2.2)); far = bpy.context.object; far.name = "v9_sea_far"
 fm_ = D.materials.new("v10_sea_far"); fm_.use_nodes = True; fbs = fm_.node_tree.nodes["Principled BSDF"]      # far water: the mean colour of rough sea, hazier with distance
 fbs.inputs["Roughness"].default_value = 0.75; fbs.inputs["Specular IOR Level"].default_value = 0.15
 cd_ = fm_.node_tree.nodes.new("ShaderNodeCameraData"); hm = fm_.node_tree.nodes.new("ShaderNodeMapRange"); hm.inputs["From Min"].default_value = 150; hm.inputs["From Max"].default_value = 6000
