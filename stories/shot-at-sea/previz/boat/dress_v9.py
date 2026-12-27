@@ -66,7 +66,7 @@ def tex_chain(nt, file, size_ft, rough=0.8, tint=None, metal=0.0, bump=0.3, grim
 PH = os.path.join(TEX, "polyhaven")
 
 
-def streaks(nt, col, amount, rgb=(0.30, 0.15, 0.05), width_per_m=35.0, length_m=0.9):
+def streaks(nt, col, amount, rgb=(0.34, 0.16, 0.05), width_per_m=35.0, length_m=1.4):
     """vertical rust and water streaks (long in z, thin across): what 20 years of drips leave under every fitting"""
     geo = nt.nodes.new("ShaderNodeNewGeometry")
     mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (width_per_m, width_per_m, 1.0 / length_m)
@@ -185,7 +185,7 @@ def hull_with_inside():
     m = D.materials.new("v9_hull_and_cabin"); m.use_nodes = True; nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
     outside = ph_chain(nt, "painted_plaster_wall", 8.0, tint=(1.3, 1.27, 1.15), grime=0.35, bump=0.4, rough_mul=0.7,
-                       rust=1.6, wl=True)
+                       rust=2.4, wl=True)
     inside = ph_chain(nt, "distressed_painted_planks", 5.0, tint=(1.05, 1.0, 0.78), grime=0.7, rust=0.9)
     geo = nt.nodes.new("ShaderNodeNewGeometry")
     sub = nt.nodes.new("ShaderNodeVectorMath"); sub.operation = "SUBTRACT"
@@ -215,8 +215,19 @@ def hull_with_inside():
 M["hull"] = hull_with_inside()
 glass = D.materials.new("v8_glass"); glass.use_nodes = True
 gn = glass.node_tree; gn.nodes.remove(gn.nodes["Principled BSDF"])
-tr = gn.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs["Color"].default_value = (0.85, 0.9, 0.9, 1)
-gn.links.new(tr.outputs[0], gn.nodes["Material Output"].inputs["Surface"])
+tr = gn.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs["Color"].default_value = (0.8, 0.85, 0.83, 1)
+gl_ = gn.nodes.new("ShaderNodeBsdfGlossy"); gl_.inputs["Roughness"].default_value = 0.08
+fr_ = gn.nodes.new("ShaderNodeLayerWeight"); fr_.inputs["Blend"].default_value = 0.35       # more mirror at grazing angles
+sn = gn.nodes.new("ShaderNodeTexNoise"); sn.inputs["Scale"].default_value = 6; sn.inputs["Detail"].default_value = 8
+salt = gn.nodes.new("ShaderNodeMapRange"); salt.inputs["From Min"].default_value = 0.45; salt.inputs["From Max"].default_value = 0.75
+salt.inputs["To Max"].default_value = 0.18
+gn.links.new(sn.outputs["Fac"], salt.inputs["Value"])
+haze = gn.nodes.new("ShaderNodeBsdfDiffuse"); haze.inputs["Color"].default_value = (0.7, 0.7, 0.66, 1)
+m1 = gn.nodes.new("ShaderNodeMixShader"); gn.links.new(fr_.outputs["Fresnel"], m1.inputs[0])
+gn.links.new(tr.outputs[0], m1.inputs[1]); gn.links.new(gl_.outputs[0], m1.inputs[2])
+m2 = gn.nodes.new("ShaderNodeMixShader"); gn.links.new(salt.outputs["Result"], m2.inputs[0])
+gn.links.new(m1.outputs[0], m2.inputs[1]); gn.links.new(haze.outputs[0], m2.inputs[2])
+gn.links.new(m2.outputs[0], gn.nodes["Material Output"].inputs["Surface"])
 metal = D.materials.new("v8_metal"); metal.use_nodes = True
 mb = metal.node_tree.nodes["Principled BSDF"]
 mb.inputs["Metallic"].default_value = 1.0; mb.inputs["Base Color"].default_value = (0.22, 0.22, 0.21, 1)
@@ -335,10 +346,139 @@ for i, (x, y) in enumerate(((31.0, 7.2), (31.0, -7.2), (46.8, 7.2), (46.8, -7.2)
 name_m = D.materials.new("v9_name_paint"); name_m.use_nodes = True
 nb = name_m.node_tree.nodes["Principled BSDF"]; nb.inputs["Base Color"].default_value = (0.02, 0.025, 0.03, 1)
 nb.inputs["Roughness"].default_value = 0.5
-tcu = D.curves.new("v9_name", "FONT"); tcu.body = "MISS ALMA"; tcu.align_x = "CENTER"; tcu.size = 1.35 * F
+tcu = D.curves.new("v9_name", "FONT"); tcu.body = "MISS ALMA"; tcu.align_x = "CENTER"; tcu.size = 0.95 * F
 tcu.extrude = 0.004
 tob = D.objects.new("v9_name_transom", tcu); S.collection.objects.link(tob); tcu.materials.append(name_m)
 tob.location = P(48.02, 0, 3.0); tob.rotation_euler = (math.radians(90), 0, math.radians(90))
+
+# ropes and lines: curves with a round profile, twisted-strand material (they drape and cross like real rope)
+rope_m = D.materials.new("v9_rope"); rope_m.use_nodes = True; rn = rope_m.node_tree; rb2 = rn.nodes["Principled BSDF"]
+rb2.inputs["Roughness"].default_value = 0.9
+tc = rn.nodes.new("ShaderNodeTexCoord"); wv = rn.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"
+wv.bands_direction = "DIAGONAL"; wv.inputs["Scale"].default_value = 60; wv.inputs["Distortion"].default_value = 2
+rn.links.new(tc.outputs["UV"], wv.inputs["Vector"])
+cr = rn.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.16, 0.13, 0.08, 1)
+cr.color_ramp.elements[1].color = (0.42, 0.36, 0.25, 1)
+rn.links.new(wv.outputs["Fac"], cr.inputs["Fac"]); rn.links.new(cr.outputs["Color"], rb2.inputs["Base Color"])
+bp = rn.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8
+rn.links.new(wv.outputs["Fac"], bp.inputs["Height"]); rn.links.new(bp.outputs["Normal"], rb2.inputs["Normal"])
+
+
+def rope(name, pts_ft, r_ft=0.04):
+    cu = D.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r_ft * F; cu.bevel_resolution = 3
+    cu.use_fill_caps = True
+    sp = cu.splines.new("NURBS"); sp.points.add(len(pts_ft) - 1); sp.use_endpoint_u = True; sp.order_u = 3
+    for p, q in zip(sp.points, pts_ft):
+        v = P(*q); p.co = (v.x, v.y, v.z, 1)
+    o = D.objects.new(name, cu); S.collection.objects.link(o); cu.materials.append(rope_m); return o
+
+
+def coil(name, cx, cy, z, r0=0.45, r1=0.95, turns=7, r_ft=0.045, seed=0):
+    import random
+    rnd = random.Random(seed); pts = []
+    n = turns * 14
+    for i in range(n + 1):
+        t = i / n; a = t * turns * 2 * math.pi; rr = r0 + (r1 - r0) * t + rnd.uniform(-0.03, 0.03)
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a), z + r_ft + rnd.uniform(0, 0.02)))
+    pts.append((cx + r1 + 0.6, cy + 0.9, z + r_ft)); pts.append((cx + r1 + 1.6, cy + 1.5, z + r_ft))   # loose tail
+    return rope(name, pts, r_ft)
+
+
+# window frames: dark anodised aluminium round every pane (v7 windows were bare holes)
+alu = D.materials.new("v9_window_frame"); alu.use_nodes = True
+ab = alu.node_tree.nodes["Principled BSDF"]; ab.inputs["Base Color"].default_value = (0.12, 0.12, 0.11, 1)
+ab.inputs["Metallic"].default_value = 0.8; ab.inputs["Roughness"].default_value = 0.45
+for g in [o for o in D.objects if o.type == "MESH" and o.name.startswith(("glass_s", "glass_aft", "glass_f", "glass_w"))]:
+    bb = [g.matrix_world @ Vector(c) for c in g.bound_box]
+    lo = Vector([min(p[i] for p in bb) for i in range(3)]) / F; hi = Vector([max(p[i] for p in bb) for i in range(3)]) / F
+    lo.x += 24; hi.x += 24
+    thin = min(range(3), key=lambda i: hi[i] - lo[i]); w = 0.12; d = 0.36
+    a1, a2 = [i for i in range(3) if i != thin]
+    for side in (0, 1):
+        for along, across in ((a1, a2), (a2, a1)):
+            l = lo.copy(); h = hi.copy()
+            l[thin] -= d / 2; h[thin] += d / 2
+            if side == 0:
+                h[across] = lo[across] + w
+            else:
+                l[across] = hi[across] - w
+            gbox("v9_frame_%s_%d%d" % (g.name, along, side), tuple(l), tuple(h), alu)
+            # painted border outside the frame: a raised trim strip, darker cream, collects grime
+            l2 = lo.copy(); h2 = hi.copy(); l2[thin] -= 0.28 / 2; h2[thin] += 0.28 / 2
+            l2[along] -= 0.25; h2[along] += 0.25
+            if side == 0:
+                h2[across] = lo[across]; l2[across] = lo[across] - 0.25
+            else:
+                l2[across] = hi[across]; h2[across] = hi[across] + 0.25
+            gbox("v9_border_%s_%d%d" % (g.name, along, side), tuple(l2), tuple(h2), paint_dark)
+# fenders hung over the side on short lines (every working boat carries them)
+fender_m = D.materials.new("v9_fender"); fender_m.use_nodes = True
+fb = fender_m.node_tree.nodes["Principled BSDF"]; fb.inputs["Base Color"].default_value = (0.55, 0.55, 0.52, 1)
+fb.inputs["Roughness"].default_value = 0.6
+for i, x in enumerate((33.0, 40.0)):
+    for side in (1, -1):
+        f = gcyl("v9_fender_%d_%d" % (i, side), (x, side * 8.05, 2.0), (x, side * 8.05, 3.5), 0.33, fender_m, 20)
+        f.modifiers.new("round", "BEVEL").width = 0.09; f.modifiers["round"].segments = 5
+        rope("v9_fender_line_%d_%d" % (i, side), [(x, side * 8.05, 3.5), (x, side * 7.9, 4.1), (x + 0.2, side * 7.3, 4.42)], 0.02)
+
+decal_m = D.materials.new("v9_rust_decal"); decal_m.use_nodes = True; dn_ = decal_m.node_tree
+db_ = dn_.nodes["Principled BSDF"]; db_.inputs["Base Color"].default_value = (0.26, 0.11, 0.03, 1); db_.inputs["Roughness"].default_value = 0.85
+tc_ = dn_.nodes.new("ShaderNodeTexCoord"); sx_ = dn_.nodes.new("ShaderNodeSeparateXYZ"); dn_.links.new(tc_.outputs["UV"], sx_.inputs[0])
+fade = dn_.nodes.new("ShaderNodeMapRange"); fade.inputs["From Min"].default_value = 0.0; fade.inputs["From Max"].default_value = 1.0
+fade.inputs["To Min"].default_value = 0.0; fade.inputs["To Max"].default_value = 1.0
+dn_.links.new(sx_.outputs["Y"], fade.inputs["Value"])                     # strongest at the top (the fitting), fading down
+cen = dn_.nodes.new("ShaderNodeMath"); cen.operation = "PINGPONG"; cen.inputs[1].default_value = 0.5
+dn_.links.new(sx_.outputs["X"], cen.inputs[0])                            # 0 at edges, 0.5 at centre
+cw = dn_.nodes.new("ShaderNodeMapRange"); cw.inputs["From Min"].default_value = 0.05; cw.inputs["From Max"].default_value = 0.45
+dn_.links.new(cen.outputs[0], cw.inputs["Value"])
+nz_ = dn_.nodes.new("ShaderNodeTexNoise"); nz_.inputs["Scale"].default_value = 6; nz_.inputs["Detail"].default_value = 10
+mp_ = dn_.nodes.new("ShaderNodeMapping"); mp_.inputs["Scale"].default_value = (8, 0.6, 1)
+dn_.links.new(tc_.outputs["UV"], mp_.inputs["Vector"]); dn_.links.new(mp_.outputs["Vector"], nz_.inputs["Vector"])
+nr = dn_.nodes.new("ShaderNodeMapRange"); nr.inputs["From Min"].default_value = 0.4; nr.inputs["From Max"].default_value = 0.65
+dn_.links.new(nz_.outputs["Fac"], nr.inputs["Value"])
+a1_ = dn_.nodes.new("ShaderNodeMath"); a1_.operation = "MULTIPLY"; dn_.links.new(fade.outputs["Result"], a1_.inputs[0])
+dn_.links.new(cw.outputs["Result"], a1_.inputs[1])
+a2_ = dn_.nodes.new("ShaderNodeMath"); a2_.operation = "MULTIPLY"; dn_.links.new(a1_.outputs[0], a2_.inputs[0])
+dn_.links.new(nr.outputs["Result"], a2_.inputs[1])
+dn_.links.new(a2_.outputs[0], db_.inputs["Alpha"])
+
+
+def rust_decal(x, z, side, w=0.35, h=2.2, objs=("hull", "house")):
+    """a rust run below a fitting: a small plane on the actual surface found by ray cast from outside"""
+    best = None
+    for n in objs:
+        ob = D.objects.get(n)
+        if not ob:
+            continue
+        mi = ob.matrix_world.inverted()
+        o_ = mi @ P(x, side * 14, z); d_ = (mi.to_3x3() @ Vector((0, -side, 0))).normalized()
+        hit, loc, nor, _ = ob.ray_cast(o_, d_)
+        if hit:
+            wl_, wn = ob.matrix_world @ loc, (ob.matrix_world.to_3x3() @ nor).normalized()
+            dist = (wl_ - P(x, side * 14, z)).length
+            if best is None or dist < best[0]:
+                best = (dist, wl_, wn)
+    if not best:
+        return
+    _, loc, nor = best
+    bpy.ops.mesh.primitive_plane_add(size=1); pl = bpy.context.object; pl.name = "v9_rust_run"
+    pl.scale = (w * F, h * F, 1); pl.rotation_euler = nor.to_track_quat("Z", "Y").to_euler()
+    pl.location = loc + nor * 0.004 - Vector((0, 0, h * F / 2))
+    pl.data.materials.append(decal_m)
+
+
+import random as _r
+_rr = _r.Random(7)
+for side in (1, -1):
+    for x in (30.5, 34.5, 38.5, 42.5, 46.0):          # scuppers at deck level
+        gcyl("v9_scupper", (x, side * 8.3, 1.75), (x, side * 7.4, 1.75), 0.12, alu, 12)
+        rust_decal(x, 1.7, side, 0.3, _rr.uniform(1.0, 1.6))
+    for x in (31.0, 38.5, 46.8, 24.0, 16.0, 9.0, 4.0):  # cleats, chainplates and fastenings along the sheer
+        rust_decal(x + _rr.uniform(-0.4, 0.4), 4.2 if x > 28 else 5.9, side, _rr.uniform(0.2, 0.45), _rr.uniform(1.5, 3.2))
+    for x in (21.9, 26.6, 9.4):                         # under the portholes
+        rust_decal(x + 0.2, 6.5 if x > 12 else 4.25, side, 0.3, _rr.uniform(1.0, 2.0))
+    for x in (12.0, 19.0, 35.5, 43.0):                  # random weeping fastenings
+        rust_decal(x, _rr.uniform(2.0, 3.6), side, 0.18, _rr.uniform(0.8, 1.6))
 
 o = D.objects.get("i_dcab")
 if o:
@@ -540,39 +680,6 @@ life("life_jacket", 17.75, -4.9, z=6.3, yaw=90)
 life("binoculars", 13.9, 2.0, yaw=20)
 life("seadogs_compass", 13.9, 3.0, yaw=0)
 
-# ropes and lines: curves with a round profile, twisted-strand material (they drape and cross like real rope)
-rope_m = D.materials.new("v9_rope"); rope_m.use_nodes = True; rn = rope_m.node_tree; rb2 = rn.nodes["Principled BSDF"]
-rb2.inputs["Roughness"].default_value = 0.9
-tc = rn.nodes.new("ShaderNodeTexCoord"); wv = rn.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"
-wv.bands_direction = "DIAGONAL"; wv.inputs["Scale"].default_value = 60; wv.inputs["Distortion"].default_value = 2
-rn.links.new(tc.outputs["UV"], wv.inputs["Vector"])
-cr = rn.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].color = (0.16, 0.13, 0.08, 1)
-cr.color_ramp.elements[1].color = (0.42, 0.36, 0.25, 1)
-rn.links.new(wv.outputs["Fac"], cr.inputs["Fac"]); rn.links.new(cr.outputs["Color"], rb2.inputs["Base Color"])
-bp = rn.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8
-rn.links.new(wv.outputs["Fac"], bp.inputs["Height"]); rn.links.new(bp.outputs["Normal"], rb2.inputs["Normal"])
-
-
-def rope(name, pts_ft, r_ft=0.04):
-    cu = D.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r_ft * F; cu.bevel_resolution = 3
-    cu.use_fill_caps = True
-    sp = cu.splines.new("NURBS"); sp.points.add(len(pts_ft) - 1); sp.use_endpoint_u = True; sp.order_u = 3
-    for p, q in zip(sp.points, pts_ft):
-        v = P(*q); p.co = (v.x, v.y, v.z, 1)
-    o = D.objects.new(name, cu); S.collection.objects.link(o); cu.materials.append(rope_m); return o
-
-
-def coil(name, cx, cy, z, r0=0.45, r1=0.95, turns=7, r_ft=0.045, seed=0):
-    import random
-    rnd = random.Random(seed); pts = []
-    n = turns * 14
-    for i in range(n + 1):
-        t = i / n; a = t * turns * 2 * math.pi; rr = r0 + (r1 - r0) * t + rnd.uniform(-0.03, 0.03)
-        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a), z + r_ft + rnd.uniform(0, 0.02)))
-    pts.append((cx + r1 + 0.6, cy + 0.9, z + r_ft)); pts.append((cx + r1 + 1.6, cy + 1.5, z + r_ft))   # loose tail
-    return rope(name, pts, r_ft)
-
-
 coil("v9_rope_coil_deck", 42.2, -2.6, 1.38, seed=1)
 coil("v9_rope_coil_bow", 4.5, 0.8, 6.95, r0=0.3, r1=0.7, turns=5, r_ft=0.035, seed=2)
 rope("v9_rope_ladder", [(31.2, -4.9, 9.0), (31.3, -4.7, 6.5), (31.5, -4.4, 3.5), (31.9, -4.0, 1.5), (32.6, -3.6, 1.38),
@@ -587,12 +694,13 @@ S.cycles.use_denoising = True; S.cycles.max_bounces = 6
 S.view_settings.view_transform = "AgX"; S.view_settings.look = "AgX - Medium High Contrast"
 w = D.worlds.new("v8_sky"); S.world = w; w.use_nodes = True
 sky = w.node_tree.nodes.new("ShaderNodeTexSky"); sky.sky_type = "NISHITA"
-sky.air_density = 1.2; sky.dust_density = 1.2; sky.sun_disc = False; sky.sun_elevation = math.radians(22); sky.sun_rotation = math.radians(130); sky.altitude = 2
+SUN_EL, SUN_AZ = 48, 300
+sky.air_density = 1.0; sky.dust_density = 0.15; sky.sun_disc = False; sky.sun_elevation = math.radians(SUN_EL); sky.sun_rotation = math.radians(SUN_AZ); sky.altitude = 2
 w.node_tree.links.new(sky.outputs[0], w.node_tree.nodes["Background"].inputs["Color"])
-w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.35
-sun_d = D.lights.new("sun", "SUN"); sun_d.energy = 3.5; sun_d.angle = math.radians(1.5); sun_d.color = (1.0, 0.9, 0.78)
+w.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.45
+sun_d = D.lights.new("sun", "SUN"); sun_d.energy = 5.0; sun_d.angle = math.radians(0.8); sun_d.color = (1.0, 0.95, 0.88)
 sun = D.objects.new("sun", sun_d); S.collection.objects.link(sun)
-sun.rotation_euler = (math.radians(90 - 22), 0, math.radians(130 + 90))
+sun.rotation_euler = (math.radians(90 - SUN_EL), 0, math.radians(SUN_AZ + 90))
 
 
 def area(name, loc_ft, aim_ft, size_ft, watts, rgb):
@@ -628,12 +736,28 @@ bpy.ops.mesh.primitive_plane_add(size=1)
 sea = bpy.context.object; sea.name = "v8_sea"; sea.location = (0, 0, 0)
 oc = sea.modifiers.new("ocean", "OCEAN"); oc.geometry_mode = "GENERATE"; oc.size = 1.0
 oc.spatial_size = 60; oc.resolution = 14; oc.repeat_x = 6; oc.repeat_y = 6
-oc.wave_scale = 0.35; oc.wind_velocity = 7; oc.choppiness = 1.0; oc.random_seed = 3
+oc.wave_scale = 0.7; oc.wind_velocity = 13; oc.choppiness = 2.0; oc.random_seed = 3; oc.wave_scale_min = 0.01
+oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.0; oc.resolution = 18; oc.spatial_size = 40
 sea.location = (-180, -180, 0)               # 6 x 60 m tiles centred on the boat
 wm = D.materials.new("v8_water"); wm.use_nodes = True
 wb = wm.node_tree.nodes["Principled BSDF"]
-wb.inputs["Base Color"].default_value = (0.006, 0.03, 0.035, 1); wb.inputs["Roughness"].default_value = 0.04
+wb.inputs["Base Color"].default_value = (0.004, 0.035, 0.032, 1); wb.inputs["Roughness"].default_value = 0.03
+fa = wm.node_tree.nodes.new("ShaderNodeAttribute"); fa.attribute_name = "foam"
+fr = wm.node_tree.nodes.new("ShaderNodeMapRange"); fr.inputs["From Min"].default_value = 0.8; fr.inputs["From Max"].default_value = 1.0
+wm.node_tree.links.new(fa.outputs["Fac"], fr.inputs["Value"])
+fm2 = wm.node_tree.nodes.new("ShaderNodeMix"); fm2.data_type = "RGBA"
+fm2.inputs["A"].default_value = (0.004, 0.035, 0.032, 1); fm2.inputs["B"].default_value = (0.8, 0.85, 0.85, 1)
+wm.node_tree.links.new(fr.outputs["Result"], fm2.inputs["Factor"]); wm.node_tree.links.new(fm2.outputs["Result"], wb.inputs["Base Color"])
+frr = wm.node_tree.nodes.new("ShaderNodeMapRange"); frr.inputs["To Min"].default_value = 0.06; frr.inputs["To Max"].default_value = 0.6
+wm.node_tree.links.new(fr.outputs["Result"], frr.inputs["Value"]); wm.node_tree.links.new(frr.outputs["Result"], wb.inputs["Roughness"])
 wb.inputs["IOR"].default_value = 1.33
+cn = wm.node_tree.nodes.new("ShaderNodeTexNoise"); cn.inputs["Scale"].default_value = 3.0; cn.inputs["Detail"].default_value = 12
+cn.inputs["Roughness"].default_value = 0.6
+cm = wm.node_tree.nodes.new("ShaderNodeMapping"); cm.inputs["Scale"].default_value = (1.0, 2.2, 1.0)
+gp = wm.node_tree.nodes.new("ShaderNodeNewGeometry")
+wm.node_tree.links.new(gp.outputs["Position"], cm.inputs["Vector"]); wm.node_tree.links.new(cm.outputs["Vector"], cn.inputs["Vector"])
+cb_ = wm.node_tree.nodes.new("ShaderNodeBump"); cb_.inputs["Strength"].default_value = 0.7; cb_.inputs["Distance"].default_value = 0.05
+wm.node_tree.links.new(cn.outputs["Fac"], cb_.inputs["Height"]); wm.node_tree.links.new(cb_.outputs["Normal"], wb.inputs["Normal"])
 sea.data.materials.append(wm)
 for p in sea.data.polygons:
     p.use_smooth = True
@@ -668,7 +792,7 @@ vm = ct.nodes.new("CompositorNodeMixRGB"); vm.blend_type = "MULTIPLY"
 vr = ct.nodes.new("CompositorNodeMapRange"); vr.inputs["To Min"].default_value = 0.55; vr.inputs["To Max"].default_value = 1.0
 gt = D.textures.new("film_grain", "NOISE")
 tx = ct.nodes.new("CompositorNodeTexture"); tx.texture = gt
-gm = ct.nodes.new("CompositorNodeMixRGB"); gm.blend_type = "OVERLAY"; gm.inputs["Fac"].default_value = 0.06
+gm = ct.nodes.new("CompositorNodeMixRGB"); gm.blend_type = "OVERLAY"; gm.inputs["Fac"].default_value = 0.09
 co = ct.nodes.new("CompositorNodeComposite")
 L = ct.links.new
 L(rl.outputs["Image"], gl.inputs["Image"]); L(gl.outputs["Image"], ld.inputs["Image"])
@@ -677,7 +801,7 @@ L(ld.outputs["Image"], vm.inputs[1]); L(vr.outputs["Value"], vm.inputs[2])
 cb = ct.nodes.new("CompositorNodeColorBalance"); cb.correction_method = "LIFT_GAMMA_GAIN"
 L(vm.outputs["Image"], cb.inputs["Image"]); L(cb.outputs["Image"], gm.inputs[1])
 L(tx.outputs["Color"], gm.inputs[2]); L(gm.outputs["Image"], co.inputs["Image"])
-GRADE = {"interior": ((1.02, 1.02, 1.0), (1.0, 0.97, 0.78)), "exterior": ((1.06, 1.06, 1.03), (1.0, 0.97, 0.85))}  # lift, gain
+GRADE = {"interior": ((1.02, 1.02, 1.0), (1.0, 0.97, 0.78)), "exterior": ((1.05, 1.05, 1.06), (0.98, 0.99, 1.0))}  # lift, gain
 
 # ---------------- 4. cameras and render ----------------
 SHOTS = [  # name, location, look at, lens, exposure, resolution
