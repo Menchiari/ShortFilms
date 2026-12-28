@@ -244,3 +244,5 @@ Read as: confirms the draft 14 swap. Teddy drives the plan and speaks the long p
 "how does he get the gun again? What if the gun was wet and not every shot fired? Should it be a revolver?"
 
 "then we might need a close up of the gun being put down probably, not sure, I'll lyk once I see the new animatic"
+
+"I still want it to feel like the camera is a real 35mm camera, and those cameras are hard to move (they either need tracks, or on tripod, or rigs, underwater can be held with scuba gear). Think, then show me the animatic when it's done"
