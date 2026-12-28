@@ -69,12 +69,12 @@ def image(mname, old, path):
         if n.type == "TEX_IMAGE" and n.image and old in n.image.name: n.image = im
 image("wh_sounder", "sounder", "textures/wheelhouse_v22/sounder.jpg"); bsdf("wh_sounder").inputs["Emission Strength"].default_value = .42
 image("wh_dial_face", "dial", "textures/wheelhouse_v22/dial.jpg"); bsdf("wh_dial_face").inputs["Emission Strength"].default_value = .03
-CASE = mat("instrument_grey", (.112, .124, .108), (.070, .078, .067), (.34, .58), 0, .15, 5, (.24, .24, .20), .05); CASE2 = mat("instrument_dark", (.050, .056, .050), (.028, .032, .029), (.35, .6), 0, .25, 9, (.20, .20, .17), .40)
-CHROME = mat("worn_chrome", (.62, .61, .57), (.40, .39, .35), (.10, .30), 1., .12, 7, dirt=.45); ALU = mat("aluminium_old", (.42, .41, .38), (.25, .24, .21), (.32, .62), .75, .30, 8, (.60, .59, .55), .42)
+CASE = mat("instrument_grey", (.112, .124, .108), (.070, .078, .067), (.34, .58), 0, .15, 5, (.24, .24, .20), .05); CASE2 = mat("instrument_dark", (.050, .056, .050), (.028, .032, .029), (.35, .6), 0, .12, 6, (.14, .14, .12), .04)
+CHROME = mat("worn_chrome", (.62, .61, .57), (.40, .39, .35), (.10, .30), 1., .12, 7, dirt=.45); ALU = mat("aluminium_old", (.40, .39, .355), (.27, .255, .22), (.32, .62), .55, .20, 4, (.17, .10, .05), .06)
 BLACK = mat("black_knob", (.012, .012, .012), (.022, .021, .019), (.16, .36), 0, .10, 12); TANW = mat("dash_edge_wood", (.200, .138, .082), (.070, .046, .028), (.55, .85), 0, .7, 5, (.34, .29, .21), .24, stretch=(1, .10, 1))
 FRAME = mat("frame_old_alloy", (.255, .240, .195), (.150, .135, .105), (.45, .8), .15, .55, 16, (.42, .41, .37), .46); MOULD = mat("window_mould", (.020, .024, .014), (.050, .046, .028), (.7, .95), 0, .6, 40, dirt=0); BOLT = mat("frame_bolt", (.24, .19, .13), (.11, .07, .04), (.4, .7), .7, .3, 90)
 for n, f in (("wh_wall_fwd", .52), ): tone(n, (.50, .46, .35), f)
-tone("wh_dash_front", (.030, .036, .034), .72); tone("v14_panel_grey", (.050, .060, .054), .72); grp("v14_panel_grey", salt=.35); grp("wh_window_alloy", salt=.5)
+grp("v8_glass", salt=.12); tone("wh_dash_front", (.030, .036, .034), .72); tone("v14_panel_grey", (.050, .060, .054), .72); grp("v14_panel_grey", salt=.35); grp("wh_window_alloy", salt=.5)
 for m in D.materials:
     if m.name.startswith("v14_lens"): b = bsdf(m.name); b.inputs["Emission Strength"].default_value *= .035; b.inputs["Emission Color"].default_value = [.35 + .65 * v for v in b.inputs["Emission Color"].default_value[:3]] + [1]; c = b.inputs["Base Color"].default_value; b.inputs["Base Color"].default_value = (c[0] * .055 + .022, c[1] * .045 + .018, c[2] * .04 + .013, 1); b.inputs["Roughness"].default_value = .38
     if m.name.startswith("wh_dial") and m.name != "wh_dial_face": tone(m.name, (.34, .32, .25), .6)
@@ -168,9 +168,9 @@ for zz, rr in ((12.60, .312), (12.98, .306)): lathe("column_strap", [(-.03, rr -
 use(O["wh_throttle"], CHROME); [use(o, BLACK) for o in O if o.name.startswith("wh_throttle_ball")]; [use(o, CHROME) for o in O if o.name.startswith(("wh_throttle_arm", "wh_throttle_hub"))]; lathe("throttle_drum", [(-.10, .0), (-.10, .20), (-.07, .23), (.05, .23), (.08, .20), (.08, .15), (.13, .13), (.13, 0)], (17.30, .98, 12.86), (0, -1, 0), CHROME, 36)
 for o in O:
     if o.name.startswith("wh_rad_case"): use(o, CASE if o.name[-1] in "14e" else CASE2)
-GL = mat("crt_glass", (.010, .017, .014), (.022, .032, .025), (.04, .16), 0, 0, 3, emit=((.30, .55, .40), .012), dirt=0); px, py, pz = 17.755, 2.62, 13.125
-def crt(u, v): a, b_ = u - .5, v - .5; return (px + .035 - .16 * (a * a + b_ * b_) + (.5 - u) * .10 * 1.0, py + a * .74, pz + b_ * .60)
-sheet("crt_glass", crt, 16, 12, GL, .002); l = O["NL_plotter_screen"]; l.data.color = (.55, 1., .68); shift(l, .12)
+GL = mat("crt_glass", (.010, .017, .014), (.022, .032, .025), (.04, .16), 0, 0, 3, emit=((.30, .55, .40), .012), dirt=0); px, py, pz = 17.605, 2.637, 13.10
+def crt(u, v): a, b_ = u - .5, v - .5; return (px - .13 * (a * a + b_ * b_) + .145 * a * .56, py + a * .56, pz + b_ * .48)
+sheet("crt_glass", crt, 16, 12, GL, .002); l = O["NL_plotter_screen"]; l.data.color = (.55, 1., .68); shift(l, .02)
 hide("glow_prop_chart_plotter_*", "s_foamcup", "s_foamcup.001", "binoculars*", "wh_red_box", "wh_drop_1", "wh_drop_3", "wh_loop_2")
 hide(*["r_cable.%03d" % k for k in (11, 13, 14, 16, 18)])
 tube("crt_cord", helix((17.86, 2.20, 13.44), (17.84, 2.12, 12.72), .040, 15), .011, mat("cord_pale", (.42, .40, .33)), 6); box("crt_handle", (17.15, 2.72, 13.60), (.30, .92, .07), CASE, -8, 0, .025); [box("crt_handle_foot", (17.15, y, 13.55), (.26, .10, .10), CASE, -8, 0, .02) for y in (2.32, 3.12)]
@@ -236,9 +236,9 @@ obj("dash_edge", V, [(i * 7 + j, i * 7 + j + 1, (i + 1) * 7 + j + 1, (i + 1) * 7
 hide("seat_tape*"); SB = bvh(["seat_back"]); TB, TT = mat("chair_tape_blue", (.028, .068, .125), (.085, .125, .155), (.12, .45), 0, .9, 13, dirt=.5), mat("chair_tape_tan", (.215, .140, .055), (.12, .075, .030), (.25, .55), 0, .8, 26, dirt=.4)
 def strap(y, w, a0, a1, m, sd, skew=0):
     def f(i, j):
-        th = math.radians(a0 + (a1 - a0) * j + 5 * mn.noise(Vector((i * 5, sd, j > .5)))); d = Vector((math.sin(th), 0, math.cos(th))); yy = y + (i - .5) * w + skew * (j - .5) + .012 * mn.noise(Vector((j * 6, sd, 2))); h = SB.ray_cast(P(*(Vector((19.72, yy, 12.42)) + d * 1.4)), -d); q = Vector(ft(h[0])) if h[0] else Vector((19.72, yy, 12.42)) + d * .25
+        th = math.radians(a0 + (a1 - a0) * j + 5 * mn.noise(Vector((i * 3, sd, j * 2)))); d = Vector((math.sin(th), 0, math.cos(th))); yy = y + (i - .5) * w + skew * (j - .5) + .012 * mn.noise(Vector((j * 6, sd, 2))); h = SB.ray_cast(P(*(Vector((19.72, yy, 12.42)) + d * 1.4)), -d); q = Vector(ft(h[0])) if h[0] else Vector((19.72, yy, 12.42)) + d * .25
         return q + d * (.010 + .016 * abs(mn.noise(Vector((i * 6, j * 9, sd)))) + .010 * abs(mn.noise(Vector((i * 17, j * 20, sd)))))
-    return sheet("chair_tape", f, 14, 26, m, .003)
+    return sheet("chair_tape", f, 20, 40, m, .003)
 strap(-.42, .30, -62, 98, TB, 1., .05); strap(-.30, .17, -30, 112, TB, 6., -.07); strap(-.02, .34, -20, 72, TT, 3., .03); strap(.55, .16, -40, 58, mat("chair_tape_grey", (.17, .17, .16), (.10, .10, .09), (.25, .55), .2, .7, 26), 12., -.05)
 
 # ---------------- port side: the big chart, with everything on it ----------------
@@ -325,7 +325,7 @@ o = obj("crumbs", V, Fc, CR, False); o.data.polygons.foreach_set("material_index
 # ---------------- hard sun through the side windows: window-shaped patches, one light each, day only ----------------
 def patch(name, a, b, size, w, col=(1., .80, .52)):
     l = D.lights.new(name, "SPOT"); l.energy = w; l.color = col; l.spot_size = math.radians(size); l.spot_blend = .06; l.use_square = True; l.shadow_soft_size = .012; o = O.new(name, l); D.collections["DAY_ONLY"].objects.link(o); o.location = P(*a); o.rotation_euler = (P(*b) - P(*a)).to_track_quat("-Z", "Y").to_euler()
-patch("cockpit_sun_wall", (20.4, -5.2, 14.75), (18.5, 5.6, 12.75), 11, 1700); patch("cockpit_sun_table", (21.2, -5.2, 14.9), (19.2, 4.9, 11.9), 9, 1500); patch("cockpit_sun_dash", (20.9, -5.0, 14.7), (16.6, 1.25, 13.0), 9, 1300); patch("cockpit_sun_chart", (20.6, 5.2, 14.7), (17.0, -3.4, 12.6), 8, 700)
+patch("cockpit_sun_wall", (20.4, -5.2, 14.75), (18.5, 5.6, 12.75), 11, 1700); patch("cockpit_sun_table", (21.2, -5.2, 14.9), (19.2, 4.9, 11.9), 9, 1500); patch("cockpit_sun_dash", (20.9, -5.0, 14.7), (16.6, 1.25, 13.0), 9, 1300); patch("cockpit_sun_chart", (20.6, 5.2, 14.7), (17.0, -3.4, 12.6), 8, 700); patch("cockpit_sun_pillar", (20.9, -5.0, 14.6), (17.7, 4.05, 14.25), 7, 1500)
 
 # ---------------- his frame's camera, and the file ----------------
 cd = D.cameras.new("cam_cockpit_front"); cam = O.new("cam_cockpit_front", cd); D.collections["CAMERAS"].objects.link(cam); cam.location = P(23.55, .12, 14.05); cam.rotation_euler = (P(17, .12, 13.22) - cam.location).to_track_quat("-Z", "Y").to_euler(); cd.lens = 21.5; cd.clip_start = .02
