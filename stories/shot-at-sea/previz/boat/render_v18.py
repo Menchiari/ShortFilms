@@ -17,4 +17,5 @@ for n in a[2].split(","):
         S.world = D.worlds["v9_hdri_sea" if ext else "v8_sky"]; O["sun"].hide_render = ext; q = O["sun_sea"]; q.hide_render = not ext; q.rotation_mode = "QUATERNION"; q.rotation_quaternion = Vector(cam["sun"]).to_track_quat("-Z", "Y") if "sun" in cam else sun0
         for o in O:
             if o.name.startswith(("port_glow", "i_portlight")): o.hide_render = ext
+    if S.node_tree.nodes.get("FILM DUST"): S.frame_set(1 + sum(map(ord, n)) % 200)      # its own piece of film dirt for each shot
     S.render.resolution_x, S.render.resolution_y = int(cam["res"][0]), int(cam["res"][1]); S.render.filepath = "%s/v18_%s.png" % (a[0], n); bpy.ops.render.render(write_still=True, scene=S.name); print("RENDERED", n, flush=True)

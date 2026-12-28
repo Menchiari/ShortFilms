@@ -43,11 +43,17 @@ Leonard's approval. One ledger file per set (`CREDITS_<date>.md`): job ids and r
    frame, dried spray rings, wiper arc, real drops outside (`glass_lens_v22.py`, one DIRT value).
 6. Cloth, nets and jackets are simulated against the set, never placed as flat shapes.
 
+**Sea and horizon**
+- Water past the modelled waves must reflect the sky (`v23_sea_far` in `fixes_v23.py`): a matte sheet draws a dark band
+  at the horizon. The last kilometers fade into the sky. Check the horizon in every light: day, sunset, dusk, night.
+
 **Compare and lens**
 - Render the set from the same camera as his Midjourney frame, put both side by side, list every difference, fix the
   biggest first. Shapes and proportions (window size, wall thickness) before color.
 - Vintage Canon FD look: compositor group `FD_LENS` (Glow, Veil, Halation, Warmth, Corner) in every scene, plus barrel
   distortion, color fringe, f-stop and eight iris blades on the camera.
+- Film dust and scratches: node `FILM DUST`, one Dust dial per scene (0 = clean). Night exposure multiplies it: set it lower.
+- Screens: property `SCREENS` on each scene turns them all up or down.
 
 **Light**
 - Anything lit at night (bulb, screen, button, ship light) has its own area light.
