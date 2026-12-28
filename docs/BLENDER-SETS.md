@@ -27,6 +27,8 @@ Leonard's approval. One ledger file per set (`CREDITS_<date>.md`): job ids and r
   boat type cost several versions.
 - Model structure in Blender. Generated meshes are for props only: they come as closed shells, with no
   interior and unreliable proportions.
+- A prop the actor touches or the camera sees close (ship wheel, chair) is modelled in real parts, not generated.
+  Example: `wheel_v19.py`.
 - One unit system, one origin, one helper from set coordinates to Blender (`P(x, y, z)` in `refit_v18.py`).
 - Bevel every edge. No two faces in the same plane: run `zfight_check.py`.
 
@@ -81,6 +83,9 @@ and skies: https://polyhaven.com (CC0).
   Midjourney frame: lens, film stock and grade only.
 - Name the objects that must stay, per angle. Say what must not come from image 2: people, set, composition.
 - One frame per model per shot. A second try is a new request.
+- Sunburst takes the lens strongly (soft edges, vignette, glow) and adds rust and peeling paint. Seedream 5.5 stays
+  closer to the render, with less lens, and can add black bars.
+- Submit at most 8 jobs at once. Upload links expire: ask for them when the render is ready.
 - Leonard picks the image models. Generations go into the project's `REFS` folder, one subfolder per set version.
 - The render decides consistency between angles. AI frames can drift in small details: check each one against
   its render before using it as a start frame.
