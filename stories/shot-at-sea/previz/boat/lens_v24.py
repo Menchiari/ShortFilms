@@ -20,6 +20,10 @@ g = D.node_groups.new("fd_barrel_on_active_camera", "GeometryNodeTree"); g.is_mo
 gi, go, ac, oi, tr = [g.nodes.new(t) for t in ("NodeGroupInput", "NodeGroupOutput", "GeometryNodeInputActiveCamera", "GeometryNodeObjectInfo", "GeometryNodeTransform")]; oi.transform_space = "RELATIVE"
 g.links.new(ac.outputs[0], oi.inputs["Object"]); g.links.new(gi.outputs[0], tr.inputs["Geometry"]); g.links.new(oi.outputs["Location"], tr.inputs["Translation"]); g.links.new(oi.outputs["Rotation"], tr.inputs["Rotation"]); g.links.new(tr.outputs[0], go.inputs[0]); o.modifiers.new("fd_barrel", "NODES").node_group = g
 
+# the blue tape on the chair: sun-bleached, greyer and darker, so it does not shout through this color
+for q in D.materials["v23_chair_tape_blue"].node_tree.nodes:
+    if q.type == "MIX" and q.data_type == "RGBA": q.inputs[6].default_value, q.inputs[7].default_value = (.020, .034, .054, 1), (.050, .062, .072, 1)
+
 # ---------------- after the camera ----------------
 def fd_group():
     g = D.node_groups.new("FD_LENS_V24", "CompositorNodeTree"); I = g.interface; I.new_socket("Image", in_out="INPUT", socket_type="NodeSocketColor"); I.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
