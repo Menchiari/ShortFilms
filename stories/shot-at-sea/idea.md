@@ -236,3 +236,11 @@ Read as: confirms the draft 14 swap. Teddy drives the plan and speaks the long p
 * sh90c as a standalone shot is great
 * sh110b more pause at the very end of the shot. must be able to see ray in the scene
 ```
+
+## 2026-12-28, Leonard while animatic v7 was being made (verbatim)
+
+"why are you changing so many things I didn't ask to change? Also, why those blobs are so close to human figures? I don't want you to do acting I just need you to outline where the actors are"
+
+"how does he get the gun again? What if the gun was wet and not every shot fired? Should it be a revolver?"
+
+"then we might need a close up of the gun being put down probably, not sure, I'll lyk once I see the new animatic"
