@@ -129,7 +129,8 @@ follows these rules. They override habits and defaults.
 
 - `PIPELINE.md`: the process, stage by stage.
 - `docs/PROMPTING.md`: how every prompt is built. `docs/`: storage and editing, Higgsfield,
-  framerate, website. `docs/reference/`: source material.
+  framerate, website, Blender sets (`docs/BLENDER-SETS.md`: a location seen from many angles).
+  `docs/reference/`: source material.
 - `templates/film/`: skeleton copied by `python3 tools/filmtool.py new "Title"`.
 - `films/<id>-<slug>/`: one folder per film.
 - `stories/<slug>/`: story development, one folder per idea.

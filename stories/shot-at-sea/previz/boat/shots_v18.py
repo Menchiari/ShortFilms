@@ -1,0 +1,18 @@
+# The animatic's setups, in order. Run by refit_v18.py, or alone on the v18 file through render_v18.py (it re-reads this list).
+U_ = "cam_ext_quarter"
+shot("sh010a", U_, "UNDERWATER", (62.0, 5.6, zf + 3.0), (60.2, 8.1, zf + 2.55), 34, 1.0, 0, None, "SH010 the drop: the transmitter on the top bale")
+shot("sh010b", U_, "UNDERWATER", (61.7, 4.7, zf + 1.35), (60.3, 6.8, zf + 1.0), 30, 1.0, 8, None, "SH010 the drop: the lashing is cut")
+shot("sh010c", U_, "UNDERWATER", (64.0, 13.0, -33), (52.0, .5, -7), 21, .8, -10, None, "SH010 the drop: the bales rise to the boat")
+shot("sh015", U_, "Scene", (38, 118, 2.6), (24.5, 0, 9.0), 40, .15, 0, (.45, -.62, -.50), "SH015 the boat")
+shot("sh020", "cam_flybridge_aft", "Scene", (25.6, 3.2, 14.9), (40.5, -2.2, 3.2), 24, .45, 7, None, "SH020 wreck divers: the rail and the cockpit below")
+shot("sh030", "cam_frame06", "Scene", None, None, None, .4, 0, None, "SH030 the plan")
+shot("sh040", "cam_cockpit", "Scene", (46.6, 1.2, 5.9), (29.0, -2.4, 5.6), 25, 0., 0, None, "SH040 the count")
+shot("sh050", U_, "UNDERWATER", (55.6, 9.0, -4.6), (48.4, .6, -.9), 20, .7, 13, None, "SH050 the keys came up: under the stern")
+shot("sh060", "cam_cockpit", "Scene", (51.6, -7.6, 2.3), (49.3, 3.4, 1.9), 23, .1, -14, None, "SH060 two shots: the swim platform")
+shot("sh070", "cam_cockpit", "Scene", (38.6, -1.6, 4.4), (29.0, 2.6, 4.6), 26, .1, -9, None, "SH070 the shadow")
+shot("sh080", "cam_frame17", "Scene", None, None, None, 1.0, 0, None, "SH080 the towel")
+shot("sh090", "cam_cockpit", "SUNSET", (39.6, -4.6, 3.6), (31.3, -5.6, 6.6), 24, 1.3, 4, None, "SH090 eight rungs")
+shot("sh100a", "cam_frame14", "DUSK", None, None, None, .7, 3, None, "SH100 wires")
+shot("sh100b", "cam_frame14", "DUSK", (22.4, 3.3, 13.9), (17.9, -3.8, 13.3), 27, .7, -2, None, "SH100 the engines catch")
+shot("sh100c", "cam_frame16", "DUSK", None, None, None, .7, -2, None, "SH100 waiting")
+shot("sh110", "cam_frame14", "NIGHT", (23.3, 4.7, 14.4), (18.4, -2.2, 12.8), 23, 3.2, -6, None, "SH110 one")
