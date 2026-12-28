@@ -39,8 +39,15 @@ Leonard's approval. One ledger file per set (`CREDITS_<date>.md`): job ids and r
 3. Wear with a cause: rust below fastenings, drips below openings, dirt in corners, worn paint where hands go.
 4. Muted color. One shared node group fades and ages every surface (`AGE_salt_and_fade`), a second one ages
    paper (`AGE_paper`). Two value nodes, FADE and SALT, control the whole set.
-5. Frames around every window, thickness on every panel, dark real metal.
+5. Frames around every window, thickness on every panel, dark real metal. Dirty glass: grime grown in from the
+   frame, dried spray rings, wiper arc, real drops outside (`glass_lens_v22.py`, one DIRT value).
 6. Cloth, nets and jackets are simulated against the set, never placed as flat shapes.
+
+**Compare and lens**
+- Render the set from the same camera as his Midjourney frame, put both side by side, list every difference, fix the
+  biggest first. Shapes and proportions (window size, wall thickness) before color.
+- Vintage Canon FD look: compositor group `FD_LENS` (Glow, Veil, Halation, Warmth, Corner) in every scene, plus barrel
+  distortion, color fringe, f-stop and eight iris blades on the camera.
 
 **Light**
 - Anything lit at night (bulb, screen, button, ship light) has its own area light.
