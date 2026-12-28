@@ -211,3 +211,28 @@ Read as: after the distress call he faints again; a time jump; on the floor he b
 I like it that way, much better. I like that Teddy is the asshole and Brendt is a bit more shy and a bit less sure about all this since he's younger.
 ```
 Read as: confirms the draft 14 swap. Teddy drives the plan and speaks the long plan line; Brandt is younger, quieter, unsure. Open: the long line as pasted opens "It's not your decision, Teddy" while Teddy speaks it.
+
+## Leonard, notes on animatic v6 (2026-12-28), verbatim
+
+```
+* Overall way too long, pauses too long, you can figure out how to cut when needed, still keep the pacing like Jaws or the Sorcerer from the 70s
+* Instead of 3D boxes, can't you use a composited "blob shape" so you can change shapes (for example when he falls in the water he would be curved, not a static box)
+
+
+* sh010 Not sure I like it. Perhaps we should start like the midjourney shot, with the drop at the bottom, then we see brandt arriving from above, camera gets closer, close up on the knife cutting (research how the cut is, it's not accurate I heard comments) and when close to the rope pan up showing the drop flowting up and brandt following
+* sh020 ray could be looking at them, then camera dollies to his face to a close up, showing that he's not happy about this. Then the camera pans following Ray as he walks to the radio station
+*  sh30 brendt is not too upset, he's still a killer or a new killer, still he isn't convinced. Be sure they are at the same height, like in the midjourney shot
+* sh040 not sure why brendt waits so long, feels a bit awkward. Teddy moves out so weirdly. And also what happens to ray?
+* sh50 needs camera movement or I don't know if the camera is right. Also Brandt should move out and get the gear, not dive underwater (he would see him)
+* sh60 glitches (also better that brendt isn't underwater, makes it easier to shoot him while in the boat - need to add some minor hide and seek situation, perhaps a few shots - add in script too)
+* sh70 I would like to see this shot from high up, perhaps from the dock?
+* when he opens his eyes, he needs to be lying on the ground, we need to see the dry blood sticking on his face. extreme close up. I want him to wake up under the hot dry sun, so the movie should start at sunrise.
+* sh80 there is a radio where he eats the sandwiches. Is that even right? Wouldn't he want to reach the radio right away? This doesn't feel right. Maybe instead of eating the sandwich he faints again? Maybe the radio he picks it up and it's out of battery?
+* So sh090 could be sunset, not night
+* sh090 maybe when he falls should be again from top down? Let's think about it
+*  sh95 the camera angle doesn't work at all. Also dialogue sounds a lot like claude
+*  sh90B... does he actually tie himself? Would that make sense? There must be a less clunky way, more easy, and less hard way to generate. Wouldn't you agree? Let's think hard about this one.
+* also sh90 in general, could be split in 2 parts. For some reason it seems like a harder task if you shot it from above with a wide angle, as if it's very high, showing how high it is to climb that ladder, from the side it doesn't show as much
+* sh90c as a standalone shot is great
+* sh110b more pause at the very end of the shot. must be able to see ray in the scene
+```
