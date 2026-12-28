@@ -168,9 +168,10 @@ for zz, rr in ((12.60, .312), (12.98, .306)): lathe("column_strap", [(-.03, rr -
 use(O["wh_throttle"], CHROME); [use(o, BLACK) for o in O if o.name.startswith("wh_throttle_ball")]; [use(o, CHROME) for o in O if o.name.startswith(("wh_throttle_arm", "wh_throttle_hub"))]; lathe("throttle_drum", [(-.10, .0), (-.10, .20), (-.07, .23), (.05, .23), (.08, .20), (.08, .15), (.13, .13), (.13, 0)], (17.30, .98, 12.86), (0, -1, 0), CHROME, 36)
 for o in O:
     if o.name.startswith("wh_rad_case"): use(o, CASE if o.name[-1] in "14e" else CASE2)
-GL = mat("crt_glass", (.010, .017, .014), (.022, .032, .025), (.04, .16), 0, 0, 3, emit=((.30, .55, .40), .012), dirt=0); px, py, pz = 17.605, 2.637, 13.10
-def crt(u, v): a, b_ = u - .5, v - .5; return (px - .13 * (a * a + b_ * b_) + .145 * a * .56, py + a * .56, pz + b_ * .48)
+GL = mat("crt_glass", (.010, .017, .014), (.022, .032, .025), (.04, .16), 0, 0, 3, emit=((.30, .55, .40), .028), dirt=0); px, py, pz = 17.640, 2.622, 13.115
+def crt(u, v): a, b_ = u - .5, v - .5; return (px - .06 * (a * a + b_ * b_) + .145 * a * .63, py + a * .63, pz + b_ * .54)
 sheet("crt_glass", crt, 16, 12, GL, .002); l = O["NL_plotter_screen"]; l.data.color = (.55, 1., .68); shift(l, .02)
+b = bsdf("tripo_material_59a6e2a1-086d-4d80-bef4-5d7a1eef0fcc.001"); nt = b.id_data; [nt.links.remove(l) for l in list(b.inputs["Emission Strength"].links)]; b.inputs["Emission Strength"].default_value = 0      # the bright color map is off: this is an old CRT now
 hide("glow_prop_chart_plotter_*", "s_foamcup", "s_foamcup.001", "binoculars*", "wh_red_box", "wh_drop_1", "wh_drop_3", "wh_loop_2")
 hide(*["r_cable.%03d" % k for k in (11, 13, 14, 16, 18)])
 tube("crt_cord", helix((17.86, 2.20, 13.44), (17.84, 2.12, 12.72), .040, 15), .011, mat("cord_pale", (.42, .40, .33)), 6); box("crt_handle", (17.15, 2.72, 13.60), (.30, .92, .07), CASE, -8, 0, .025); [box("crt_handle_foot", (17.15, y, 13.55), (.26, .10, .10), CASE, -8, 0, .02) for y in (2.32, 3.12)]
