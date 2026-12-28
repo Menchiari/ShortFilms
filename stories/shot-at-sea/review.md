@@ -1,5 +1,7 @@
 # Braintrust review: Shot at Sea, screenplay draft 18 (2026-12-28), and what was done
 
+Draft 18 is set aside (Leonard, 2026-12-28): the script is draft 19, which is draft 17 plus his notes. The FIXED marks below belong to draft 18 only; none of these notes is applied in draft 19.
+
 Lenses: early Spielberg, Cameron, Kubrick. The reviewer read the first version of draft 18; line numbers are from that version. The text of each note is shortened; FIXED means a mistake in text written for draft 18, OPEN waits for Leonard.
 
 N1 [BLOCKING] 489: "There is no name on either one" confirms pirates; Leonard asked for "could be". FIXED: we look for the name and cut before it can be read.

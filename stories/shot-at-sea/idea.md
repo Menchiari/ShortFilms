@@ -274,3 +274,8 @@ better but:
 
 
 The ending  does not read that those could be pirates. In sh20 probably the radio should warn them that there has been reports of pirate attacks in those waters, to be extremely cautious and keep your eyes open (said in a way that is easy for people to understand that they are pirates, and also research so that they don't say it in a way that is not accurate for those times in those places).
+
+
+## Leonard on animatic v8 and script draft 18 (2026-12-28, verbatim)
+
+I want you to read my last notes, with the animatic I was referencing, and understand that you started changing a bunch of stuff that I di not ask you to. Backtrack and try again. Do not upset me like that

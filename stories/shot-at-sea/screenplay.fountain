@@ -1,14 +1,16 @@
 Title: SHOT AT SEA
 Author: Leonard Menchiari
-Draft date: 2026-12-28 (draft 18)
+Draft date: 2026-12-28 (draft 19)
 
-/* Draft 18 (2026-12-28), Leonard's notes on animatic v7 (verbatim in idea.md):
-   [MINE] the diver comes down at a real, careful speed; Ray walks to the edge of the upper deck; a longer radio talk with a pirate warning, and he sits into the turned captain's chair without thinking; the plan is one long take; his face, then he shuts the boat down and takes the keys; the count is one shot, Brandt in the shadow of the door, Teddy walks to Brandt, Ray thrown over the side, money, blood on the lens; the plunge seen from below, a cloud of blood; Teddy crouches, bubbles, the keys; a longer fight, a slower sinking; Ray struggles out of the water; he hides behind the bales; Brandt dies sitting against the side, his face gone, and stays there; Ray drops, then the hours pass; the cabin is one shot, like a stage; Ray comes out of the cabin at sunset; he gets up again before the second climb; the helm is one curved move, a real fall from the chair; then only the radio.
-   [PROPOSED], to make those notes hold together: the pistol is a .44 Magnum revolver; the lines of the pirate warning; Brandt steps out once and goes back; the barracuda only watches; Ray crawls to the open deck during the night.
+/* Draft 19 (2026-12-28) is draft 17 plus Leonard's notes on animatic v7 (verbatim in idea.md), and nothing else. Draft 18 changed things he didn't ask for: it is set aside, in git.
+
+   Draft 17 (2026-12-28), Leonard's notes on animatic v6 (verbatim in idea.md):
+   [MINE] opens at sunrise; the first shot starts wide on the drop, Brandt comes from above, close on the knife, then up with the bales; Ray watches them, close on his face, walks to the radio; Brandt cool, only not convinced; Brandt goes for his gear instead of diving; a short hide and seek on the boat, Brandt shot aboard; the shadow from high above; he wakes under the hot sun with dry blood on his face; the hand-held radio is dead, he faints instead of eating; the ladder at sunset, in two parts, from high above; the fall seen from the top; a longer hold at the end with Ray in the picture; shorter overall.
+   [PROPOSED], to make those notes hold together: the hand-held radio is on in the plan scene, so it runs flat by noon; Ray spends his keys as the lure, so at the helm he has to wire the power; the rope is gone, he climbs on one leg and keeps his head down; the father's words; the match cut from Ray to the boy; Brandt falls overboard; the helm at dusk; he wakes the next morning at sunrise.
+   Cut from draft 16: the Coast Guard broadcast, the forearm bite, the fighting chair, the sandwich he eats, the fingers opened one by one, the rope and its knots, the engines, the throttles, the EPIRB, Brandt's bubbles.
    Earlier drafts are in git.
    ASSUMPTION: 1984; Cay Sal Bank (Bahamas, about 60 nautical miles south of the Florida Keys); home is Marathon, Florida Keys. MISS ALMA: about 50 feet, open flybridge with the helm under a hardtop.
-   CHECKED: in 1980 the U.S. Coast Guard warned yacht owners in the Bahamas and Caribbean, and TIME (22 September 1980) called it "today's version of piracy: yachtjacking by drug smugglers". The U.S. Navy's limit for any descent is 75 feet a minute. Great barracudas are curious, follow divers, and rarely attack (Florida Museum, PBS). NOT FOUND: a 1984 Coast Guard radio broadcast about this, so a fisherman passes the warning on.
-   To verify: a trauma doctor (wound, packing, hours, fainting on the ladder; a .44 to the face); a Keys captain (key switches and stop buttons, hand-held VHF in 1984 and its battery life, a helm radio powered through the ignition switch, VHF range at Cay Sal, how a load is weighted to the bottom); a working diver (the descent, the cut). */
+   To verify: a trauma doctor (wound, packing, hours, fainting on the ladder); a Keys captain (hand-held VHF in 1984 and its battery life, a helm radio powered through the ignition switch, VHF range at Cay Sal, how a load is weighted to the bottom); a working diver (the cut). */
 
 [[WHAT IT'S ABOUT. A decent man takes a job from bad men, and has to survive what they do to him. Ray comes from a fishing family; cargo runs for strangers keep his boat afloat, and he doesn't know what he carries [MINE]. Teddy and Brandt talk about a murder as a payment. The only thing that can save Ray is the radio at the top of his own ladder.]]
 
@@ -20,27 +22,21 @@ Forty feet down. The first light comes in low through the water. On the sand bet
 
 [[The bales float; the block holds them down. That is what makes the rope tight, and a tight rope is what makes the cut believable. The cylinder is a radio transmitter: silent underwater, but once it's on the surface a receiver can follow it. To verify: a load weighted to the bottom and reused every month.]]
 
-Nothing moves but the load, swaying.
-
-High up, a diver. BRANDT, 30s, black wetsuit, one tank. He comes down feet first, less than a foot a second, breathing out, one hand going to his nose to clear his ears. It takes as long as it takes.
-
-[[THE DESCENT [MINE]. He is careful, like a man in a training film. A cautious diver covers about 45 feet in a minute.]]
-
-He settles on his knees in the sand and takes hold of the rope just above the block. He looks up at what it's holding. He looks at his own hoses.
+A diver comes down out of the light. BRANDT, 30s, black wetsuit, one tank. He comes down slowly, breathing out, as careful as in a first lesson. He settles on his knees in the sand and takes hold of the rope just above the block.
 
 Close: his left hand grips the rope and holds it still. The saw edge of the knife goes against it, a hand's width above his fist, on the side away from him. Short, hard strokes. The strands let go one at a time, and each one jumps back from the cut.
 
 [[THE CUT. Rope this thick is sawed with the saw-toothed part of the blade, not sliced. The rope has to be tight, the other hand keeps it still, and the blade works away from the body and the air hose. The first strands go slowly; the last ones go by themselves. Sources support the saw edge for rope and cutting away from the body; the rest is reasoning from how a loaded rope behaves. To verify with a working diver.]]
 
+[[SPEED. The US Navy limit for going down is 75 feet a minute. The animatic uses about 50, and about six seconds of sawing for the rope.]]
+
 The last strand parts. The rope whips up out of frame.
 
-We look up after it: the three bales climb toward the surface, turning, trailing sand, toward the dark shape of a hull. Brandt follows at his own speed. He lets them go.
+We go up with it: the three bales climb toward the surface, turning, trailing sand. Brandt kicks after them.
 
 EXT. MISS ALMA - SUNRISE
 
-An old white sport-fisher, alone on flat water. The bales break the surface behind her. A man at the stern gaffs the first one.
-
-On the upper deck, another man leaves the helm and walks to the edge to look.
+An old white sport-fisher, alone on flat water. The bales break the surface beside her. A man leans over the stern with a gaff and drags the first one in. On the upper deck another man walks to the edge to look.
 
 EXT. MISS ALMA - FLYBRIDGE - SUNRISE
 
@@ -50,58 +46,55 @@ RAY BOYD, 58, Keys charter captain, leans on the rail and looks down at his own 
 
 Below, small, TEDDY, 50s, in a fishing shirt with the store tag still on it, drops a bale on the clean teak. Brown water runs out of it. He flicks his cigarette next to it.
 
-We come around to Ray's face, very close. Behind him, a little of the upper deck: the hardtop, the wheel. He looks at the cigarette burning on the wood, then at the black cylinder and its antenna.
+Ray's face. He looks at the cigarette burning on the wood, then at the black cylinder and its antenna.
+
+Teddy looks up and sees him looking.
 
 FISHERMAN (V.O.)
 (radio)
-Ray, you on here?
+Ray, you on here? Bank man was at the dock again.
 
-Ray walks to the helm. The captain's chair is already turned toward him. He drops into it and lets it swing him around to the wheel, one easy half turn, his hand arriving at the mic as the chair stops. He has done this a thousand times and he doesn't look at any of it.
+Ray walks to the helm. The captain's chair is already turned toward him. He drops into it without looking and it swings him round to the wheel. He has done it a million times. He takes the mic.
 
-[[THE CHAIR [MINE]. He sits the way other people put on a shoe. It is his place in the world, and it is the chair he will fall out of at the end.]]
+[[THE CHAIR [MINE]. It waits for him turned to the stern, so sitting down and turning to the wheel is one easy movement, like a captain on his bridge.]]
 
 RAY
-Go ahead.
+Yeah. Tell him Monday.
 
 FISHERMAN (V.O.)
 (radio)
-Bank man was at the dock again.
-
-RAY
-Tell him Monday.
-
-FISHERMAN (V.O.)
-(radio)
-That's what I told him. Where you at?
+I'm headed in now. Where you at?
 
 RAY
 Cay Sal. Wreck divers.
 
 FISHERMAN (V.O.)
 (radio)
-That's your daddy's ground. Listen, keep your eyes open. Coast Guard says there's pirates working the bank. They found the Betty Lou off Elbow Cay, nobody on her.
+That's your daddy's ground. Listen, there's been reports of pirates out there. They're taking boats. Be real careful. Keep your eyes open.
 
 RAY
-When?
+I will.
 
 FISHERMAN (V.O.)
 (radio)
-Tuesday. Third boat this year. You see one with no name on her, you run.
+Any fish?
 
-Ray turns the chair and looks back at the men on his deck.
+Ray looks back over his shoulder at the men on his deck.
 
 RAY
-Yeah. I will.
+Not today.
 
-He hangs up the mic.
+He holds the mic a moment longer. He hangs it up.
 
-[[One shot, as Leonard described it, from the same side as the shot before. Monday the bank takes the boat. "Wreck divers" is what they told him. THE PIRATES [MINE; the wording is PROPOSED]: "no name on her" is what we will look for in the last shot. The Betty Lou and the count of three are invented. Elbow Cay is a real cay on this bank.]]
+[[THE PIRATES [MINE]. True to the time: in September 1980 TIME reported the Coast Guard warning yacht owners in the Bahamas and the Caribbean about "yachtjacking" by drug smugglers. I found no Coast Guard radio broadcast from 1984, so the warning comes from another fisherman, in plain words.]]
+
+[[One shot, as Leonard described it. The motive in four lines: Monday the bank takes the boat. "Wreck divers" is what they told him. He could say something on the radio right now, and he needs the money. The other boat is the only one near enough to hear him, and it's going home: tonight nobody answers.]]
 
 INT. MISS ALMA - SALON - MORNING
 
 [[The SALON is the cabin inside: a small kitchen, a table, a couch.]]
 
-One long take. Brandt and Teddy stand on either side of the galley table. Brandt dries a big revolver with a dish towel. On the table: sandwiches in plastic wrap, and a hand-held radio with its red light on, hissing.
+Brandt and Teddy stand on either side of the galley table. Brandt dries a pistol with a dish towel. On the table: sandwiches in plastic wrap, and a hand-held radio with its red light on, hissing.
 
 Overhead, Ray's footsteps.
 
@@ -111,7 +104,7 @@ He made us sandwiches.
 TEDDY
 So eat one.
 
-Brandt checks the cylinder against the light of the porthole.
+Brandt checks the barrel against the light of the porthole.
 
 BRANDT
 Pay the man. He's not going to say anything.
@@ -130,7 +123,7 @@ Teddy takes a thick bank envelope out of his shirt.
 TEDDY
 I pay him five short, so he counts it twice. When I walk away from him, you shoot him.
 
-We have come around, slowly, until we are looking at Brandt over Teddy's shoulder. He goes on drying the gun.
+Brandt goes on drying the pistol.
 
 BRANDT
 And the money?
@@ -138,37 +131,39 @@ And the money?
 TEDDY
 Half's yours. Their boat's here tonight.
 
-Brandt thinks about it. He closes the cylinder.
+Brandt thinks about it. He slides the magazine in.
 
-The hand-held radio is still on, on the table.
+[[Brandt isn't upset [MINE]. He thinks it's a bad idea, says so twice, and hears the price. The magazine going in is his yes. "It's not your decision" is Leonard's line. The audience now knows the plan and its signal: when Teddy walks away.]]
 
-[[Brandt isn't upset [MINE]. He thinks it's a bad idea, says so twice, and hears the price. The cylinder closing is his yes. "It's not your decision" is Leonard's line. The audience now knows the plan and its signal: when Teddy walks away. THE GUN [PROPOSED]: a .44 Magnum revolver, the kind people kept on boats for sharks. It is the reason one shot can do what it does to Brandt's face. The radio has been on all morning, and nobody will turn it off.]]
+The footsteps stop. Both men look up at the ceiling.
+
+An anchor chain roars out at the bow.
+
+Teddy goes out. The hand-held radio stays on the table, its red light on.
+
+[[The radio has been on all morning, and nobody will turn it off. The whole scene is one shot: Brandt, over Teddy's shoulder [MINE].]]
 
 EXT. MISS ALMA - FLYBRIDGE - MORNING
 
-Ray in his chair, very close. He hears somebody calling him. We don't. We only see it arrive.
+Close on Ray's face, at the helm. He hears somebody call him. We don't.
 
-He looks down at the panel. Beside the wheel, two keys in two switches, one for each engine, a small light over each, an orange foam float hanging from both.
+He looks down at the panel. He turns the two ignition keys, one and then the other. The dials go dark, the radio goes dead, the ship is quiet. He pulls the keys out, clipped to an orange foam float, and puts them in his shorts pocket.
 
-He turns the first key. Its light goes out. He turns the second. The engines stop, and the radio stops in the middle of a word.
+[[THE KEYS. On boats like this the key switches are on the helm panel, often one for each engine (owners' forums).]]
 
-He pulls both keys straight out, and the orange float comes with them. Into the pocket of his shorts.
-
-[[THE KEYS [MINE]. One key switch per engine, beside the wheel. Boats differ: many big diesels stop on a button and the key only cuts the power. Miss Alma can work this way. No keys, no radio: we need to know that before the end.]]
+[[No keys, no radio. We need to know that before the end.]]
 
 EXT. MISS ALMA - COCKPIT - MORNING
 
-One shot, from the stern, looking at the back of the cabin.
-
-Teddy comes out of the cabin door into the sun. Behind him, in the shadow just inside the door, Brandt. He stays there.
+Teddy comes out of the cabin. Behind him Brandt stays in the shadow of the door.
 
 TEDDY
 (calling up)
 Ray! Come down and get paid!
 
-He comes toward us, past the bales. Ray comes down the ladder the way he has done it for thirty years, without looking at it. The orange float sticks out of his pocket.
+He crosses the deck and waits by the side. Ray comes down the ladder the way he has done it for thirty years, without looking at it. The orange float sticks out of his pocket.
 
-They stand close, for the money. Teddy gives him the envelope.
+He comes close. Teddy gives him the envelope.
 
 TEDDY
 Count it.
@@ -181,169 +176,151 @@ Count it anyway.
 
 Ray counts, licking his thumb, to get it over with.
 
-In the door, Brandt takes one step into the light. He stops.
-
 RAY
 Twenty. We said twenty-five.
 
 TEDDY
 Did we? Count it again.
 
-Brandt steps back into the shadow.
+Ray starts again. Behind him, Brandt comes out of the door with one hand behind his leg. He stops. He hasn't decided.
 
-Ray starts again. Teddy walks away from him, back toward the cabin, toward Brandt.
+Teddy pats his shirt pocket, takes out a cigarette, and walks off with it, toward Brandt.
 
-[[THE SIGNAL [MINE]. We know what it means. Brandt can't make up his mind [MINE]; the step out and the step back are PROPOSED.]]
-
-Brandt comes out. The revolver is against his leg. Teddy stops beside him, out of the way.
+[[Teddy walking away is the signal. He goes toward Brandt [MINE], and that is what makes Ray turn around.]]
 
 RAY
 It's still --
 
-Nobody is in front of him. He turns around.
+He looks up. Teddy isn't there. Ray turns around and sees the two of them, side by side, and the pistol.
 
-The two of them, side by side, looking at him. The gun comes up.
+He puts his hands up in front of him and throws himself out of the way. Brandt fires. The bullet takes Ray in the front of the left thigh and pushes him over the rail. The money flies. Blood hits the lens.
 
-Ray throws himself away from the gun, toward the rail behind him, an arm in front of his face. Brandt fires. The bullet goes through the outside of the left thigh while he is already moving, and the leg folds when he lands on it. He goes over the rail and out of the picture.
-
-The money hangs in the air. Blood runs down the lens. Behind it, two men who haven't moved.
-
-[[THE SHOT [MINE]. A bullet doesn't push a man over a rail: his own jump does it, in the same direction. That is what makes it look right. Turning is what moves the bullet from his back to his leg. It misses the bone: that is why he can climb at all.]]
+[[One shot, one angle, from Teddy coming out to the blood on the lens [MINE]. Turning is what moves the bullet from his back to his leg.]]
 
 EXT. CAY SAL BANK - UNDERWATER - CONTINUOUS
 
-From straight below: the bright underside of the surface, the dark edge of the hull. He comes through it.
+From straight below: the surface, bright and empty. He breaks through it.
 
-He sinks toward us, folded around his leg, in his own bubbles. Then the blood comes, in a cloud, and he is in the middle of it.
+He sinks on his back, folded around his leg, in his own bubbles and twenty-dollar bills. Blood opens around him like smoke.
 
-He thrashes. He grabs the leg. He finds the hole and puts his hand over it. The blood is dark and slow. He can still move the leg. He looks up at the hull.
+A second shot cuts a white line into the water and dies above him.
 
-[[He realizes he's been hit, and that it isn't deadly yet [MINE].]]
+He struggles. His hands find the hole. It's bad, but it isn't going to kill him yet. He understands that.
 
-He rolls over and pulls himself under the hull with his arms, toward the light at the stern. The cloud stays behind; a thread follows him.
+He rolls over and pulls himself under the hull with his arms, along the keel, past the propellers, toward the light at the stern. A thread of blood follows him. So does a barracuda, for a moment, at a distance.
 
-A barracuda, as long as he is tall, slides in from the blue to look at him. It keeps his speed. It doesn't come closer, and it doesn't leave.
+[[THE BARRACUDA [MINE]. It makes sense as a witness, not as a danger: they are curious, they follow divers, and attacks on people are rare (Florida Museum). It's easy to cut.]]
 
-[[THE BARRACUDA. It was in Leonard's idea for this shot. It makes sense as long as it only watches: they are curious and follow divers, and attacks are rare. As an attack it would be false.]]
+EXT. MISS ALMA - UNDER THE SWIM PLATFORM - CONTINUOUS
 
-EXT. MISS ALMA - STERN - CONTINUOUS
+He comes up in the shade under the platform: a gap the height of a hand between the teak and the water. He puts his mouth to the wood and breathes.
 
-One shot, from the water behind the boat.
-
-Ray's head comes up against the swim platform. The two men are right above him, at the stern rail, looking the wrong way.
-
-BRANDT
+BRANDT (O.S.)
 He's got the keys on him.
 
-TEDDY
+TEDDY (O.S.)
 So go down and get them.
 
-BRANDT
+BRANDT (O.S.)
 Tank's dead. The other one's up front. Hold this. Watch the water.
 
-He gives Teddy the revolver and goes toward the bow.
+Bare feet walk away over Ray's head, toward the bow.
 
-[[Brandt leaves to get his gear [MINE], so Ray has only as long as it takes to fetch a tank.]]
+Teddy, the pistol in one hand, climbs out over the stern. Ray lets himself go under.
 
-Teddy opens the stern door and climbs out onto the platform. Before his foot is on the wood, Ray is under.
+[[Brandt gives Teddy the pistol and leaves to get his gear [MINE], so he is out of sight and Ray has only as long as it takes to fetch a tank.]]
 
-Teddy keeps one hand on the ladder rail. He crouches. He bends down and looks into the water.
+Teddy steps down onto the platform, one hand locked on the ladder rail. He crouches and looks under the water. Nothing.
 
-[[The hand on the rail is the one hint that he can't swim.]]
+Bubbles come up. He leans closer.
 
-Bubbles. A few, then more, a little way out. Teddy leans closer.
-
-The orange float pops up in the middle of them, two keys hanging below it.
+Then an orange float comes up, two keys hanging below it.
 
 TEDDY
 (shouting)
 Brandt! Keys came up!
 
+From the bow, far off, the clank of a tank.
+
 BRANDT (O.S.)
 What?
 
-The float drifts toward us. Teddy looks at it. He puts the revolver down on the wood, lies on his stomach, and reaches.
+The float drifts. Teddy lets go of the rail, lies down on his stomach, puts the pistol on the teak and reaches.
 
-A hand comes out of the water and takes his wrist. He goes in.
+A hand comes out of the water, takes his wrist and pulls him down.
 
-The float rocks. The revolver is still on the platform.
+[[All of it from one angle, behind the stern [MINE]. Teddy's hand on the rail is the one hint that he can't swim.]]
 
 EXT. MISS ALMA - UNDERWATER - CONTINUOUS
 
-Teddy comes in headfirst on top of him. He climbs him like a ladder. He gets a foot on Ray's shoulder, his face almost to the air, and is pulled back. He grabs whatever there is: Ray's hair, his shirt, his thigh. His thumb goes into the bullet hole.
+Teddy comes in headfirst on top of him. He grabs whatever there is: Ray's hair, his shirt, his thigh. His thumb goes into the bullet hole.
 
 Ray screams, and it comes out as bubbles.
 
 He gets one arm around Teddy's chest and hooks the other through the bottom rung of the dive ladder. He pulls them both down and holds on.
 
-Teddy fights. He twists, he kicks, he gets loose, he is caught again. It goes on for much too long. Then the air goes out of him all at once. He jerks, again, again.
+Teddy fights. He kicks, he twists, he claws for the surface and almost gets there. Ray holds. Teddy fights again, weaker. The air goes out of him all at once. He jerks, again, again.
 
 He stops. The store tag on his shirt floats up on its thread and turns between their faces.
 
-Ray lets go.
+Ray lets go. Teddy sinks slowly.
 
-Teddy sinks slowly, upright, as if he were standing in an elevator. The barracuda is there again. Above them the orange float is already a long way off.
+Behind him the orange float is already a long way off.
 
 [[Two men with air in their lungs float: Ray needs the ladder to stay down. The keys worked, and they are gone.]]
 
-EXT. MISS ALMA - STERN - CONTINUOUS
+EXT. MISS ALMA - SWIM PLATFORM - CONTINUOUS
 
-The same picture of the stern. Nobody.
+Ray's hands come up on the teak. He pulls, and slips back into the water. He tries again, with his arms, and gets his chest on the wood. He hangs there. He drags the leg up after him, coughing without letting it out. He takes the pistol. He pushes the transom door open and crawls through.
 
-Ray comes up. He gets both arms on the platform and pulls. His chest comes out of the water. His arms shake. He slides back in and goes under.
+Footsteps, coming back along the side deck.
 
-Nothing.
-
-He comes up again. An elbow, the other elbow. He hangs there, half in, his cheek on the wood, breathing. He drags the leg out after him with his hand, by the cloth of his shorts.
-
-[[THE STRUGGLE [MINE]. The first try fails.]]
-
-The revolver is where Teddy left it. He takes it and crawls through the stern door.
+He gets behind the three bales and sits with his back against them, out of sight.
 
 EXT. MISS ALMA - COCKPIT - CONTINUOUS
 
-One shot, low, from the stern corner.
-
-Ray crawls across the deck, leaving blood, to the three bales. He gets around them and sits with his back against them, his knees up, making himself small. He holds the revolver in both hands.
-
-Footsteps, coming back along the side deck. Over the top of the bales: Brandt, a tank on his shoulder.
+Brandt comes around the cabin in his wetsuit, a tank on his shoulder.
 
 BRANDT
 What came up?
 
-Nobody. Ray doesn't breathe.
+Nobody. The platform is empty. Water runs off it.
 
 BRANDT
 Teddy?
 
-Brandt sees the blood on the teak. He puts the tank down without a sound and slides the knife out of the sheath on his leg.
+He sees blood on the teak. It comes in through the transom door and goes across the deck. He puts the tank down without a sound and slides the knife out of the sheath on his leg.
 
-He follows the blood with his eyes on it, along the side of the deck, one step at a time, around the bales. He looks up.
+Behind the bales, Ray listens. The boat creaks. Water drips from him onto the wood.
 
-Ray is looking at him over the gun.
+Brandt follows the blood around the bales, the knife in his hand. He comes around them and sees Ray.
 
-Ray fires. It takes Brandt in the chest. He goes back against the side of the boat and sits down. The knife slides away across the deck. He looks at the blood on his hand. His head drops back against the side.
+Ray fires.
+
+Brandt takes it in the chest. He goes back against the side of the boat and sits down with his back to it. The knife drops on the deck. He looks at the blood on his hand.
 
 BRANDT
 Ray. It wasn't my --
 
-Ray fires again, up, from the floor. The bullet goes in under the jaw. When we can see again, the lower half of Brandt's face is gone.
+Ray fires again. The bullet goes in under the cheekbone and takes that side of his face with it.
 
-He stays where he is, sitting, his back against the side.
+Brandt stays where he is, sitting.
 
-[[THE HIDE AND SEEK [MINE], now one shot. The first shot is self-defense. The second is a choice, and Brandt dies starting the same excuse Teddy gave him: it wasn't my decision. THE FACE [MINE]: an ordinary pistol makes a small hole. A .44 Magnum, at five feet, upward through the jaw, can break it apart. Brandt's body never moves again: every later picture of this deck has him in it.]]
+[[THE FACE [MINE]. At this distance it is believable only with a big caliber: an ordinary small pistol leaves a hole. This is my knowledge, not a source: to verify.]]
 
-Ray keeps the gun on him. For a long time nothing happens.
+[[The hide and seek [MINE], one shot, one angle. Brandt stays where he dies for the rest of the film. The first shot is self-defense. The second is a choice, and Brandt dies starting the same excuse Teddy gave him: it wasn't my decision.]]
 
-EXT. MISS ALMA - COCKPIT - MORNING TO NOON
+Ray's arm comes down.
 
-From high above: the white boat, the wet deck, three black bales. Ray sits against them exactly as we left him, the gun still up. At the top right edge of the picture, Brandt's legs. A few wet bills along the rail.
+EXT. MISS ALMA - COCKPIT - NOON
 
-The gun comes down onto the deck, and stays there. Ray tips over sideways, all at once, and lies there.
+From high above: the white boat, the wet deck, three black bales, and Ray sitting against them, exactly as we left him. At the edge of the picture, Brandt's legs.
 
-Then the hours pass. The wet shrinks around him and dries. The blood goes from red to black. The shadow of the cabin pulls back across the deck until he is lying in full sun.
+He drops. He lies on his side, his eyes closed, the pistol by his hand. The blood from his leg runs along the planks and under his face.
 
-[[From high up, still sitting, then he drops, then the time [MINE]. There is no dock out here: the height comes from the boat's own mast.]]
+Time passes. The wet shrinks around him and dries. The shadow of the cabin pulls back until he is lying in full sun.
+
+[[From high up [MINE]. The moving shadow is [PROPOSED]. There is no dock out here: the height comes from the boat's own mast. The time passes inside the shot.]]
 
 Extreme close: his cheek on the teak. The blood under it has dried black and cracked. His lips are split. A fly walks along his eyelid.
 
@@ -351,11 +328,9 @@ The eye opens.
 
 He lifts his head and the skin stays. He pulls, and it comes off the wood with a sound like tape.
 
-It takes him a long time to sit up. He looks at the hole in the front of the thigh, and feels for the bigger one behind.
+It takes him a long time to sit up. A hole in the front of the thigh, a bigger one behind. He tries to stand; his face goes grey and he comes down on his hands.
 
-He gets a knee under him. He gets a hand on the bales. He is standing. His face goes grey, and he comes down on his hands.
-
-He stays there, head hanging, until his sight comes back. Then he looks up: the ladder, eight steel rungs, and at the top the helm and the radio antenna against the white sky.
+He waits for his sight to come back. Then he looks up: the ladder, eight steel rungs, and at the top the helm and the radio antenna against the white sky.
 
 He looks at the salon door. It's closer. It's on his own level.
 
@@ -363,26 +338,24 @@ He looks at the salon door. It's closer. It's on his own level.
 
 INT. MISS ALMA - SALON - NOON
 
-One picture, and it doesn't move, like a stage. The dark cabin. At the back, in the middle, the open door, white with sun. In front of us, on the table, the hand-held radio with its red light on.
+[[One shot, one fixed picture, like a stage [MINE]: the bright door at the back, the table and the radio in front.]]
 
-Ray crawls in out of the light. He comes the whole length of the room toward us. He pulls himself up by the table, knocks the sandwiches aside and takes the radio.
+He crawls in and pulls himself up by the table. The sandwiches are still in their plastic. He knocks them aside and grabs the hand-held radio.
 
 RAY
 Mayday, mayday --
 
 The red light fades while he's talking. He shakes it. He presses again. Nothing.
 
-[[Leonard's idea: he goes for the radio first, and the battery is dead. It has been on since the morning. ONE SHOT, LIKE A PLAY [MINE]; the frame is PROPOSED: the light he came from stays behind him the whole time, and the thing he wants is in the foreground, between him and us.]]
+[[Leonard's idea: he goes for the radio first, and the battery is dead. It has been on since the morning.]]
 
-He puts it back on the table, carefully, where it was.
+He drinks what's left in a coffee cup. He sits against the couch with Brandt's dish towel. He pushes it into the hole in his thigh with two fingers, and screams into the cushion. He winds electrical tape around it until the roll runs out.
 
-He slides down to the floor beside the table, in full view. He drinks what's left in a coffee cup. He pushes Brandt's dish towel into the hole in his thigh with two fingers, and screams into his arm. He winds electrical tape around it until the roll runs out.
-
-The roll falls out of his hand. He goes over sideways.
+His hand is still on the roll when his head goes down on the cushion.
 
 EXT. MISS ALMA - COCKPIT - SUNSET
 
-From the top of the ladder, straight down: eight rungs, and the deck a long way below. The cabin door is under us, out of sight. A man crawls out from under the edge of the upper deck, very small, turns himself around, and takes hold of the first rung.
+From the top of the ladder, straight down: eight rungs, and the deck a long way below. Ray crawls out of the cabin, very small, and takes hold of the first rung.
 
 He climbs the way anyone climbs, one foot and then the other. On the third rung he puts his weight on the bad leg.
 
@@ -415,9 +388,7 @@ The boy watches it go. He wipes his chin with his arm and gets up.
 
 EXT. MISS ALMA - COCKPIT - SUNSET
 
-From the top of the ladder. The light is lower. Ray is on his back on the deck, the same way the boy was.
-
-He gets up. A knee, the ladder, both hands on a rung, his forehead on the steel.
+From the top of the ladder. The light is lower. Ray is on his back where he fell. He gets up: an elbow, a knee, both hands on a rung, his forehead on the steel.
 
 He pulls with his arms and hops the good leg up one rung. The bad one hangs. He puts his forehead back on the steel and waits. Then the next one.
 
@@ -429,17 +400,15 @@ Rung seven. His face fills the picture: the black blood, the split lips. His han
 
 EXT. MISS ALMA - FLYBRIDGE - SUNSET
 
-He drags himself over the top onto the floor and lies there. Behind him, the empty sea and the last of the sun.
+He rolls over the top onto the floor and lies there. Behind him, the empty sea and the last of the sun.
 
 EXT. MISS ALMA - FLYBRIDGE - DUSK
 
-One shot, curving slowly around him.
-
-The captain's chair. This time he has to climb into it. He takes the mic. He presses it. No click. No light on the dial.
+He pulls himself into the helm seat and takes the mic. He presses it. No click. No light on the dial.
 
 He looks at the two empty key slots.
 
-[[PROPOSED: the helm radio gets its power through the key switch, as we saw in the morning.]]
+[[PROPOSED: the helm radio gets its power through the key switch, as the key insert showed.]]
 
 He puts his hand under the panel and tears out a fistful of wires. He strips two with his teeth, spits, and twists them together.
 
@@ -456,36 +425,36 @@ Anybody.
 
 Hiss.
 
-His head goes down. It comes up. It goes down again and the rest of him follows it: a shoulder, then the hip slides off the seat, and he goes over the side of the chair with nothing held out to stop him. He hits the deck with his whole weight.
+His face goes grey. He knows what comes next. He tries to get down before it comes. His head drops, his weight goes over the side of the chair and he follows it, shoulder first, onto the deck.
 
-[[THE FALL [MINE]. He is unconscious before he leaves the chair, so nothing protects him: head first, no hands.]]
-
-We get to him. The mic has come down with him, its cord stretched back to the radio.
+He lies there. Then he drags himself out to the open deck behind the helm, the mic after him as far as the cord goes, and lies flat with the mic on his chest.
 
 The dials stay lit.
 
+[[One slow curved move of the camera, from the wires to where he falls [MINE]. He has learned it: upright he faints, flat he lives. That puts him in the open, where the last shot can see him.]]
+
 EXT. MISS ALMA - FLYBRIDGE - SUNRISE
 
-The same low light as the first morning. Only the radio: the dials, still lit. The mic isn't on its hook. The cord goes past us, out of the picture.
+The same low light as the first morning. The helm radio, its dials still lit.
 
 VOICE (V.O.)
 (radio)
 -- Alma, Miss Alma, say again your position --
 
-At the other end of the cord: Ray, on his back on the open deck, the mic on his chest. His cheek is burned. His eyelids open, barely.
+Ray lies on his back on the open deck, the mic on his chest. His cheek is burned. His lips don't move.
 
-[[Ending by Leonard [MINE]: he faints, time jumps, he barely opens his eyes, the radio talks, and someone has found him. Only the radio first [MINE]. PROPOSED: in the night he has crawled out from under the roof, as far as the cord goes. The film runs from one sunrise to the next.]]
+His eyelids open, barely.
 
-We rise away from his face: the man on the upper deck, the ladder, the three bales in the cockpit with their antenna standing up, Brandt sitting against the side, the whole boat alone at her anchor.
+[[Ending by Leonard [MINE]: he faints, time jumps, he barely opens his eyes, the radio talks, and someone has found him. The film runs from one sunrise to the next.]]
+
+We rise away from his face: the man on the upper deck, the ladder, the three bales in the cockpit with their antenna standing up, the whole boat alone at her anchor.
 
 VOICE (V.O.)
 (radio)
 -- Miss Alma --
 
-Far off, two boats are coming across the bank, dark, side by side, straight at us.
+Far off, two boats are coming across the bank, small and dark, no markings we can read.
 
-We stay up there. Ray is a small shape on the white deck, Brandt a smaller one below him. The two boats keep coming, bow on. We look for a name. They are still too far to read.
-
-[[They could be the pirates [MINE]. PROPOSED: "you see one with no name on her, you run" makes the audience look for the name; we cut before anyone can read it. The voice on the radio is asking for his position. We don't know whose voice it is.]]
+We stay up there. Ray is a small dark shape on the white deck. The two boats keep coming.
 
 > CUT TO BLACK.
