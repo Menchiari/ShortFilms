@@ -50,9 +50,12 @@ Leonard's approval. One ledger file per set (`CREDITS_<date>.md`): job ids and r
 **Compare and lens**
 - Render the set from the same camera as his Midjourney frame, put both side by side, list every difference, fix the
   biggest first. Shapes and proportions (window size, wall thickness) before color.
-- Vintage Canon FD look: compositor group `FD_LENS` (Glow, Veil, Halation, Warmth, Corner) in every scene, plus barrel
-  distortion, color fringe, f-stop and eight iris blades on the camera.
-- Film dust and scratches: node `FILM DUST`, one Dust dial per scene (0 = clean). Night exposure multiplies it: set it lower.
+- Vintage Canon FD look (`lens_v24.py`). Lens first, effects last: no stacked glows, no warm filter, no lifted blacks.
+  - Camera: depth of field on, f/1.2 to 1.4, eight blades, one clear plane of focus. `fd_barrel` cuts the beam at the
+    edges (dark corners, cat-eye blur) and follows the active camera; Clip Start 12 mm puts it on, 30 mm takes it off.
+  - Compositor node `CANON FD LENS`: deep blacks, cream mids, blue and rust kept apart, quiet yellow, soft corners, thin glow.
+  - Measure blacks, mids, highlights, corners and saturation against his frame, then tune.
+- Film dust and scratches: node `FILM DUST`. Off (0) unless Leonard asks: dirt is not lens character.
 - Screens: property `SCREENS` on each scene turns them all up or down.
 
 **Light**
