@@ -60,6 +60,14 @@ for name, c1, c2, op in (("blue", (.010, .036, .082), (.040, .074, .105), .74), 
 # ---------------- 4. the sun patch on the dash stays on the dash, off the window ----------------
 def aim(n, a, t, size, roll): o = O[n]; o.location = P(*a); qn = (P(*t) - P(*a)).to_track_quat("-Z", "Y"); o.rotation_euler = (qn.to_matrix().to_4x4() @ __import__("mathutils").Matrix.Rotation(math.radians(roll), 4, "Z")).to_euler(); o.data.spot_size = math.radians(size); o.data.spot_blend = .16
 aim("cockpit_sun_dash", (20.9, -5.0, 14.7), (17.0, 1.25, 12.52), 7.5, 17); O["cockpit_sun_pillar"].data.energy = 1000; O["cockpit_sun_dash"].data.energy = 850
+# The straight edge in the center window: the fill light whl_window_sky sits against that pane and lit only what was below its own face.
+# It no longer touches the windows (light linking); they are lit by the real sky and the rest of the room.
+LK = D.collections.new("NOT_LIT_BY_WINDOW_SKY"); O["whl_window_sky"].light_linking.receiver_collection = LK
+for o in list(O):
+    if o.type == "MESH" and o.name.startswith(("wh_glass_", "v22_window_", "v22_frame_bolt", "v22_panel_screw")): LK.objects.link(o)
+for k in LK.collection_objects: k.light_linking.link_state = "EXCLUDE"
+q = NT(D.materials["v22_dirty_glass"].node_tree); dl = q.N["DIRT"]; to = [l.to_socket for l in dl.outputs[0].links]; pr = q.ma("MULTIPLY", dl.outputs[0], q.n("Attribute", attribute_type="VIEW_LAYER", attribute_name="WINDOW_DIRT").outputs["Fac"]); [q.K.new(pr, t) for t in to]
+for s in D.scenes: s["WINDOW_DIRT"] = 2.9 if s.name == "Scene" else 1.      # against a bright sky the same grime needs more to be seen
 for n in ("dusk_flash", "dusk_flash_aft"): O[n].visible_glossy = False
 
 # ---------------- 5. the dash front: one coat of old paint, worn by knees and boots ----------------
