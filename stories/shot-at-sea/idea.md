@@ -246,3 +246,31 @@ Read as: confirms the draft 14 swap. Teddy drives the plan and speaks the long p
 "then we might need a close up of the gun being put down probably, not sure, I'll lyk once I see the new animatic"
 
 "I still want it to feel like the camera is a real 35mm camera, and those cameras are hard to move (they either need tracks, or on tripod, or rigs, underwater can be held with scuba gear). Think, then show me the animatic when it's done"
+
+## 2026-12-28, Leonard's notes on animatic v7 (verbatim)
+
+better but:
+
+* sh10: much slower camera movement, much longer intro, brendth must go down at realistic scuba diver speed like in any tutorial or learning lesson, he's super cautious. The strings work, would that be the speed of a knife cutting through a rope? Probably, you tell me.
+* sh15: longer. Have ray walk to the edge of the boat
+* sh20: broke the 180 rule. Camera should be from the other side, but the concept is correct; just get the camera even closer to his face, and more 3/4 of the face, so we see already a tiny bit of the upper deck behind his face. Then just pan. Have the talk a bit more realistic and a tiny bit longer as he sits on the captain seat with ease like he's done it a million times (add note on script) - be sure the chair is already rotated towards him so when he sits it's a comfortable chair rotation to his captain position, like star trek or whatever
+* sh30b is great, perhaps we can have an OTS too, but it's important that we have a single long shot of the whole dialogue here. Let's move the come down here and get paid at the beginning of the next shot as he exits the cabin instead of here.
+* sh35 we cannot see the keys being taken out, needs to be more clear, but it kinda works. (research where keys are in ships). Let's start the shot with a close up on his face, he hears teddy calling him (no audio in this shot) and he looks down and turns off the ship.
+* sh40A teddy should come out of the lower deck first, call ray then go in the position of the shot while Ray. Ray needs to get the money so probably closer when that happens? Perhaps Ray needs to be a bit closer. Remove 40B and C, I want the whole scene from this angle. Make Brendt be in the shot the whole time in the shadow, then he comes out, undecided. Have teddy move out of the shot but not screen right, make him move more close to brendt. That's why ray turns around, sees them, tries to protect himself and move out of the way and gets pushed out of the ship screen left in the trajectory of the bullet while the money flies and the screen gets stained with blood. Cut to sh050.
+* sh50. Let's start with the camera straight below him dropping in the water, then continue slowly as it is now, him struggling with cloud of blood, he realizes he's been hit in a way that it's not deadly yet. Also, wasn't there a barracuda in there at some point? Would that make sense? We don't have to keep it if it doesnt make sense.
+* sh50b. ray needs to go underwater when teddy climbs out of the ship. Teddy needs to climb out of the ship and crouch and look underwater, then bubbles arise, he is intrigues, then he sees the keys going up. 50c can be cut, all shot from this angle, no need to cut too much. It might not even be necessary to have such a close up: Teddy tries to reach the keys near the camera, then he's pulled down
+* 50d make teddy struggle more, and make him sink slower.
+* more struggle to get on the boat. a shot before 60A, could be the same angle as 50b
+* 60A make ray hide more behind the crates, so it's clear that he's hiding.
+* 60B can be cut, same angle as 60A. He can be shot on the right side of the screen in 60A, doesn't have to get out of the ship. He can stay there as long as he remains in the same exact position every time we see a shot with him in the shot. He can die sitting down with the back to the side of the ship. His face can be torn off like a real gun, let's find a way to make it work realistically.
+* 70A start with him in the same position hiding behind the crates, then make him drop, then you can have the timelapse. Brendt can still be showing legs on the top right side of the screen where he died (keep him there for the rest of the short)
+* 70C maybe takes him longer?
+* 80 should be all one shot, try to find an angle that feels great and cinematic, like a stage from a play, in a way that feels right and coherent for the scene.
+* 90 Ray should be coming out of the lower deck, not from the top of the screen, don't you have the position of the actors on the screen? How did this happen?
+* 90C needs to show Ray getting up again at the beginning of the shot. The camera should pan very slowly, do not make a fast pan all together like now. Smooth, realistic, human camera made movements are important.
+* 90D he goes through a lot in your shot, hopefully this won't be a problem in the generation
+* 100B can be a slow continuation of 100A, like a curved dolly that moves slowly until it reaches him there. The fall off the chair must feel more realistic.
+* 110A not sure if this works, perhaps just a shot of the radio?
+
+
+The ending  does not read that those could be pirates. In sh20 probably the radio should warn them that there has been reports of pirate attacks in those waters, to be extremely cautious and keep your eyes open (said in a way that is easy for people to understand that they are pirates, and also research so that they don't say it in a way that is not accurate for those times in those places).
