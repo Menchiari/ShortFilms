@@ -70,7 +70,7 @@ def s020(t):
 BP, TP_ = [(0, (19.0, -.2, 2.35), 345, "STAND")], [(0, (22.6, -.1, 2.35), 180, "STAND")]
 def s030(t): p = key([(0, (22.0, -5.0, 6.9)), (7, (22.0, -5.0, 6.9)), (22, (24.1, -1.75, 6.9)), (30, (24.1, -1.75, 6.9))], t); a = key([(0, (20.9, .3, 6.7)), (7, (20.9, .3, 6.7)), (22, (19.4, .05, 6.95)), (30, (19.4, .05, 6.95))], t); return camera(p, a, 19), plan(t, BP, TP_), []
 def s030x(t): return camera((24.1, -1.65, 7.4), (19.2, .15, 7.3), 32), plan(t, BP, TP_), []
-def s030y(t): return camera((17.75, -1.7, 7.4), (22.6, .1, 7.3), 32), plan(t, BP, TP_), []
+def s030y(t): return camera((18.3, -1.6, 7.3), (22.6, .1, 7.2), 28), plan(t, BP, TP_), []
 # ------------------------------------------------------------------ SH035 his face, then down to the keys
 def keyset(t, t0, on=True):                                                   # two switches on the panel; the keys turn, come straight out, go down to his pocket
     g = [Prop([bx(KEYS + (-.05, 0, -.02), (.06, .62, .62), .02)], (.30, .30, .31))] + [Prop([cap(KEYS + (-.02, s, 0), KEYS + (.02, s, 0), .075)], STEEL) for s in (-.15, .15)] + [Prop([cap(KEYS + (-.02, s, .2), KEYS + (.01, s, .2), .05)], (1., .85, .35) if t < t0 + .2 + .7 * i else (.10, .10, .10), glow=t < t0 + .2 + .7 * i) for i, s in enumerate((-.15, .15))]

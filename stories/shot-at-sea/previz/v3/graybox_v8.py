@@ -54,7 +54,7 @@ if __name__ == "__main__":
         elif mode == "jumps": [print(*x) for x in P4.map(jump, pick(sys.argv[2]), 1)]
         elif mode == "frames": os.makedirs(os.path.join(OUTD, "frames_v8"), exist_ok=True); J = [(i, "start", 0) for i in range(len(SHOTS))] + [(i, "end", SHOTS[i][3] - 1 / 24) for i in range(len(SHOTS)) if moves(i)]; print("FRAMES", len(P4.map(still, J, 1)))
         else:
-            out = os.path.join(OUTD, "shot-at-sea_animatic_v8_graybox.mp4" if not os.environ.get("ALT") else "shot-at-sea_SH030_coverage_v8.mp4"); assert not os.path.exists(out), "exists: bump the version"
+            out = os.path.join(OUTD, "shot-at-sea_animatic_v8_graybox.mp4" if not os.environ.get("ALT") else "shot-at-sea_SH030_coverage_v8b.mp4"); assert not os.path.exists(out), "exists: bump the version"
             with (tempfile.TemporaryDirectory() if not os.environ.get("PARTS") else __import__("contextlib").nullcontext(os.environ["PARTS"])) as Td:      # PARTS=<folder>: keep the finished parts and go on from them
                 J = [(i, f, min(f + 72, int(round(s[3] * 24))), "%s/%02d_%04d.mp4" % (Td, i, f)) for i, s in enumerate(SHOTS) for f in range(0, int(round(s[3] * 24)), 72)]
                 for n, _ in enumerate(P4.imap_unordered(part, [j for j in J if not os.path.exists(j[3])])): print("PART", n + 1, len(J), flush=True)
