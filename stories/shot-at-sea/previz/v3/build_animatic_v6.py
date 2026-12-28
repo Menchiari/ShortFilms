@@ -18,13 +18,13 @@ def one(pl, sg, t):
     if tx: q.text((W - 18, 11), tx[-1][1], font=F2, fill=(205, 210, 210), anchor="ra")
     for a, b, who, line in dlg:
         if a <= t < b:
-            w1 = q.textlength(who + "  ", font=F1); w2 = q.textlength(line, font=F3); x = (W - w1 - w2) / 2; ov = Image.new("L", out.size, 0); ImageDraw.Draw(ov).rounded_rectangle((x - 14, H - 12, x + w1 + w2 + 14, H + 26), 6, fill=150); out.paste(Image.new("RGB", out.size, (0, 0, 0)), (0, 0), ov); q.text((x, H - 1), who, font=F1, fill=WHO.get(who, (190, 200, 200))); q.text((x + w1, H - 6), line, font=F3, fill=(255, 255, 255))
+            w1 = q.textlength(who + "  ", font=F1); w2 = q.textlength(line, font=F3); x = (W - w1 - w2) / 2; Y = H if not opt.get("top") else 78; ov = Image.new("L", out.size, 0); ImageDraw.Draw(ov).rounded_rectangle((x - 14, Y - 12, x + w1 + w2 + 14, Y + 26), 6, fill=150); out.paste(Image.new("RGB", out.size, (0, 0, 0)), (0, 0), ov); q.text((x, Y - 1), who, font=F1, fill=WHO.get(who, (190, 200, 200))); q.text((x + w1, Y - 6), line, font=F3, fill=(255, 255, 255))
     return out
 def seg(a):
-    i, f, lo, hi = a; sg = SEQ[i]; pl = Plate(sg[1], **{k: v for k, v in sg[7].items() if k != "old"}); p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H + 40), "-r", str(FPS), "-i", "-", "-r", "24", "-c:v", "libx264", "-crf", "20", "-preset", "fast", "-pix_fmt", "yuv420p", "-threads", "1", f], stdin=subprocess.PIPE)
+    i, f, lo, hi = a; sg = SEQ[i]; pl = Plate(sg[1], **{k: v for k, v in sg[7].items() if k not in ("old", "top")}); p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H + 40), "-r", str(FPS), "-i", "-", "-r", "24", "-c:v", "libx264", "-crf", "20", "-preset", "fast", "-pix_fmt", "yuv420p", "-threads", "1", f], stdin=subprocess.PIPE)
     for n in range(lo, hi): p.stdin.write(one(pl, sg, n / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0; return f
-def sheet(a): i, ts = a; pl = Plate(SEQ[i][1], **{k: v for k, v in SEQ[i][7].items() if k != "old"}); return [one(pl, SEQ[i], t).resize((480, 216)) for t in ts]
+def sheet(a): i, ts = a; pl = Plate(SEQ[i][1], **{k: v for k, v in SEQ[i][7].items() if k not in ("old", "top")}); return [one(pl, SEQ[i], t).resize((480, 216)) for t in ts]
 if __name__ == "__main__":
     tot = sum(s[2] for s in SEQ)
     if sys.argv[1] == "sheet":
